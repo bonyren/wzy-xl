@@ -1,3 +1,4 @@
+<div class="subject-detail">
 <table class="table table-bordered table-sm" cellpadding="5">
     <tr>
         <td colspan="2" class="table-tr-caption">基本信息</td>
@@ -28,7 +29,7 @@
 		</td>
 	</tr>
 	<tr>
-        <td class="table-active">价格（元）</</td>
+        <td class="table-active">价格（元）</td>
 		<td><?=$subject['current_price']?></td>
 	</tr>
 	<tr>
@@ -55,3 +56,4 @@
         <td><?=$subject['total_amount']?></td>
     </tr>
 </table>
+</div>

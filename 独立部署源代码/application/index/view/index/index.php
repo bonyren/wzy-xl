@@ -27,7 +27,7 @@ include APP_PATH . "index" . DS . "view" . DS . "common" . DS . "js.php";
         <div class="nav-left d-flex flex-row align-items-center">
             <div class="logo"><img src="<?=systemSetting('general_organisation_logo')?>" height="40" /></div>
             <div class="pl-1"><h3><?=systemSetting('general_organisation_name')?></h3></div>
-			<div class="pl-1"><i>v<?=VERSION?></i></div>
+			<div class="pl-1"><i class="version-badge">v<?=VERSION?></i></div>
         </div>
         <div class="nav-right d-flex flex-row align-items-center">
             <!------------------------------------------------------------------------------------------>

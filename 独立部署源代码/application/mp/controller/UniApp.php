@@ -33,7 +33,7 @@ class UniApp extends Controller{
         $controller = Request::instance()->controller();
         $action = Request::instance()->action();
         Log::notice("_initialize {$controller} {$action}");
-        if(in_array(strtolower($action), array('createorder', 'my', 'uploadavatar')) ) {
+        if(in_array(strtolower($action), array('createorder', 'my', 'uploadavatar', 'answer', 'regenorder')) ) {
             $this->mustLogin();
         }else{
             $this->tryLogin();
@@ -64,6 +64,14 @@ class UniApp extends Controller{
                 $this->login_user_openid = $user['openid'];
             }
         }
+    }
+    /**
+     * 校验 uni_app 测评订单是否属于当前登录用户（归属字段 user_id）
+     * @param array $order
+     * @return bool
+     */
+    protected function isOrderOwner($order){
+        return !empty($order) && $this->login_user_id && isset($order['user_id']) && $order['user_id'] == $this->login_user_id;
     }
 	/**
      * @param $code
@@ -218,7 +226,7 @@ class UniApp extends Controller{
     }
     public function regenOrder($order_no){
         try{
-            UniAppLogic::I()->regenOrder($order_no);
+            UniAppLogic::I()->regenOrder($order_no, $this->login_user_id);
         }catch(WException $e){
             return ajaxError($e->getMessage());
         }
@@ -226,6 +234,9 @@ class UniApp extends Controller{
 	public function queryOrder($order_no){
 		$order = $this->getOrderByNo($order_no);
 		if(empty($order)){
+			return ajaxError('无法找到该测评订单');
+		}
+		if(!$this->isOrderOwner($order)){
 			return ajaxError('无法找到该测评订单');
 		}
 		$order['order_amount'] = sprintf('%.2f', $order['order_amount']);
@@ -254,6 +265,9 @@ class UniApp extends Controller{
     public function test($order_no){
         $order = $this->getOrderByNo($order_no);
         if (empty($order)) {
+            return ajaxError('无法找到该测评订单');
+        }
+        if (!$this->isOrderOwner($order)) {
             return ajaxError('无法找到该测评订单');
         }
         if ($order['finished']) {
@@ -290,7 +304,7 @@ class UniApp extends Controller{
     //答题 单选:$item_option为option id, 多选:$item_option为数组, 填写: $item_option为文本
     public function answer($order_no, $item_id, $item_type, $item_option=''){
         try{
-            return ajaxSuccess('操作成功', UniAppLogic::I()->answer($order_no, $item_id, $item_type, $item_option));
+            return ajaxSuccess('操作成功', UniAppLogic::I()->answer($order_no, $item_id, $item_type, $item_option, $this->login_user_id));
         }catch(WException $e){
             $exceptionCode = $e->getCode();
             if($exceptionCode == -1){
@@ -304,6 +318,9 @@ class UniApp extends Controller{
     public function generateReport($order_no){
         $order = $this->getOrderByNo($order_no);
         if (empty($order)) {
+            return ajaxError('无法找到该测评订单');
+        }
+        if (!$this->isOrderOwner($order)) {
             return ajaxError('无法找到该测评订单');
         }
         if(!$order['finished']){
@@ -469,6 +486,9 @@ class UniApp extends Controller{
         if (empty($order)) {
             return ajaxError('无法找到该测评订单');
         }
+        if (!$this->isOrderOwner($order)) {
+            return ajaxError('无法找到该测评订单');
+        }
         $row = Db::table('uni_app_authorize_code')->where(['code'=>$code])
             ->field(true)->find();
         if(empty($row)){
@@ -488,22 +508,19 @@ class UniApp extends Controller{
         if (empty($order)) {
             return ajaxError('无法找到该测评订单');
         }
+        if (!$this->isOrderOwner($order)) {
+            return ajaxError('无法找到该测评订单');
+        }
 		if($this->login_user_channel == 'BAIDU'){
             return $this->_generateBaiduPay($order_no, $order['order_amount']);
 		}else if($this->login_user_channel == 'WEIXIN'){
             return $this->_generateWeixinPay($order_no, $order['order_amount']);
 		}else{
-            //NATIVE扫码支付
-			/*
-            return $this->_generateWeixinPay($order_no, $order['order_amount'], false);
-            */
-			Db::table('uni_app_orders')
-                ->where(['order_no'=>$order_no])
-                ->update(['pay_status'=>Defs::PAY_SUCCESS,
-                    'notify_time'=>date('Y-m-d H:i:s'), 
-                    'pay_time'=>date('Y-m-d H:i:s')
-                ]);
-			return ajaxSuccess('操作成功',[]);
+            //非微信/百度渠道不发起真实支付：免费订单视为已支付，其余不支持该渠道，禁止直接核销
+            if($order['order_amount'] <= 0){
+                return ajaxSuccess('操作成功', []);
+            }
+            return ajaxError('不支持的支付渠道');
 		}
     }
     protected function _generateBaiduPay($order_no, $order_amount){
@@ -639,6 +656,9 @@ class UniApp extends Controller{
     public function queryOrderPay($order_no){
         $order = $this->getOrderByNo($order_no);
         if (empty($order)) {
+            return ajaxError('无法找到该测评订单');
+        }
+        if (!$this->isOrderOwner($order)) {
             return ajaxError('无法找到该测评订单');
         }
         if(!$order['finished']){

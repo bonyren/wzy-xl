@@ -1,1 +1,1 @@
-<div class="alert alert-danger m-5" role="alert"><?=$msg??'系统错误，请联系技术支持wzycoding@qq.com'?></div>
+<div class="alert alert-danger m-5" role="alert"><?=$msg??'绯荤粺閿欒锛岃鑱旂郴鎶�鏈敮鎸亀zycoding@qq.com'?></div>

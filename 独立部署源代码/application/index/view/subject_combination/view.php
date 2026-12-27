@@ -1,3 +1,4 @@
+<div class="subject-detail">
 <table class="table table-bordered table-sm" cellpadding="5">
     <tr>
         <td class="table-active" style="width: 15%;">图片</td>
@@ -27,3 +28,4 @@
         <td><?=nl2br($combination['description'])?></td>
     </tr>
 </table>
+</div>

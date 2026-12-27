@@ -1,7 +1,7 @@
 <?php
 include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 ?>
-<ion-app>
+<ion-app class="wzy-report">
 <script>
     var initFuncs = [];
 </script>
@@ -16,7 +16,7 @@ include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
         </ion-buttons>
     </ion-toolbar>
 </ion-header>
-<ion-content class="ion-padding" color="bg">
+<ion-content class="ion-padding" color="<?=$theme?>">
 <ion-card class="report_wrapper ion-no-margin ion-margin-vertical">
     <div class="user user_fullbox user_color">
         <?php if(!empty($user['headimg_url'])){ ?>
@@ -45,6 +45,7 @@ include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 <?php
 foreach($orderNos as $orderNo){
     echo action('mp/Subject/report', ['order_no'=>$orderNo, 'source'=>'group']);
+    echo '<br>';
 }
 ?>
 </ion-content>
@@ -84,6 +85,7 @@ if (systemSetting('general_site_environment') == 'WEIXIN') {
 </script>
 <script defer="defer" src="/static/mp.ionic/js/echarts.min.js?<?=STATIC_VER?>"></script>
 <script>
+    /*
     $('.report_wrapper,.user').watermark({
         texts : ["<?=$_studio['store_name']?>"],
         textColor : "#d2d2d2",
@@ -91,7 +93,7 @@ if (systemSetting('general_site_environment') == 'WEIXIN') {
         width : 100, //水印文字的水平间距
         height : 100,  //水印文字的高度间距（低于文字高度会被替代）
         textRotate : -30 //-90到0， 负数值，不包含-90
-    });
+    });*/
     $(function(){
         LOADING.show('正在生成').then(()=>{
             setTimeout(function(){

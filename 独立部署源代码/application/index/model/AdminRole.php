@@ -1,2 +1,22 @@
 <?php
- namespace app\index\model; class AdminRole extends Base { protected $pk = "\162\157\154\145\x5f\151\144"; protected $table = "\141\144\155\x69\x6e\x5f\162\157\x6c\x65"; protected static $audit_fields = array("\162\157\154\x65\x5f\x6e\x61\x6d\145" => "\350\xa7\x92\xe8\x89\xb2\345\220\215\xe7\247\xb0", "\x64\x65\x73\x63\162\x69\160\x74\x69\157\x6e" => "\xe8\xa7\x92\xe8\x89\262\xe6\217\x8f\xe8\xbf\260"); }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+namespace app\index\model;
+
+class AdminRole extends Base
+{
+    protected $pk = 'role_id';
+    protected $table = 'admin_role';
+
+    protected static $audit_fields = [
+        'role_name' => '角色名称',
+        'description'=>'角色描述'
+    ];
+}

@@ -1,2 +1,44 @@
 <?php
- namespace app\cli\logic; use app\index\logic\Base; use app\cli\model\Scheduler as SchedulerModel; use app\index\service\RequestContext; use app\index\logic\Defs as IndexDefs; class Scheduler extends Base { const STATUS = array(0 => array("\166\141\x6c\x75\x65" => 0, "\x6c\141\x62\145\154" => "\346\xad\xa3\xe5\xb8\xb8"), 1 => array("\166\x61\x6c\165\x65" => 1, "\x6c\x61\142\x65\154" => "\347\xa6\x81\xe7\224\xa8")); const JOBS = array("\142\141\x63\153\x75\160\x44\102" => "\346\x95\xb0\xe6\215\256\xe5\272\223\345\244\207\344\273\275", "\143\154\145\141\156\x53\x65\x72\166\145\162" => "\346\270\x85\xe7\220\x86\346\234\215\345\x8a\241\xe5\231\250", "\144\145\164\145\143\x74\123\154\157\x77\121\165\x65\x72\171" => "\xe6\x95\260\346\x8d\xae\345\xba\223\xe6\205\242\xe6\237\245\350\257\xa2", "\x67\145\156\145\x72\141\164\145\122\145\160\x6f\x72\x74\120\x64\x66\x73" => "\xe7\224\237\346\210\220\xe6\xb5\x8b\350\257\204\xe6\x8a\245\345\x91\x8a\160\144\146\346\x96\207\xe4\273\266"); public function getScheduler($id) { $row = SchedulerModel::get($id); return $row; } public function saveScheduler($data) { goto uAnLq; fhsqU: $data["\143\x72\x65\141\x74\x65\144\137\x62\x79"] = RequestContext::I()->loginUserId; goto d7S4c; d7S4c: $scheduler = SchedulerModel::create($data, true); goto myv_j; FBYA_: if (isset($data["\x69\x64"]) && $data["\x69\x64"]) { goto g3AXD; } goto fhsqU; uAnLq: $data["\x64\x61\164\145\137\x74\x69\155\x65\137\145\156\x64"] = dateTimeDbConverter($data["\144\x61\164\145\137\x74\151\155\x65\137\x65\156\144"]); goto FBYA_; N7N2c: $scheduler = SchedulerModel::update($data, ["\x69\x64" => $data["\x69\144"]], true); goto pdbYI; pdbYI: XzRhc: goto OSWdd; OSWdd: return $scheduler; goto Uk6v5; wNyp6: g3AXD: goto N7N2c; myv_j: goto XzRhc; goto wNyp6; Uk6v5: } }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+namespace app\cli\logic;
+use app\index\logic\Base;
+use app\cli\model\Scheduler as SchedulerModel;
+use app\index\service\RequestContext;
+use app\index\logic\Defs as IndexDefs;
+
+class Scheduler extends Base
+{
+    const STATUS = [
+        0 => ['value'=>0,'label'=>'正常'],
+        1 => ['value'=>1,'label'=>'禁用'],
+    ];
+    const JOBS = [
+        'backupDB'=>'数据库备份',
+        'cleanServer'=>'清理服务器',
+        'detectSlowQuery'=>'数据库慢查询',
+	    'generateReportPdfs'=>'生成测评报告pdf文件'
+    ];
+    public function getScheduler($id){
+        $row = SchedulerModel::get($id);
+        return $row;
+    }
+
+    public function saveScheduler($data){
+        $data['date_time_end'] = dateTimeDbConverter($data['date_time_end']);
+        if(isset($data['id']) && $data['id']) {
+            $scheduler = SchedulerModel::update($data, ['id'=>$data['id']], true);
+        } else {
+            $data['created_by'] = RequestContext::I()->loginUserId;
+            $scheduler = SchedulerModel::create($data,true);
+        }
+        return $scheduler;
+    }
+}

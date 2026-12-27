@@ -2,35 +2,42 @@
 include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 ?>
 <ion-app>
-<ion-header>
+<ion-header class="wzy-topbar ion-no-border">
     <ion-toolbar>
         <ion-buttons slot="start" id="nav-top-buttons">
             <ion-button size="small" href="javascript:window.history.back();"><ion-icon slot="start" name="chevron-back-outline"></ion-icon>后退</ion-button>
         </ion-buttons>
-        <ion-title color="medium">支付查看报告</ion-title>
+        <ion-title><span class="wzy-topbar-title">支付查看报告</span></ion-title>
         <ion-buttons slot="end">
             <ion-button size="small" href="<?=$_home_url?>"><ion-icon slot="start" name="home-outline"></ion-icon>首页</ion-button>
         </ion-buttons>
     </ion-toolbar>
 </ion-header>
-<ion-content class="ion-padding" color="bg">
-  <ion-card>
-    <img src="<?=generateThumbnailUrl($subject['image_url'], 280, '/static/mp.ionic/img/empty-default.jpg')?>" 
-                style="width: 100%;height:180px;"></img>
-    <ion-card-header>
-      <ion-card-title><?=$subject['name']?></ion-card-title>
-      <ion-card-subtitle></ion-card-subtitle>
-    </ion-card-header>
-    <ion-card-content>
-        <p class="text-center">
-            <ion-label>金额</ion-label><ion-text>&nbsp;￥<i><?=$order['order_amount']?></i></ion-text>
-        </p>
-        <p class="text-center">
-            <ion-button id="buyBtn" color="primary" fill="solid" strong="true">支付查看报告</ion-button>
-        </p>
-    </ion-card-content>
-  </ion-card>
+<ion-content id="page-buy">
+    <section class="wzy-buy-cover">
+        <img alt="<?=htmlspecialchars($subject['name'])?>" src="<?=generateThumbnailUrl($subject['image_url'], 500, '/static/mp.ionic/img/empty-default.jpg')?>">
+        <div class="wzy-buy-cover-scrim"></div>
+    </section>
+    <section class="wzy-buy-card">
+        <h1 class="wzy-buy-title"><?=$subject['name']?></h1>
+        <div class="wzy-buy-amount-row">
+            <span class="wzy-buy-label">测评报告费用</span>
+            <span class="wzy-buy-amount"><em>￥</em><?=$order['order_amount']?></span>
+        </div>
+        <p class="wzy-buy-hint">完成支付后即可查看完整的测评报告</p>
+    </section>
 </ion-content>
+<ion-footer class="wzy-action-footer">
+    <ion-toolbar>
+        <div class="wzy-action-bar">
+            <div class="wzy-action-main" style="margin-left: 0;">
+                <ion-button id="buyBtn" class="wzy-btn-primary" fill="solid">
+                    支付查看报告<span class="wzy-buy-price">￥<?=$order['order_amount']?></span>
+                </ion-button>
+            </div>
+        </div>
+    </ion-toolbar>
+</ion-footer>
 </ion-app>
 <?php
 include APP_PATH . "mp/view/common/script.php";

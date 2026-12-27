@@ -1,0 +1,13 @@
+.inputbox {
+  display: inline-block;
+  vertical-align: middle;
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0;
+  padding: 0;
+}
+.validatebox-invalid {
+  border-color: #E3A8A0;
+  background-color: #FDF1F0;
+  color: #000;
+}

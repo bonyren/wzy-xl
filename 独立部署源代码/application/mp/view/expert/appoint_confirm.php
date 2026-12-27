@@ -1,111 +1,96 @@
 <?php
 include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 ?>
-
 <ion-app>
-<ion-header>
+<ion-header class="wzy-topbar ion-no-border">
     <ion-toolbar>
         <ion-buttons slot="start" id="nav-top-buttons">
             <ion-button size="small" href="javascript:window.history.back();"><ion-icon slot="start" name="chevron-back-outline"></ion-icon>后退</ion-button>
         </ion-buttons>
-        <ion-title color="medium">预约确认</ion-title>
+        <ion-title><span class="wzy-topbar-title">预约确认</span></ion-title>
         <ion-buttons slot="end">
             <ion-button size="small" href="<?=$_home_url?>"><ion-icon slot="start" name="home-outline"></ion-icon>首页</ion-button>
         </ion-buttons>
     </ion-toolbar>
-    <ion-toolbar color="bg" class="book-steps">
-        <ion-backdrop visible="true"></ion-backdrop>
-        <ion-segment value="pay" disabled="false" class="center-block">
-            <ion-segment-button value="time">
-                <ion-label>时间</ion-label>
-            </ion-segment-button>
-            <ion-segment-button value="info">
-                <ion-label>资料</ion-label>
-            </ion-segment-button>
-            <ion-segment-button value="pay">
-                <ion-label>确认</ion-label>
-            </ion-segment-button>
-            <ion-segment-button value="success">
-                <ion-label>结果</ion-label>
-            </ion-segment-button>
-        </ion-segment>
-    </ion-toolbar>
 </ion-header>
-<ion-content color="bg">
-    <ion-list>
-        <ion-item-group>
-            <ion-item-divider color="section" mode="md">
-                <ion-label>咨询专家</ion-label>
-            </ion-item-divider>
-            <ion-item>
-                <!--
-                <ion-avatar slot="start">
-                    <img alt="<?=$infos['expert_name']?>" src="<?=generateThumbnailUrl($infos['workimg_url'], 150)?>" />
-                </ion-avatar>
-                <ion-text><?=$infos['expert_name']?></ion-text>
-                -->
-                <ion-label><ion-text color="medium"><?=$infos['expert_name']?></ion-text></ion-label>
-                <ion-button href="tel:<?=$infos['expert_cellphone']?>" slot="end" fill="clear" color="secondary"><ion-icon name="call-outline"></ion-icon><?=$infos['expert_cellphone']?></ion-button>
-            </ion-item>
-        </ion-item-group>
-        <ion-item-group>
-            <ion-item-divider color="section" mode="md">
-                <ion-label>咨询地点</ion-label>
-            </ion-item-divider>
-            <ion-item>
-                <ion-label><ion-text color="medium"><?=$infos['appoint_address']?></ion-text></ion-label>
-            </ion-item>
-        </ion-item-group>
-        <ion-item-group>
-            <ion-item-divider color="section" mode="md">
-                <ion-label>预约时间</ion-label>
-            </ion-item-divider>
-            <ion-item>
-                <ion-label class="ion-text-wrap">
-                    <ion-text color="medium"><?=$infos['appoint_date']?> <?=$infos['appoint_time']?></ion-text>
-                </ion-label>
-                <ion-badge color="action" slot="end"><?=$infos['appoint_duration']?>分钟</ion-badge>
-            </ion-item>
-        </ion-item-group>
-        <ion-item-group>
-            <ion-item-divider color="section" mode="md">
-                <ion-label>咨询方式</ion-label>
-            </ion-item-divider>
-            <ion-item>
-                <ion-label>
-                    <ion-text color="medium"><?=\app\index\logic\Defs::$appointModeDefs[$infos['appoint_mode']]?></ion-text>
-                </ion-label>
-            </ion-item>
-        </ion-item-group>
-        <ion-item-group>
-            <ion-item-divider color="section" mode="md">
-                <ion-label>预约人</ion-label>
-            </ion-item-divider>
-            <ion-item>
-                <ion-label><ion-text color="medium"><?=$infos['linkman']?></ion-text></ion-label>
-                <ion-button href="tel:<?=$infos['cellphone']?>" slot="end" fill="clear" color="secondary"><ion-icon name="call-outline"></ion-icon><?=$infos['cellphone']?></ion-button>
-            </ion-item>
-        </ion-item-group>
-        <ion-item-group>
-            <ion-item-divider color="section" mode="md">
-                <ion-label>备注</ion-label>
-            </ion-item-divider>
-            <ion-item>
-                <ion-label><ion-text color="medium" class="ion-text-wrap"><?=nl2br($infos['remark'])?></ion-text></ion-label>
-            </ion-item>
-        </ion-item-group>
-    </ion-list>
+<ion-content id="page-appoint-confirm">
+    <!-- 步骤指示器 -->
+    <div class="wzy-steps">
+        <div class="wzy-step">时间</div>
+        <div class="wzy-step">资料</div>
+        <div class="wzy-step is-active">确认</div>
+        <div class="wzy-step">结果</div>
+    </div>
+
+    <!-- 咨询专家 -->
+    <div class="wzy-appoint-section">
+        <div class="wzy-appoint-section-head">
+            <h2 class="wzy-appoint-section-title">咨询专家</h2>
+        </div>
+        <div class="wzy-confirm-row">
+            <span class="wzy-confirm-label"><?=$infos['expert_name']?></span>
+            <a href="tel:<?=$infos['expert_cellphone']?>" class="wzy-confirm-phone"><ion-icon name="call-outline"></ion-icon><?=$infos['expert_cellphone']?></a>
+        </div>
+    </div>
+
+    <!-- 咨询地点 -->
+    <div class="wzy-appoint-section">
+        <div class="wzy-appoint-section-head">
+            <h2 class="wzy-appoint-section-title">咨询地点</h2>
+        </div>
+        <div class="wzy-confirm-value"><?=$infos['appoint_address']?></div>
+    </div>
+
+    <!-- 预约时间 -->
+    <div class="wzy-appoint-section">
+        <div class="wzy-appoint-section-head">
+            <h2 class="wzy-appoint-section-title">预约时间</h2>
+        </div>
+        <div class="wzy-confirm-row">
+            <span class="wzy-confirm-label"><?=$infos['appoint_date']?> <?=$infos['appoint_time']?></span>
+            <span class="wzy-confirm-badge"><?=$infos['appoint_duration']?>分钟</span>
+        </div>
+    </div>
+
+    <!-- 咨询方式 -->
+    <div class="wzy-appoint-section">
+        <div class="wzy-appoint-section-head">
+            <h2 class="wzy-appoint-section-title">咨询方式</h2>
+        </div>
+        <div class="wzy-confirm-value"><?=\app\index\logic\Defs::$appointModeDefs[$infos['appoint_mode']]?></div>
+    </div>
+
+    <!-- 预约人 -->
+    <div class="wzy-appoint-section">
+        <div class="wzy-appoint-section-head">
+            <h2 class="wzy-appoint-section-title">预约人</h2>
+        </div>
+        <div class="wzy-confirm-row">
+            <span class="wzy-confirm-label"><?=$infos['linkman']?></span>
+            <a href="tel:<?=$infos['cellphone']?>" class="wzy-confirm-phone"><ion-icon name="call-outline"></ion-icon><?=$infos['cellphone']?></a>
+        </div>
+    </div>
+
+    <!-- 备注 -->
+    <div class="wzy-appoint-section">
+        <div class="wzy-appoint-section-head">
+            <h2 class="wzy-appoint-section-title">备注</h2>
+        </div>
+        <div class="wzy-confirm-value"><?=nl2br($infos['remark'])?></div>
+    </div>
 </ion-content>
-<ion-footer>
-  <ion-toolbar>
-    <ion-buttons slot="end">
-        <?php if(systemSetting('appoint_order_pay_model') == '在线支付' && floatval($infos['order_amount'])){ ?>
-            <ion-button color="action" id="payBtn" fill="solid">￥<i><?=$infos['order_amount']?></i> 立即支付</ion-button>
-        <?php }else{ ?>
-            <ion-button color="action" id="payBtn" fill="solid">确认并继续</ion-button>
-        <?php } ?>
-    </ion-buttons>
-  </ion-toolbar>
+<ion-footer class="wzy-action-footer">
+    <ion-toolbar>
+        <div class="wzy-action-bar">
+            <div class="wzy-action-main" style="margin-left: 0;">
+                <?php if(systemSetting('appoint_order_pay_model') == '在线支付' && floatval($infos['order_amount'])){ ?>
+                    <ion-button id="payBtn" class="wzy-btn-primary" fill="solid">￥<?=$infos['order_amount']?> 立即支付</ion-button>
+                <?php }else{ ?>
+                    <ion-button id="payBtn" class="wzy-btn-primary" fill="solid">确认并继续</ion-button>
+                <?php } ?>
+            </div>
+        </div>
+    </ion-toolbar>
 </ion-footer>
 </ion-app>
 <?php

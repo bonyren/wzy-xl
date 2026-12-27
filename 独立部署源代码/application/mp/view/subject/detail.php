@@ -1,74 +1,65 @@
 <?php
 include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
+$showPrice = systemSetting('subject_show_price') == 'yes';
+$currentPrice = floatval($subject['current_price']);
+$isCollected = !empty($subject['is_collected']);
 ?>
 <ion-app>
-<ion-header>
+<ion-header class="wzy-topbar ion-no-border">
     <ion-toolbar>
         <ion-buttons slot="start" id="nav-top-buttons">
             <ion-button size="small" href="javascript:window.history.back();"><ion-icon slot="start" name="chevron-back-outline"></ion-icon>后退</ion-button>
         </ion-buttons>
-        <ion-title color="medium">测评量表介绍</ion-title>
+        <ion-title><span class="wzy-topbar-title">测评量表介绍</span></ion-title>
         <ion-buttons slot="end">
             <ion-button size="small" href="<?=$_home_url?>"><ion-icon slot="start" name="home-outline"></ion-icon>首页</ion-button>
         </ion-buttons>
     </ion-toolbar>
 </ion-header>
-<ion-content color="bg">
-    <ion-card mode='md'>
-        <img alt="<?=$subject['name']?>" src="<?=generateThumbnailUrl($subject['image_url'], 500, '/static/mp.ionic/img/banner-default.jpg')?>" 
-            style="width: 100%;"></img>
-        <ion-card-header>
-            <ion-card-title>
-                <h5><?php echo $subject['name']; ?><?php if(systemSetting('subject_show_price') == 'yes'){ echo '<ion-text color="success">￥' . $subject['current_price'] . '</ion-text>'; } ?></h5>
-            </ion-card-title>
-            <ion-card-subtitle>
-                <!--
-                <ion-chip>
-                    <ion-icon name="alarm-outline"></ion-icon>
-                    <ion-text color="primary"><?=$subject['expect_finish_time']?></ion-text>分钟
-                </ion-chip>
-                -->
-                <?php if($subject['items']>0){ ?>
-                    <ion-chip style="font-size: 0.6rem;">
-                        <ion-icon name="list-circle-outline"></ion-icon>
-                        <ion-text color="success"><?=$subject['items']?></ion-text>道题目
-                    </ion-chip>
-                <?php } ?>
-                <ion-chip style="font-size: 0.6rem;">
-                    <ion-icon name="people-outline"></ion-icon>
-                    <ion-text color="secondary"><?=formatTimes($subject['participants_show'])?></ion-text>人已测</span>
-                </ion-chip>
-            </ion-card-subtitle>
-        </ion-card-header>
-        <ion-card-content class="subject-detail-content">
+<ion-content id="page-subject-detail">
+    <!-- 量表封面 -->
+    <div class="wzy-detail-hero">
+        <img alt="<?=htmlspecialchars($subject['name'])?>" src="<?=generateThumbnailUrl($subject['image_url'], 500, '/static/mp.ionic/img/banner-default.jpg')?>">
+    </div>
+    <!-- 量表信息 -->
+    <section class="wzy-detail-card">
+        <h1 class="wzy-detail-title"><?=$subject['name']?></h1>
+        <div class="wzy-detail-meta">
+            <?php if($showPrice){ ?>
+            <span class="wzy-detail-price"><?php
+                if($currentPrice > 0){
+                    echo '<em>￥</em>' . $subject['current_price'];
+                }else{
+                    echo '免费';
+                }
+            ?></span>
+            <?php } ?>
+            <?php if($subject['items']>0){ ?>
+            <span class="wzy-detail-stat"><b><?=$subject['items']?></b> 道题目</span>
+            <?php } ?>
+            <span class="wzy-detail-stat"><b><?=formatTimes($subject['participants_show'])?></b> 人已测</span>
+        </div>
+        <h2 class="wzy-detail-section">测评介绍</h2>
+        <div class="subject-detail-content">
             <?=htmlspecialchars_decode($subject['subject_desc'])?>
-        </ion-card-content>
-    </ion-card>
+        </div>
+    </section>
 </ion-content>
-<ion-footer>
+<ion-footer class="wzy-action-footer">
     <ion-toolbar>
-        <ion-buttons slot="start">
-        <?php 
-            if($subject['is_collected']){ 
-                $buttonText = '已收藏';
-                $color = 'action';
-            }else{
-                $buttonText = '收藏';
-                $color = 'light';
-            }
-            ?>
-            <ion-button id="collectBtn" color="<?=$color?>" fill="solid">
-                <ion-icon slot="start" name="star"></ion-icon><?=$buttonText?>
+        <div class="wzy-action-bar">
+            <ion-button id="collectBtn" class="wzy-btn-ghost<?=$isCollected ? ' is-on' : ''?>" fill="outline">
+                <ion-icon slot="start" name="<?=$isCollected ? 'star' : 'star-outline'?>"></ion-icon><?=$isCollected ? '已收藏' : '收藏'?>
             </ion-button>
-        </ion-buttons>
-        <ion-buttons slot="end">
-            <ion-button id="testBtn" color="action" fill="solid">
-                <ion-icon name="caret-forward-outline" slot="start"></ion-icon><span id="testBtnText">开始测评</span>
-            </ion-button>
-            <ion-button id="buyBtn" style="display: none;" color="action" fill="solid">
-                <ion-icon name="logo-yen" slot="start"></ion-icon><i><?=$subject['current_price']?></i> 购买并测评
-            </ion-button>
-        </ion-buttons>
+            <div class="wzy-action-main">
+                <ion-button id="testBtn" class="wzy-btn-primary" fill="solid">
+                    <ion-icon slot="start" name="caret-forward-outline"></ion-icon><span id="testBtnText">开始测评</span>
+                </ion-button>
+                <ion-button id="buyBtn" class="wzy-btn-primary" fill="solid" style="display: none;">
+                    <ion-icon slot="start" name="cart-outline"></ion-icon>购买并测评<span class="wzy-buy-price">￥<?=$subject['current_price']?></span>
+                </ion-button>
+            </div>
+        </div>
     </ion-toolbar>
 </ion-footer>
 </ion-app>

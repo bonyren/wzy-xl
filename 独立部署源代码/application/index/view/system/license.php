@@ -1,4 +1,5 @@
 <?php if($id){ ?>
+<div class="subject-detail">
     <table class="table table-bordered table-sm" cellpadding="5">
         <tr>
             <th colspan="4" class="text-center table-easyui" height="40">授权信息</th>
@@ -32,7 +33,9 @@
             </td>
         </tr>
     </table>
+</div>
 <?php }else{ ?>
+    <div class="subject-detail">
     <table class="table table-bordered table-sm" cellpadding="5">
         <tr>
             <td colspan="6" class="text-center p-3">
@@ -45,6 +48,7 @@
             </td>
         </tr>
     </table>
+    </div>
 <?php } ?>
 <script>
     var licenseModule = {

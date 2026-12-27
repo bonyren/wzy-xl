@@ -1,2 +1,35 @@
 <?php
- namespace app\index\logic; class Base { protected function __construct() { } protected static $_instances = array(); public static function I() { goto zb1n3; PnA33: return self::$_instances[$called_class]; goto DhSCN; P4k4v: if (isset(self::$_instances[$called_class])) { goto S46UE; } goto gQqce; gQqce: self::$_instances[$called_class] = new $called_class(); goto jRGrM; jRGrM: S46UE: goto PnA33; zb1n3: $called_class = get_called_class(); goto P4k4v; DhSCN: } public static function newObj() { $logicClass = static::class; return new $logicClass(); } }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+namespace app\index\logic;
+
+class Base{
+	protected function __construct(){
+	}
+    protected static $_instances = [];
+    /**
+     * @return static
+     */
+    public static function I() {
+        $called_class = get_called_class();
+        if (!isset(self::$_instances[$called_class])) {
+            self::$_instances[$called_class] = new $called_class();
+        }
+        return self::$_instances[$called_class];
+    }
+
+    /**
+     * @return static
+     */
+    public static function newObj(){
+        $logicClass = static::class;
+        return new $logicClass();
+    }
+}

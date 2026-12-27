@@ -1,2 +1,33 @@
 <?php
- namespace app\index\model; use think\Model; use think\Log; class Customer extends Model { protected $table = "\x63\x75\x73\x74\x6f\155\145\162"; protected $pk = "\x69\144"; public function setAgeAttr($value) { goto Y9FG1; xUaNW: return null; goto j4Hcr; j4Hcr: dkE2m: goto n_1_T; n_1_T: return $value; goto jKk1O; Y9FG1: if (!empty($value)) { goto dkE2m; } goto xUaNW; jKk1O: } public function setWorkAgeAttr($value) { goto oNJ8l; J2g8Y: return $value; goto B9gDY; tundY: return null; goto MhwQB; MhwQB: yE4Ij: goto J2g8Y; oNJ8l: if (!empty($value)) { goto yE4Ij; } goto tundY; B9gDY: } }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+
+namespace app\index\model;
+use think\Model;
+use think\Log;
+/*
+
+*/
+class Customer extends Model{
+    protected $table = 'customer';
+    protected $pk = 'id';
+    public function setAgeAttr($value){
+      if(empty($value)){
+        return null;
+      }
+      return $value;
+    }
+    public function setWorkAgeAttr($value){
+      if(empty($value)){
+        return null;
+      }
+      return $value;
+    }
+}

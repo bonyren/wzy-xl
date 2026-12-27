@@ -1,2 +1,42 @@
 <?php
- namespace app\index\logic; use app\index\model\Setting; use think\Debug; use think\Db; use think\Log; use think\Request; use think\Session; class Help extends Base { const HELP_TOPIC_HOW_TO_CREATE_PROJECT = 1; public static $helpTopicDefs = array(self::HELP_TOPIC_HOW_TO_CREATE_PROJECT => array("\164\151\164\x6c\x65" => "\xe5\xa6\x82\344\xbd\x95\345\210\x9b\xe5\273\272\351\241\271\347\x9b\xae\77", "\164\x70\x6c" => "\x68\x6f\167\x5f\164\157\x5f\x63\162\x65\141\x74\x65\137\160\x72\157\x6a\x65\x63\x74")); protected function __construct() { parent::__construct(); } public function getText($topicId) { goto ya9fm; nfs58: return sprintf("\x3c\141\40\150\x72\x65\x66\75\42\x6a\x61\166\141\x73\143\162\x69\160\x74\72\73\42\x20\157\156\143\154\151\x63\x6b\75\x22\162\145\164\165\x72\x6e\40\167\151\156\144\157\167\x2e\x62\x61\x73\x65\115\157\144\x75\154\145\56\x68\x65\x6c\x70\x28\45\x64\51\x22\x3e\x25\x73\74\x2f\x61\76", $topicId, self::$helpTopicDefs[$topicId]["\x74\x69\164\154\145"]); goto x4MTf; aO5K_: qy1wo: goto nfs58; ya9fm: if (array_key_exists($topicId, self::$helpTopicDefs)) { goto qy1wo; } goto EaYQN; EaYQN: return ''; goto aO5K_; x4MTf: } public function getTpl($topicId) { goto flSOe; uM20l: return self::$helpTopicDefs[$topicId]["\164\160\154"]; goto L63zu; wN_fs: return false; goto aF5_1; aF5_1: JPjNB: goto uM20l; flSOe: if (array_key_exists($topicId, self::$helpTopicDefs)) { goto JPjNB; } goto wN_fs; L63zu: } }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+namespace app\index\logic;
+use app\index\model\Setting;
+use think\Debug;
+use think\Db;
+use think\Log;
+use think\Request;
+use think\Session;
+
+class Help extends Base{
+    const HELP_TOPIC_HOW_TO_CREATE_PROJECT = 1;
+    public static $helpTopicDefs = [
+        self::HELP_TOPIC_HOW_TO_CREATE_PROJECT=>[
+            'title'=>'如何创建项目?',
+            'tpl'=>'how_to_create_project'
+        ]
+    ];
+    protected function __construct(){
+        parent::__construct();
+    }
+    public function getText($topicId){
+        if(!array_key_exists($topicId, self::$helpTopicDefs)){
+            return '';
+        }
+        return sprintf('<a href="javascript:;" onclick="return window.baseModule.help(%d)">%s</a>', $topicId, self::$helpTopicDefs[$topicId]['title']);
+    }
+    public function getTpl($topicId){
+        if(!array_key_exists($topicId, self::$helpTopicDefs)){
+            return false;
+        }
+        return self::$helpTopicDefs[$topicId]['tpl'];
+    }
+}

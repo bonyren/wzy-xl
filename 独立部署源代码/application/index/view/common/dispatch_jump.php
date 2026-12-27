@@ -6,7 +6,7 @@
     <title>跳转提示</title>
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="stylesheet" type="text/css" href="/static/css/font-awesome/css/font-awesome.min.css" />
-    <link rel="stylesheet" type="text/css" href="/static/js/easyui/themes/default/easyui.css"/>
+    <link rel="stylesheet" type="text/css" href="/static/js/easyui/themes/green/easyui.css"/>
     <link rel="stylesheet" type="text/css" href="/static/bootstrap/v4/bootstrap.min.css"/>
     <script type="text/javascript" src="/static/js/easyui/jquery.min.js"></script>
     <script type="text/javascript" src="/static/js/easyui/jquery.easyui.min.js"></script>

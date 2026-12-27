@@ -1,2 +1,206 @@
 <?php
- namespace app\index\logic; class Defs { const AUTHORIZE_READ_ONLY_TYPE = 1; const AUTHORIZE_READ_WRITE_TYPE = 2; const AUTHORIZE_TYPE_DEFS = array(self::AUTHORIZE_READ_ONLY_TYPE => "\345\x8f\xaa\xe8\257\xbb", self::AUTHORIZE_READ_WRITE_TYPE => "\350\257\xbb\345\x86\231"); const ATTACHMENT_OK = 1; const ATTACHMENT_DEL = -1; const ENTITY_DRAFT_STATUS = 1; const ENTITY_PUBLISH_STATUS = 2; const ENTITY_END_STATUS = 3; public static $entityStatusDefs = array(self::ENTITY_DRAFT_STATUS => "\xe8\215\211\xe7\xa8\xbf", self::ENTITY_PUBLISH_STATUS => "\xe5\217\x91\345\270\203", self::ENTITY_END_STATUS => "\344\xb8\255\346\xad\242\xe6\x9c\215\345\212\xa1"); public static $entityStatusHtmlDefs = array(self::ENTITY_DRAFT_STATUS => "\x3c\x73\x70\x61\x6e\40\143\154\141\163\x73\x3d\x22\x62\x61\x64\x67\145\40\142\141\x64\147\x65\55\144\145\146\x61\x75\x6c\164\x22\x3e\xe8\x8d\x89\xe7\xa8\277\74\x2f\163\x70\x61\x6e\76", self::ENTITY_PUBLISH_STATUS => "\74\x73\160\x61\x6e\x20\x63\154\x61\163\x73\75\x22\142\x61\144\x67\x65\x20\142\141\144\x67\x65\x2d\163\x75\x63\143\145\x73\163\42\x3e\345\217\x91\345\xb8\203\74\57\163\160\x61\156\x3e", self::ENTITY_END_STATUS => "\x3c\x73\x70\141\x6e\40\143\154\x61\163\163\75\x22\142\x61\x64\147\145\40\142\x61\x64\147\145\55\x64\x61\156\x67\145\162\x22\x3e\344\270\xad\346\255\242\xe6\234\215\xe5\x8a\241\x3c\x2f\x73\160\x61\x6e\76"); const EXPERT_ALL_STATUS = 0; const EXPERT_ACTIVE_STATUS = 1; const EXPERT_HOLIDAY_STATUS = 2; const PARTNER_LEAVE_STATUS = 3; public static $expertStatusDefs = array(self::EXPERT_ACTIVE_STATUS => "\xe6\x9c\x89\346\225\x88", self::EXPERT_HOLIDAY_STATUS => "\344\274\221\345\x81\207", self::PARTNER_LEAVE_STATUS => "\xe7\246\xbb\xe8\x81\x8c"); public static $expertStatusHtmlDefs = array(self::EXPERT_ACTIVE_STATUS => "\x3c\x73\x70\x61\156\40\x63\154\141\x73\163\75\x22\x62\141\144\147\145\40\142\x61\144\x67\145\55\x73\165\143\143\x65\x73\x73\x22\76\xe6\x9c\x89\xe6\x95\210\x3c\57\163\160\x61\156\x3e", self::EXPERT_HOLIDAY_STATUS => "\x3c\163\x70\x61\156\40\143\x6c\141\163\163\75\42\142\x61\144\147\145\x20\x62\141\144\x67\145\55\x73\x65\143\157\156\x64\141\162\x79\x22\76\344\xbc\221\345\201\x87\x3c\57\x73\x70\x61\x6e\x3e", self::PARTNER_LEAVE_STATUS => "\x3c\163\160\141\156\40\143\154\x61\x73\x73\75\42\142\x61\x64\147\145\40\142\x61\144\147\x65\55\x64\145\146\x61\x75\x6c\x74\42\x3e\xe7\246\xbb\xe8\201\214\x3c\x2f\x73\x70\x61\x6e\x3e"); const APP_ALL_STATUS = 0; const APP_ACTIVE_STATUS = 1; const APP_DISABLED_STATUS = 2; const APP_STATUS_DEFS = array(self::APP_ALL_STATUS => "\xe6\234\xaa\347\237\245", self::APP_ACTIVE_STATUS => "\346\234\x89\xe6\225\x88", self::PARTNER_LEAVE_STATUS => "\xe7\xa6\x81\xe7\224\xa8"); const APP_STATUS_HTML_DEFS = array(self::APP_ALL_STATUS => "\x3c\x73\x70\141\156\40\x63\154\141\x73\163\75\42\x62\x61\x64\147\145\40\142\141\x64\147\x65\55\144\145\x66\141\x75\x6c\164\42\x3e\346\234\xaa\xe7\x9f\xa5\74\57\x73\160\141\x6e\x3e", self::APP_ACTIVE_STATUS => "\74\x73\x70\141\x6e\x20\x63\x6c\x61\163\x73\75\42\x62\141\144\x67\x65\40\142\141\x64\147\145\x2d\x73\x75\143\x63\x65\x73\x73\42\76\346\234\x89\xe6\x95\210\x3c\57\x73\160\141\156\x3e", self::PARTNER_LEAVE_STATUS => "\74\x73\160\141\x6e\40\x63\154\x61\163\x73\x3d\x22\142\x61\x64\x67\x65\40\x62\x61\144\x67\145\55\x77\x61\x72\156\x69\x6e\147\x22\76\xe7\246\201\xe7\224\250\74\x2f\x73\160\141\156\x3e"); public static $iconClsDefs = array("\157\153" => "\151\143\x6f\x6e\x73\55\x74\x69\x63\153", "\143\x61\x6e\143\x65\154" => "\151\x63\x6f\x6e\x73\x2d\x63\162\x6f\163\163", "\x61\144\144" => "\146\x61\40\146\x61\55\160\x6c\x75\163\x2d\143\151\162\x63\x6c\x65", "\x65\x64\151\x74" => "\146\x61\x20\x66\x61\x2d\160\x65\x6e\143\151\154\x2d\163\161\x75\141\x72\x65", "\x64\145\154\x65\x74\145" => "\146\141\x20\x66\x61\x2d\x74\162\141\163\x68\x2d\157", "\x76\151\145\x77" => "\x66\141\x20\x66\x61\55\x65\171\145", "\x73\145\141\162\x63\150" => "\x66\x61\x20\x66\x61\55\x73\x65\x61\162\143\150", "\x72\x65\x73\x65\x74" => "\146\x61\40\146\x61\x2d\162\x65\x70\x6c\x79", "\163\141\x76\x65" => "\146\x61\x20\x66\x61\55\x73\141\x76\x65", "\x72\145\x66\162\x65\x73\x68" => "\146\x61\40\146\x61\x2d\162\145\146\162\145\x73\x68"); public static $appointIntervalDefs = array("\x39\x3a\x30\x30\x2d\61\x30\72\x30\x30", "\x31\x30\72\x30\x30\x2d\x31\x31\x3a\x30\x30", "\x31\61\x3a\x30\x30\55\x31\x32\x3a\60\x30", "\61\x32\x3a\x30\x30\x2d\61\63\72\x30\60", "\x31\x33\x3a\x30\60\x2d\x31\64\x3a\60\60", "\61\x34\x3a\x30\x30\x2d\x31\65\72\x30\x30", "\x31\65\72\x30\x30\x2d\61\66\72\x30\x30", "\x31\x36\x3a\x30\60\x2d\61\x37\x3a\60\x30", "\x31\67\72\60\60\x2d\61\70\72\60\60", "\x31\70\72\60\60\x2d\61\71\72\x30\x30", "\x31\x39\72\60\60\x2d\x32\x30\x3a\60\x30", "\x32\60\72\x30\x30\x2d\x32\x31\x3a\60\x30"); const APPOINT_START_TIME = "\60\x39\x3a\60\x30"; const APPOINT_END_TIME = "\x32\x31\x3a\60\60"; public static $appointDayDefs = array(1 => "\xe6\x98\237\346\x9c\x9f\344\270\x80", 2 => "\xe6\x98\237\xe6\234\x9f\344\272\214", 3 => "\346\230\x9f\346\234\x9f\344\xb8\211", 4 => "\346\x98\237\346\x9c\x9f\xe5\233\233", 5 => "\346\230\x9f\346\234\237\344\272\x94", 6 => "\xe6\230\x9f\xe6\x9c\x9f\xe5\205\xad", 0 => "\xe6\x98\x9f\346\x9c\237\xe6\227\xa5"); const ORDER_PENDING_STATUS = 1; const ORDER_APPOINTED_STATUS = 2; const ORDER_FINISH_STATUS = 3; const ORDER_CANCELLED_STATUS = 4; public static $orderStatusDefs = array(self::ORDER_PENDING_STATUS => "\345\xbe\205\xe7\241\256\xe8\256\xa4", self::ORDER_APPOINTED_STATUS => "\345\xb7\xb2\xe9\xa2\204\347\272\246", self::ORDER_FINISH_STATUS => "\xe5\267\xb2\xe5\xae\x8c\xe6\210\220", self::ORDER_CANCELLED_STATUS => "\345\267\262\345\x8f\x96\xe6\xb6\210"); public static $orderStatusHtmlDefs = array(self::ORDER_PENDING_STATUS => "\74\x73\160\141\156\x20\x63\x6c\141\x73\163\x3d\42\x62\x61\x64\147\x65\40\x62\141\x64\x67\145\x2d\x73\145\143\157\x6e\144\x61\162\171\42\76\345\276\205\xe7\241\xae\350\xae\xa4\74\x2f\x73\x70\x61\x6e\76", self::ORDER_APPOINTED_STATUS => "\74\163\x70\x61\x6e\40\x63\x6c\x61\x73\x73\75\x22\x62\x61\144\147\145\x20\x62\x61\144\x67\145\55\x73\x75\x63\x63\x65\163\x73\x22\76\xe5\267\262\xe9\xa2\x84\347\xba\xa6\74\57\x73\160\x61\x6e\76", self::ORDER_FINISH_STATUS => "\x3c\163\x70\141\x6e\x20\143\x6c\x61\x73\x73\75\x22\x62\x61\x64\147\x65\40\142\x61\144\147\145\55\x69\156\x66\x6f\x22\76\xe5\267\xb2\345\256\214\xe6\x88\220\x3c\x2f\163\x70\x61\156\x3e", self::ORDER_CANCELLED_STATUS => "\74\163\x70\141\x6e\x20\143\154\x61\x73\x73\75\42\142\141\144\x67\x65\40\x62\141\x64\x67\x65\55\144\141\x6e\147\x65\162\x22\76\xe5\267\xb2\xe5\217\x96\xe6\xb6\x88\74\x2f\163\x70\x61\156\76"); public static $orderStatusMpHtmlDefs = array(self::ORDER_PENDING_STATUS => "\74\x69\157\156\55\x74\x65\x78\x74\x20\143\157\154\157\162\x3d\42\163\145\143\157\156\144\x61\162\171\x22\x3e\xe5\xbe\x85\347\xa1\xae\350\xae\244\x3c\x2f\x69\x6f\x6e\x2d\x74\x65\170\x74\x3e", self::ORDER_APPOINTED_STATUS => "\x3c\x69\157\x6e\x2d\x74\x65\170\x74\40\143\157\154\x6f\x72\75\42\x61\x63\x74\x69\x6f\x6e\42\x3e\345\267\xb2\351\xa2\204\xe7\272\xa6\x3c\x2f\x69\x6f\156\x2d\x74\x65\x78\164\76", self::ORDER_FINISH_STATUS => "\x3c\151\157\x6e\55\x74\145\170\x74\40\x63\157\154\x6f\x72\x3d\42\x70\x72\151\155\x61\162\171\x22\x3e\xe5\xb7\262\345\xae\214\xe6\210\x90\x3c\x2f\151\x6f\156\x2d\x74\x65\170\x74\76", self::ORDER_CANCELLED_STATUS => "\x3c\x69\157\x6e\x2d\x74\x65\x78\x74\40\x63\x6f\154\x6f\x72\75\x22\144\141\156\147\145\x72\42\76\xe5\267\xb2\xe5\217\226\346\266\210\x3c\57\x69\157\156\55\x74\x65\x78\x74\76"); const APPOINT_FACE2FACE_MODE = 1; const APPOINT_VIDEO_MODE = 2; public static $appointModeDefs = array(self::APPOINT_FACE2FACE_MODE => "\351\235\242\xe5\xaf\xb9\xe9\x9d\242\345\222\xa8\xe8\xaf\242", self::APPOINT_VIDEO_MODE => "\350\247\206\351\242\221\xe5\222\250\350\xaf\242"); public static $appointModeHtmlDefs = array(self::APPOINT_FACE2FACE_MODE => "\x3c\x73\x70\x61\156\40\143\154\x61\163\x73\75\42\142\141\x64\147\x65\40\142\141\x64\x67\145\55\160\162\151\x6d\141\162\x79\42\x20\x74\151\164\x6c\x65\x3d\42\xe9\235\xa2\xe5\257\271\xe9\x9d\xa2\345\222\250\350\xaf\xa2\42\76\74\151\40\x63\154\x61\x73\163\75\42\146\141\x20\x66\x61\x2d\x75\163\145\162\42\x3e\74\x2f\x69\76\74\57\163\x70\x61\156\76", self::APPOINT_VIDEO_MODE => "\74\x73\x70\x61\x6e\x20\x63\154\x61\163\x73\75\42\x62\x61\x64\147\x65\40\142\x61\x64\x67\x65\x2d\144\141\156\147\x65\162\42\x20\x74\151\164\x6c\x65\x3d\x22\xe8\247\x86\xe9\xa2\221\345\x92\xa8\350\xaf\xa2\x22\76\x3c\x69\40\143\154\141\163\x73\x3d\42\x66\141\x20\146\141\55\x76\151\x64\145\157\x2d\143\x61\155\145\x72\x61\42\x3e\74\x2f\x69\76\74\57\163\160\141\156\76"); const SUBJECT_ORDER_UNFINISHED_STATUS = 0; const SUBJECT_ORDER_FINISHED_STATUS = 1; public static $subjectOrderStatusDefs = array(self::SUBJECT_ORDER_UNFINISHED_STATUS => "\xe6\234\xaa\345\256\214\xe6\210\220", self::SUBJECT_ORDER_FINISHED_STATUS => "\345\xb7\262\xe5\xae\x8c\xe6\x88\x90"); public static $subjectOrderStatusHtmlDefs = array(self::SUBJECT_ORDER_UNFINISHED_STATUS => "\x3c\x73\x70\x61\156\x20\143\x6c\141\x73\x73\75\42\x62\x61\x64\147\x65\40\142\x61\144\147\x65\55\163\145\x63\157\156\x64\x61\162\x79\x22\x3e\xe6\234\252\xe5\xae\214\346\x88\x90\74\57\163\x70\141\x6e\76", self::SUBJECT_ORDER_FINISHED_STATUS => "\74\x73\160\141\x6e\x20\x63\x6c\x61\163\163\x3d\x22\142\141\144\x67\145\40\x62\141\144\x67\145\55\151\x6e\x66\x6f\x22\76\xe5\267\xb2\345\256\x8c\346\x88\220\x3c\57\163\160\141\x6e\x3e"); const SURVEY_ENTER_PERSONAL_DATA_NAME = "\156\141\155\x65"; const SURVEY_ENTER_PERSONAL_DATA_SEX = "\163\145\170"; const SURVEY_ENTER_PERSONAL_DATA_AGE = "\x61\147\145"; const SURVEY_ENTER_PERSONAL_DATA_MOBILE = "\155\157\x62\151\154\x65"; const SURVEY_ENTER_PERSONAL_DATA_ADDRESS = "\141\144\144\x72\145\163\163"; const SURVEY_ENTER_PERSONAL_DATA_ORGANIZATION = "\x6f\x72\147\141\156\x69\x7a\x61\x74\x69\x6f\x6e"; const SURVEY_ENTER_PERSONAL_DATA_ID_CARD = "\151\144\x5f\x63\141\x72\x64"; const SURVEY_ENTER_PERSONAL_DATA_ITEMS = array(self::SURVEY_ENTER_PERSONAL_DATA_NAME => "\xe5\247\x93\xe5\x90\215", self::SURVEY_ENTER_PERSONAL_DATA_SEX => "\xe6\x80\247\xe5\x88\253", self::SURVEY_ENTER_PERSONAL_DATA_AGE => "\345\xb9\xb4\xe9\276\204", self::SURVEY_ENTER_PERSONAL_DATA_MOBILE => "\xe6\211\213\346\234\272", self::SURVEY_ENTER_PERSONAL_DATA_ADDRESS => "\xe5\234\xb0\345\x9d\x80", self::SURVEY_ENTER_PERSONAL_DATA_ORGANIZATION => "\347\xbb\204\xe7\273\207", self::SURVEY_ENTER_PERSONAL_DATA_ID_CARD => "\350\272\253\xe4\xbb\275\350\xaf\x81"); const STORE_INDEX_SECTION_BANNER = 1; const STORE_INDEX_SECTION_POPULAR = 2; const STORE_INDEX_SECTION_FEATURED = 3; const STORE_INDEX_SECTIONS = array(self::STORE_INDEX_SECTION_BANNER => "\350\275\xae\346\222\xad", self::STORE_INDEX_SECTION_POPULAR => "\xe7\x83\xad\351\227\xa8", self::STORE_INDEX_SECTION_FEATURED => "\347\xb2\276\xe9\x80\211"); const STORE_BOTTOM_TAB_INDEX = 1; const STORE_BOTTOM_TAB_PSYCHOLOGY = 2; const STORE_BOTTOM_TAB_EXPERT = 3; const STORE_BOTTOM_TAB_MY = 4; const STORE_BOTTOM_TAB_HEALTH = 5; const STORE_BOTTOM_TAB = array(self::STORE_BOTTOM_TAB_INDEX => "\351\246\x96\xe9\xa1\xb5", self::STORE_BOTTOM_TAB_PSYCHOLOGY => "\xe6\xb5\x8b\350\257\x84", self::STORE_BOTTOM_TAB_EXPERT => "\xe9\xa2\204\xe7\272\xa6", self::STORE_BOTTOM_TAB_MY => "\346\210\221\347\232\x84", self::STORE_BOTTOM_TAB_HEALTH => "\xe5\x81\245\345\272\xb7"); }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+namespace app\index\logic;
+class Defs{
+	const AUTHORIZE_READ_ONLY_TYPE = 1;//只读
+    const AUTHORIZE_READ_WRITE_TYPE = 2;//读写
+	const AUTHORIZE_TYPE_DEFS = [
+		self::AUTHORIZE_READ_ONLY_TYPE=>'只读',
+		self::AUTHORIZE_READ_WRITE_TYPE=>'读写'
+	];
+	/** 附件状态定义 */
+	const ATTACHMENT_OK = 1; //正常
+	const ATTACHMENT_DEL = -1; //删除
+
+	/************************************************************** */
+	//量表的状态定义
+	//const SUBJECT_UNKNOWN_STATUS = 0;//未知
+	const ENTITY_DRAFT_STATUS = 1;//草稿
+	const ENTITY_PUBLISH_STATUS = 2;//发布
+	const ENTITY_END_STATUS = 3;//中止服务
+	public static $entityStatusDefs = [
+		//self::SUBJECT_UNKNOWN_STATUS=>'未知',
+		self::ENTITY_DRAFT_STATUS=>'草稿',
+		self::ENTITY_PUBLISH_STATUS=>'发布',
+		self::ENTITY_END_STATUS=>'中止服务'
+	];
+	public static $entityStatusHtmlDefs = [
+		//self::SUBJECT_UNKNOWN_STATUS=>'未知',
+		self::ENTITY_DRAFT_STATUS=>'<span class="badge badge-default">草稿</span>',
+		self::ENTITY_PUBLISH_STATUS=>'<span class="badge badge-success">发布</span>',
+		self::ENTITY_END_STATUS=>'<span class="badge badge-danger">中止服务</span>'
+	];
+	//专家状态定义
+	const EXPERT_ALL_STATUS = 0;
+	const EXPERT_ACTIVE_STATUS = 1;
+	const EXPERT_HOLIDAY_STATUS = 2;
+	const PARTNER_LEAVE_STATUS = 3;
+	public static $expertStatusDefs = [
+		self::EXPERT_ACTIVE_STATUS=>'有效',
+		self::EXPERT_HOLIDAY_STATUS=>'休假',
+		self::PARTNER_LEAVE_STATUS=>'离职'
+	];
+	public static $expertStatusHtmlDefs = [
+		self::EXPERT_ACTIVE_STATUS=>'<span class="badge badge-success">有效</span>',
+		self::EXPERT_HOLIDAY_STATUS=>'<span class="badge badge-secondary">休假</span>',
+		self::PARTNER_LEAVE_STATUS=>'<span class="badge badge-default">离职</span>'
+	];
+	//应用状态定义
+	const APP_ALL_STATUS = 0;
+	const APP_ACTIVE_STATUS = 1;
+	const APP_DISABLED_STATUS = 2;
+	const APP_STATUS_DEFS = [
+		self::APP_ALL_STATUS=>'未知',
+		self::APP_ACTIVE_STATUS=>'有效',
+		self::PARTNER_LEAVE_STATUS=>'禁用'
+	];
+	const APP_STATUS_HTML_DEFS = [
+		self::APP_ALL_STATUS=>'<span class="badge badge-default">未知</span>',
+		self::APP_ACTIVE_STATUS=>'<span class="badge badge-success">有效</span>',
+		self::PARTNER_LEAVE_STATUS=>'<span class="badge badge-warning">禁用</span>'
+	];
+	public static $iconClsDefs = [
+		//'ok'=>'fa fa-check',
+		//'cancel'=>'fa fa-close',
+		'ok'=>'icons-tick',
+		'cancel'=>'icons-cross',
+		'add'=>'fa fa-plus-circle',
+		'edit'=>'fa fa-pencil-square',
+		'delete'=>'fa fa-trash-o',
+		'view'=>'fa fa-eye',
+		'search'=>'fa fa-search',
+		'reset'=>'fa fa-reply',
+		'save'=>'fa fa-save',
+		'refresh'=>'fa fa-refresh'
+	];
+
+
+	public static $appointIntervalDefs = [
+		'9:00-10:00',
+		'10:00-11:00',
+		'11:00-12:00',
+		'12:00-13:00',
+		'13:00-14:00',
+		'14:00-15:00',
+		'15:00-16:00',
+		'16:00-17:00',
+		'17:00-18:00',
+		'18:00-19:00',
+		'19:00-20:00',
+		'20:00-21:00'
+	];
+	const APPOINT_START_TIME = '09:00';
+	const APPOINT_END_TIME = '21:00';
+
+	public static $appointDayDefs = [
+		1=>'星期一',
+		2=>'星期二',
+		3=>'星期三',
+		4=>'星期四',
+		5=>'星期五',
+		6=>'星期六',
+		0=>'星期日'
+	];
+    /**
+     * 预约订单的状态
+     */
+	const ORDER_PENDING_STATUS = 1;
+	const ORDER_APPOINTED_STATUS = 2;
+	const ORDER_FINISH_STATUS = 3;
+	const ORDER_CANCELLED_STATUS = 4;
+	public static $orderStatusDefs = [
+		self::ORDER_PENDING_STATUS=>'待确认',
+		self::ORDER_APPOINTED_STATUS=>'已预约',
+		self::ORDER_FINISH_STATUS=>'已完成',
+		self::ORDER_CANCELLED_STATUS=>'已取消'
+	];
+	public static $orderStatusHtmlDefs = [
+		self::ORDER_PENDING_STATUS=>'<span class="badge badge-secondary">待确认</span>',
+		self::ORDER_APPOINTED_STATUS=>'<span class="badge badge-success">已预约</span>',
+		self::ORDER_FINISH_STATUS=>'<span class="badge badge-info">已完成</span>',
+		self::ORDER_CANCELLED_STATUS=>'<span class="badge badge-danger">已取消</span>'
+	];
+	public static $orderStatusMpHtmlDefs = [
+		self::ORDER_PENDING_STATUS=>'<ion-text color="secondary">待确认</ion-text>',
+		self::ORDER_APPOINTED_STATUS=>'<ion-text color="action">已预约</ion-text>',
+		self::ORDER_FINISH_STATUS=>'<ion-text color="primary">已完成</ion-text>',
+		self::ORDER_CANCELLED_STATUS=>'<ion-text color="danger">已取消</ion-text>'
+	];
+
+	const APPOINT_FACE2FACE_MODE = 1;
+	const APPOINT_VIDEO_MODE = 2;
+	public static $appointModeDefs = [
+		self::APPOINT_FACE2FACE_MODE=>'面对面咨询',
+		self::APPOINT_VIDEO_MODE=>'视频咨询'
+	];
+	public static $appointModeHtmlDefs = [
+		self::APPOINT_FACE2FACE_MODE=>'<span class="badge badge-primary" title="面对面咨询"><i class="fa fa-user"></i></span>',
+		self::APPOINT_VIDEO_MODE=>'<span class="badge badge-danger" title="视频咨询"><i class="fa fa-video-camera"></i></span>'
+	];
+    /**
+     * 测评订单的状态
+     */
+    const SUBJECT_ORDER_UNFINISHED_STATUS = 0;
+    const SUBJECT_ORDER_FINISHED_STATUS = 1;
+    public static $subjectOrderStatusDefs = [
+        self::SUBJECT_ORDER_UNFINISHED_STATUS=>'未完成',
+        self::SUBJECT_ORDER_FINISHED_STATUS=>'已完成',
+    ];
+    public static $subjectOrderStatusHtmlDefs = [
+        self::SUBJECT_ORDER_UNFINISHED_STATUS=>'<span class="badge badge-secondary">未完成</span>',
+        self::SUBJECT_ORDER_FINISHED_STATUS=>'<span class="badge badge-info">已完成</span>',
+    ];
+
+	//测评购买模式
+    //const SUBJECT_TEST_PAY_MODEL = 1;//先测评再购买
+    //const SUBJECT_PAY_TEST_MODEL = 2;//先购买再测评
+
+    const SURVEY_ENTER_PERSONAL_DATA_NAME = 'name';
+    const SURVEY_ENTER_PERSONAL_DATA_SEX = 'sex';
+    const SURVEY_ENTER_PERSONAL_DATA_AGE = 'age';
+    const SURVEY_ENTER_PERSONAL_DATA_MOBILE = 'mobile';
+    const SURVEY_ENTER_PERSONAL_DATA_ADDRESS = 'address';
+    const SURVEY_ENTER_PERSONAL_DATA_ORGANIZATION = 'organization';
+    const SURVEY_ENTER_PERSONAL_DATA_ID_CARD = 'id_card';
+
+    const SURVEY_ENTER_PERSONAL_DATA_ITEMS = [
+        self::SURVEY_ENTER_PERSONAL_DATA_NAME=>'姓名',
+        self::SURVEY_ENTER_PERSONAL_DATA_SEX=>'性别',
+        self::SURVEY_ENTER_PERSONAL_DATA_AGE=>'年龄',
+        self::SURVEY_ENTER_PERSONAL_DATA_MOBILE=>'手机',
+        self::SURVEY_ENTER_PERSONAL_DATA_ADDRESS=>'地址',
+        self::SURVEY_ENTER_PERSONAL_DATA_ORGANIZATION=>'组织',
+        self::SURVEY_ENTER_PERSONAL_DATA_ID_CARD=>'身份证'
+    ];
+    //store index sections
+    const STORE_INDEX_SECTION_BANNER = 1;//轮播
+    const STORE_INDEX_SECTION_POPULAR = 2;//热门
+    const STORE_INDEX_SECTION_FEATURED= 3;//精选
+    const STORE_INDEX_SECTIONS = [
+        self::STORE_INDEX_SECTION_BANNER=>'轮播',
+        self::STORE_INDEX_SECTION_POPULAR=>'热门',
+        self::STORE_INDEX_SECTION_FEATURED=>'精选'
+    ];
+    //store bottom tabs
+    const STORE_BOTTOM_TAB_INDEX = 1;//首页
+    const STORE_BOTTOM_TAB_PSYCHOLOGY = 2;//测评
+    const STORE_BOTTOM_TAB_EXPERT = 3;//预约
+    const STORE_BOTTOM_TAB_MY = 4;//我的
+    const STORE_BOTTOM_TAB_HEALTH = 5;//健康
+    const STORE_BOTTOM_TAB = [
+        self::STORE_BOTTOM_TAB_INDEX=>'首页',
+        self::STORE_BOTTOM_TAB_PSYCHOLOGY=>'测评',
+        self::STORE_BOTTOM_TAB_EXPERT=>'预约',
+        self::STORE_BOTTOM_TAB_MY=>'我的',
+        self::STORE_BOTTOM_TAB_HEALTH=>'健康'
+    ];
+}
+?>

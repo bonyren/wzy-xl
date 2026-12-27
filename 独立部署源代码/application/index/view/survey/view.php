@@ -1,6 +1,7 @@
 <?php
 use app\index\logic\Defs as IndexDefs;
 ?>
+<div class="subject-detail">
 <table class="table table-bordered table-sm" cellpadding="5">
     <tr>
         <td class="table-active" style="width: 15%;">图片</td>
@@ -64,3 +65,4 @@ use app\index\logic\Defs as IndexDefs;
         </td>
     </tr>
 </table>
+</div>

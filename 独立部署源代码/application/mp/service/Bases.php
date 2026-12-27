@@ -1,2 +1,29 @@
 <?php
- namespace app\mp\service; class Bases { protected static $_instances = array(); protected function __construct() { } public static function I() { goto p5XQc; O29RN: self::$_instances[$class] = new static(); goto KFoG0; N2_w9: if (isset(self::$_instances[$class])) { goto sPloz; } goto O29RN; p5XQc: $class = get_called_class(); goto N2_w9; KFoG0: sPloz: goto Bd4df; Bd4df: return self::$_instances[$class]; goto VcRNx; VcRNx: } }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+namespace app\mp\service;
+class Bases
+{
+    protected static $_instances = [];
+
+    protected function __construct(){}
+
+    /**
+     * @return static
+     */
+    public static function I()
+    {
+        $class = get_called_class();
+        if (!isset(self::$_instances[$class])) {
+            self::$_instances[$class] = new static();
+        }
+        return self::$_instances[$class];
+    }
+}

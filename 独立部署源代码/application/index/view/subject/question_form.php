@@ -39,7 +39,7 @@ use app\index\logic\Defs as IndexDefs;
     margin-bottom: 0px;
 }
 </style>
-<link rel="stylesheet" href="/static/mp/css/weui.min.css?<?=STATIC_VER?>">
+<link rel="stylesheet" href="/static/mp.ionic/css/weui.min.css?<?=STATIC_VER?>">
 <div class="form-container">
     <div class="form-body">
         <div class="clearfix" style="width:100%;height:100%;">

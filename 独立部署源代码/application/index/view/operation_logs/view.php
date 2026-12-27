@@ -1,6 +1,7 @@
 <?php
 use app\index\service\OperationLogs as OperationLogsService;
 ?>
+<div class="subject-detail">
 <table class="table table-bordered table-sm" cellpadding="5">
     <tr>
         <td class="table-active" style="width: 20%;">类别</td>
@@ -35,3 +36,4 @@ use app\index\service\OperationLogs as OperationLogsService;
         <td><?=$log['ip']?></td>
     </tr>
 </table>
+</div>

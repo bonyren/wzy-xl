@@ -5,51 +5,47 @@ use app\Defs;
 include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 ?>
 <ion-app>
-<ion-header>
+<ion-header class="wzy-topbar ion-no-border">
     <ion-toolbar>
         <ion-buttons slot="start" id="nav-top-buttons">
             <ion-button size="small" href="<?=$_home_url?>"><ion-icon slot="start" name="chevron-back-outline"></ion-icon>后退</ion-button>
         </ion-buttons>
-        <ion-title color="medium">量表测评答题</ion-title>
+        <ion-title><span class="wzy-topbar-title">量表测评答题</span></ion-title>
     </ion-toolbar>
 </ion-header>
-<ion-content color="bg">
-<ion-card class="test_box" color="light">
-    <!--
-    <ion-card-header class="test_box_title ion-no-padding">
-        <?=$subject['name']?>
-    </ion-card-header>
-    -->
-    <ion-card-content class="test_box_head ion-no-padding">
-        <div class="test_box_head_label"><?=$subject['name']?></div>
-        <div class="test_box_head_progress">
-            <div class="test_box_head_progress_label">
-                <ion-text id="item_no" class="current"><?=$order['test_items']+1?></ion-text>
-                <span class="total"><span>/&nbsp;</span><?=$order['total_items']?></span>
-            </div>
-            <div class="test_box_head_progress_bar">
-                <ion-progress-bar id="progress-cur-bar" type="determinate" color="success" value="<?=($order['test_items']+1)/$order['total_items']?>">
-                </ion-progress-bar>
+<ion-content id="page-subject-test">
+    <section class="wzy-test-card">
+        <!-- 量表与进度 -->
+        <div class="wzy-test-head">
+            <div class="wzy-test-subject"><?=$subject['name']?></div>
+            <div class="wzy-test-progress">
+                <div class="wzy-test-progress-num"><span id="item_no"><?=$order['test_items']+1?></span><span class="wzy-test-total">/ <?=$order['total_items']?></span></div>
+                <div class="wzy-test-progress-track">
+                    <ion-progress-bar id="progress-cur-bar" type="determinate" value="<?=($order['test_items']+1)/$order['total_items']?>"></ion-progress-bar>
+                </div>
             </div>
         </div>
-    </ion-card-content>
-    <ion-card-content class="test_box_content">
-        <h1 id="item_title" class="title"></h1>
-        <div id="item_type" class="type"></div>
-        <ion-grid id="item_options"></ion-grid>
-    </ion-card-content>
-</ion-card>
+        <!-- 题目与选项 -->
+        <div class="wzy-test-body">
+            <div id="item_type" class="type"></div>
+            <h1 id="item_title" class="title"></h1>
+            <ion-grid id="item_options" class="<?=$subject['test_option_col_layout'] >= 4 ? 'is-compact' : ''?>"></ion-grid>
+        </div>
+    </section>
 </ion-content>
-<ion-footer>
+<ion-footer class="wzy-action-footer">
     <ion-toolbar>
-    <?php if($subject['test_allow_back']){ ?>
-        <ion-buttons slot="start" id="prevBtns">
-            <ion-button id="prevBtn" color="medium" fill="solid">上一题</ion-button>
-        </ion-buttons>
-    <?php } ?>
-        <ion-buttons slot="end" id="nextBtns" style="display: none;">
-            <ion-button id="nextBtn" color="action" fill="solid" size="large" strong="true">下一题</ion-button>
-        </ion-buttons>
+        <div class="wzy-action-bar">
+        <?php if($subject['test_allow_back']){ ?>
+            <div id="prevBtns" class="wzy-action-prev">
+                <ion-button id="prevBtn" class="wzy-btn-ghost" fill="outline">上一题</ion-button>
+            </div>
+        <?php } ?>
+            <div id="nextBtns" class="wzy-action-main" style="display: none;">
+                <ion-button id="nextBtn" class="wzy-btn-primary" fill="solid">下一题</ion-button>
+            </div>
+            <span class="wzy-action-hint">点选答案后自动进入下一题</span>
+        </div>
     </ion-toolbar>
 </ion-footer>
 </ion-app>
@@ -332,6 +328,9 @@ include APP_PATH . "mp/view/common/script_no_weixin.php";
                     $(this).closest('.input_box').removeClass('active');
                 }
             }
+        });
+        window.addEventListener('beforeunload', function(event){
+            //event.returnValue="确定离开当前页面吗？";
         });
     });
 </script>

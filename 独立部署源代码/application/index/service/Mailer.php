@@ -1,2 +1,72 @@
 <?php
- namespace app\index\service; use PHPMailer\PHPMailer\PHPMailer; use PHPMailer\PHPMailer\Exception; class Mailer extends Base { protected $config = array("\x45\x4d\x41\111\x4c\137\x53\x4d\x54\x50" => '', "\x45\115\101\111\x4c\137\x50\x4f\122\124" => 25, "\105\115\101\111\x4c\137\x55\x53\105\122" => '', "\x45\x4d\101\111\114\x5f\x50\x57\104" => '', "\105\x4d\x41\111\x4c\x5f\106\x52\x4f\x4d\x5f\101\x44\x44\x52\105\123\x53" => '', "\105\115\x41\111\x4c\x5f\x46\x52\117\x4d\x5f\116\x41\x4d\x45" => ''); public $isHtml = false; protected function __construct() { $this->config = array_merge($this->config, ["\x45\x4d\101\x49\x4c\x5f\123\x4d\x54\x50" => systemSetting("\x45\115\x41\111\114\137\x53\x4d\124\x50"), "\105\x4d\x41\111\114\x5f\x50\x4f\122\124" => systemSetting("\105\115\101\x49\114\137\120\x4f\x52\x54"), "\x45\x4d\101\111\114\137\x55\123\105\122" => systemSetting("\x45\115\x41\111\x4c\137\x55\x53\x45\x52"), "\x45\115\101\x49\x4c\137\x50\127\104" => systemSetting("\x45\115\101\111\114\x5f\x50\x57\x44"), "\x45\x4d\x41\111\x4c\x5f\x46\x52\117\x4d\x5f\x41\x44\104\122\105\x53\123" => systemSetting("\x45\115\101\x49\x4c\x5f\x46\x52\117\x4d\137\101\x44\104\x52\105\x53\x53"), "\x45\115\101\111\x4c\x5f\106\x52\117\115\x5f\x4e\101\115\x45" => systemSetting("\x45\115\101\x49\x4c\x5f\106\122\117\x4d\137\x4e\x41\x4d\x45")]); } public function send($to, $subject, $content) { goto YRw1T; Po3P1: $phpMailer->SMTPOptions = []; goto hplnS; PNeeS: $phpMailer->Debugoutput = "\150\164\155\x6c"; goto I2glF; OKgkM: if (!(empty($this->config["\x45\115\101\x49\114\x5f\x53\115\x54\x50"]) || empty($this->config["\x45\115\101\111\114\x5f\x50\117\x52\124"]))) { goto SA0mD; } goto K4uHJ; HG5KK: $phpMailer->Mailer = "\163\x6d\x74\x70"; goto DBw2S; QETIK: $phpMailer->Body = $content; goto Y1A2e; K4uHJ: return false; goto uDuvW; bbfgs: $phpMailer->SMTPDebug = 0; goto PNeeS; FH2bA: $phpMailer->SMTPAuth = true; goto k5_sW; n3BWH: CfQ6w: goto OKgkM; wYKP7: if ($result) { goto FbsVw; } goto HTcoY; wU3AQ: $phpMailer->Username = $this->config["\x45\115\101\x49\114\137\x55\123\105\122"]; goto ZGZn_; HTcoY: $mailError = $phpMailer->ErrorInfo; goto D0Qdj; i0EpI: $phpMailer->SMTPAutoTLS = false; goto HG5KK; y5hQU: return $result; goto ZRr4A; UPBLs: $phpMailer->SingleTo = false; goto tSGCV; hplnS: $phpMailer->Subject = $subject; goto QETIK; Pymj9: $result = $phpMailer->send(); goto wYKP7; cfR5y: $phpMailer = new PHPMailer(null); goto UPBLs; k5_sW: $phpMailer->SMTPSecure = ''; goto i0EpI; ZGZn_: $phpMailer->Password = $this->config["\x45\x4d\101\x49\x4c\x5f\120\127\x44"]; goto FH2bA; D0Qdj: FbsVw: goto y5hQU; pnKO9: return false; goto n3BWH; IT96h: $phpMailer->SetFrom($this->config["\105\x4d\101\x49\x4c\137\x46\x52\x4f\x4d\x5f\101\104\104\122\105\x53\123"], $this->config["\105\x4d\101\111\114\137\x46\x52\117\x4d\x5f\116\x41\115\105"]); goto Po3P1; I2glF: $phpMailer->Host = $this->config["\x45\115\x41\x49\x4c\137\123\115\x54\x50"]; goto JAuCz; uDuvW: SA0mD: goto cfR5y; Y1A2e: $phpMailer->isHTML($this->isHtml); goto dSeFj; dSeFj: $phpMailer->addAddress($to); goto Pymj9; JAuCz: $phpMailer->Port = $this->config["\x45\x4d\101\111\114\x5f\120\117\x52\x54"]; goto wU3AQ; tSGCV: $phpMailer->CharSet = "\125\124\x46\x2d\x38"; goto bbfgs; YRw1T: if (!empty($to)) { goto CfQ6w; } goto pnKO9; DBw2S: $phpMailer->Sender = $this->config["\105\115\x41\111\x4c\x5f\x55\123\x45\x52"]; goto IT96h; ZRr4A: } }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+namespace app\index\service;
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+class Mailer extends Base
+{
+    protected $config = [
+        'EMAIL_SMTP' => '',
+        'EMAIL_PORT' => 25,
+        'EMAIL_USER' => '',
+        'EMAIL_PWD' => '',
+        'EMAIL_FROM_ADDRESS' => '',
+        'EMAIL_FROM_NAME' => '',
+    ];
+    public $isHtml = false;
+
+    protected function __construct() {
+        $this->config = array_merge($this->config, [
+            'EMAIL_SMTP' => systemSetting('EMAIL_SMTP'),
+            'EMAIL_PORT' => systemSetting('EMAIL_PORT'),
+            'EMAIL_USER' => systemSetting('EMAIL_USER'),
+            'EMAIL_PWD' => systemSetting('EMAIL_PWD'),
+            'EMAIL_FROM_ADDRESS' => systemSetting('EMAIL_FROM_ADDRESS'),
+            'EMAIL_FROM_NAME' => systemSetting('EMAIL_FROM_NAME'),
+        ]);
+    }
+
+    public function send($to, $subject, $content){
+        if(empty($to)){
+            return false;
+        }
+        if(empty($this->config['EMAIL_SMTP']) || empty($this->config['EMAIL_PORT'])){
+            return false;
+        }
+        $phpMailer = new PHPMailer(null);
+
+        $phpMailer->SingleTo = false;
+        $phpMailer->CharSet = 'UTF-8';
+        $phpMailer->SMTPDebug = 0;
+        $phpMailer->Debugoutput = 'html';
+        //initialize the smtp configuration
+        $phpMailer->Host = $this->config['EMAIL_SMTP'];
+        $phpMailer->Port = $this->config['EMAIL_PORT'];
+        $phpMailer->Username = $this->config['EMAIL_USER'];
+        $phpMailer->Password = $this->config['EMAIL_PWD'];
+        $phpMailer->SMTPAuth = true;
+        $phpMailer->SMTPSecure = '';
+        $phpMailer->SMTPAutoTLS = false;
+        $phpMailer->Mailer = 'smtp';
+        $phpMailer->Sender = $this->config['EMAIL_USER'];
+        $phpMailer->SetFrom($this->config['EMAIL_FROM_ADDRESS'], $this->config['EMAIL_FROM_NAME']);
+        $phpMailer->SMTPOptions = [];
+        $phpMailer->Subject = $subject;
+        $phpMailer->Body = $content;
+        $phpMailer->isHTML($this->isHtml);
+        $phpMailer->addAddress($to);
+        $result = $phpMailer->send();
+        if(!$result){
+            $mailError = $phpMailer->ErrorInfo;
+        }
+        return $result;
+    }
+}

@@ -1,6 +1,7 @@
 <?php
 use app\Defs;
 ?>
+<div class="subject-detail">
 <table class="table table-bordered table-sm">
     <tr>
         <td colspan="4" class="table-tr-caption">基本信息</td>
@@ -112,3 +113,4 @@ use app\Defs;
     </tr>
     -->
 </table>
+</div>

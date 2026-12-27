@@ -1,3 +1,4 @@
+<div class="subject-detail">
 <table class="table table-bordered table-sm" cellpadding="5">
     <tr>
         <td colspan="2" class="table-tr-caption">基本信息</td>
@@ -132,3 +133,4 @@
         <td><?=$infos['total_appoint_amount']?></td>
     </tr>
 </table>
+</div>

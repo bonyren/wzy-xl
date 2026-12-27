@@ -5,4 +5,10 @@
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^(.*)$ index.php/$1 [QSA,PT,L]
+  
+  #禁止对隐藏文件的访问
+  RewriteRule "(^|/)\." - [F]
+  <FilesMatch "\.(md|sql|json)$">
+    Require all denied
+  </FilesMatch>
 </IfModule>

@@ -2,17 +2,17 @@
 include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 ?>
 <ion-app>
-<ion-header>
+<ion-header class="wzy-topbar ion-no-border">
     <ion-toolbar>
         <ion-buttons slot="start" id="nav-top-buttons">
             <ion-button size="small" href="javascript:window.history.back();"><ion-icon slot="start" name="chevron-back-outline"></ion-icon>后退</ion-button>
         </ion-buttons>
-        <ion-title color="medium"><?=$pageTitle?></ion-title>
+        <ion-title><span class="wzy-topbar-title"><?=$pageTitle?></span></ion-title>
         <ion-buttons slot="end">
             <ion-button size="small" href="<?=$_home_url?>"><ion-icon slot="start" name="home-outline"></ion-icon>首页</ion-button>
         </ion-buttons>
     </ion-toolbar>
-    <ion-toolbar color="bg">
+    <ion-toolbar class="wzy-mt-tabs">
         <ion-segment id="tab-switch-segment" value="pending" disabled="false" class="center-block">
             <ion-segment-button value="pending">
                 <ion-label>未完成</ion-label>
@@ -23,82 +23,99 @@ include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
         </ion-segment>
     </ion-toolbar>
 </ion-header>
-<ion-content color="bg">
+<ion-content id="page-ucenter-tests" class="wzy-record-page">
 <div>
     <div id="tab-pending">
-        <ul class="wzy-subject-list">
+        <?php if (empty($rows)): ?>
+            <div class="wzy-empty">暂无未完成的测评</div>
+        <?php else: ?>
+        <ul class="wzy-mt-list">
             <?php foreach ($rows as $row): ?>
-            <ion-card class="wzy-subject-item ion-margin">
-                <div class="wzy-subject-brief">
-                    <div class="wzy-subject-left">
-                        <img class="wzy-subject-img img-thumbnail" src="<?=$row['image_url']?>">
+            <li class="wzy-mt-card">
+                <div class="wzy-mt-main">
+                    <div class="wzy-mt-cover">
+                        <img src="<?=$row['image_url']?>" alt="<?=$row['name']?>">
+                        <?php if($row['pay_status'] == \app\Defs::PAY_SUCCESS){ ?>
+                            <span class="wzy-mt-tag is-todo">待完成</span>
+                        <?php }else if($row['pay_status'] == \app\Defs::PAY_WAIT){ ?>
+                            <span class="wzy-mt-tag is-wait">待支付</span>
+                        <?php } ?>
                     </div>
-                    <div class="wzy-subject-right">
-                        <div class="wzy-subject-name"><?=$row['name']?></div>
-                        <div class="wzy-subject-text">
-                            <p>
+                    <div class="wzy-mt-body">
+                        <h3 class="wzy-mt-name"><?=$row['name']?></h3>
+                        <div class="wzy-mt-facts">
+                            <span><b><?=$row['items']?></b> 道题目</span>
                             <?php if(systemSetting('subject_show_price') == 'yes'){ ?>
-                                <span class="wzy-subject-price">￥<?=$row['order_amount']?></span> | 
+                                <span class="wzy-mt-price"><em>￥</em><?=$row['order_amount']?></span>
                             <?php } ?>
-                                <ion-text color="success"><?=$row['items']?></ion-text>道题目
-                            </p>
                         </div>
-                        <div class="wzy-subject-text">
-                            <p><?=date('Y-m-d H:i', strtotime($row['order_time']))?>创建</p>
+                        <div class="wzy-mt-times">
+                            <div class="wzy-mt-time">
+                                <span>创建</span><time><?=date('Y-m-d H:i', strtotime($row['order_time']))?></time>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="wzy-subject-opt">
+                <?php if($row['pay_status'] == \app\Defs::PAY_SUCCESS || $row['pay_status'] == \app\Defs::PAY_WAIT){ ?>
+                <div class="wzy-mt-actions">
                     <?php if($row['pay_status'] == \app\Defs::PAY_SUCCESS){ ?>
-                        <ion-button href="<?=url('mp/Subject/test',['order_no'=>$row['order_no']])?>" fill="outline" size="small" color="action">
+                        <ion-button class="wzy-mt-btn is-primary" href="<?=url('mp/Subject/test',['order_no'=>$row['order_no']])?>">
                             继续测评<ion-icon name="arrow-forward-circle-outline" slot="end"></ion-icon>
                         </ion-button>
-                    <?php }else if($row['pay_status'] == \app\Defs::PAY_WAIT){ ?>
-                        <ion-button onclick="payOrder('<?=$row['id']?>')" fill="outline" size="small" color="action">
+                    <?php } else { ?>
+                        <ion-button class="wzy-mt-btn is-teal" onclick="payOrder('<?=$row['id']?>')">
                             <ion-icon name="logo-yen" slot="start"></ion-icon>购买并测评
                         </ion-button>
                     <?php } ?>
                 </div>
-            </ion-card>
+                <?php } ?>
+            </li>
             <?php endforeach; ?>
         </ul>
+        <?php endif; ?>
     </div>
     <div id="tab-done" style="display: none;">
-        <ul class="wzy-subject-list">
+        <?php if (empty($rowsCompleted)): ?>
+            <div class="wzy-empty">暂无已完成的测评</div>
+        <?php else: ?>
+        <ul class="wzy-mt-list">
             <?php foreach ($rowsCompleted as $rowCompleted): ?>
-            <ion-card class="wzy-subject-item ion-margin">
-                <div class="wzy-subject-brief">
-                    <div class="wzy-subject-left">
-                        <img class="wzy-subject-img img-thumbnail" src="<?=$rowCompleted['image_url']?>">
+            <li class="wzy-mt-card">
+                <div class="wzy-mt-main">
+                    <div class="wzy-mt-cover">
+                        <img src="<?=$rowCompleted['image_url']?>" alt="<?=$rowCompleted['name']?>">
                     </div>
-                    <div class="wzy-subject-right">
-                        <div class="wzy-subject-name"><?=$rowCompleted['name']?></div>
-                        <div class="wzy-subject-text">
-                        <p>
+                    <div class="wzy-mt-body">
+                        <h3 class="wzy-mt-name"><?=$rowCompleted['name']?></h3>
+                        <div class="wzy-mt-facts">
+                            <span><b><?=$rowCompleted['items']?></b> 道题目</span>
                             <?php if(systemSetting('subject_show_price') == 'yes'){ ?>
-                                <span class="wzy-subject-price">￥<?=$rowCompleted['order_amount']?></span> | 
+                                <span class="wzy-mt-price"><em>￥</em><?=$rowCompleted['order_amount']?></span>
                             <?php } ?>
-                                <ion-text color="success"><?=$rowCompleted['items']?></ion-text>道题目
-                            </p>
                         </div>
-                        <div class="wzy-subject-text">
-                            <p><?=date('Y-m-d H:i', strtotime($rowCompleted['order_time']))?>开始</p>
-                        </div>
-                        <div class="wzy-subject-text">
-                            <p><?=date('Y-m-d H:i', strtotime($rowCompleted['finish_time']))?>完成</p>
+                        <div class="wzy-mt-times">
+                            <div class="wzy-mt-time">
+                                <span>开始</span><time><?=date('Y-m-d H:i', strtotime($rowCompleted['order_time']))?></time>
+                            </div>
+                            <div class="wzy-mt-time">
+                                <span>完成</span><time><?=date('Y-m-d H:i', strtotime($rowCompleted['finish_time']))?></time>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <?php if($rowCompleted['test_allow_view_report']){ ?>
-                    <div class="wzy-subject-opt">
-                        <ion-button href="<?=url('mp/Subject/report',['order_no'=>$rowCompleted['order_no']])?>" fill="outline" size="small" color="action">
+                    <div class="wzy-mt-actions">
+                        <ion-button class="wzy-mt-btn" href="<?=url('mp/Subject/report',['order_no'=>$rowCompleted['order_no']])?>">
                             查看报告<ion-icon name="reader-outline" slot="end"></ion-icon>
                         </ion-button>
                     </div>
+                <?php } else { ?>
+                    <div class="wzy-mt-note">报告暂未开放查看</div>
                 <?php } ?>
-            </ion-card>
+            </li>
             <?php endforeach; ?>
         </ul>
+        <?php endif; ?>
     </div>
 </div>
 </ion-content>

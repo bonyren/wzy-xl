@@ -1,2 +1,29 @@
 <?php
- namespace app\index\model; use think\Model; class Expert extends Base { protected $table = "\x65\170\160\145\x72\x74"; protected $pk = "\151\x64"; protected static $audit_fields = array("\162\145\141\154\x5f\x6e\141\155\x65" => "\xe7\234\237\xe5\xae\x9e\345\247\223\345\x90\x8d", "\143\145\154\154\160\x68\157\156\145" => "\346\x89\213\346\234\xba\345\x8f\xb7\xe7\xa0\201", "\x77\157\162\x6b\x70\x6c\141\143\x65" => "\xe5\xb7\xa5\xe4\xbd\234\345\x8d\225\xe4\xbd\x8d", "\x72\x65\x67\x69\163\x74\145\162\137\x74\151\x6d\145" => "\xe6\263\250\345\206\214\346\227\266\351\227\xb4"); protected static $audit_field_translates = array(); }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+
+namespace app\index\model;
+use think\Model;
+/*
+ */
+class Expert extends Base
+{
+    protected $table = 'expert';
+    protected $pk = 'id';
+    protected static $audit_fields = [
+        'real_name'=>'真实姓名',
+        'cellphone'=>'手机号码',
+        'workplace'=>'工作单位',
+        'register_time'=>'注册时间'
+    ];
+    protected static $audit_field_translates = [
+
+    ];
+}

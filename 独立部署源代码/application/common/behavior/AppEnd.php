@@ -16,9 +16,5 @@ use app\common\service\Redis as RedisService;
 
 class AppEnd{
     public function run(&$params){
-        //redis
-        if (Env::get('redis_enable')) {
-            RedisService::fini();
-        }
     }
 }

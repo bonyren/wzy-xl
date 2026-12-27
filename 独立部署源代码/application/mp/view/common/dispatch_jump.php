@@ -2,56 +2,34 @@
 include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 ?>
 <ion-app>
-<ion-header>
+<ion-header class="wzy-topbar ion-no-border">
     <ion-toolbar>
-        <ion-title color="medium">跳转提示</ion-title>
+        <ion-title><span class="wzy-topbar-title">跳转提示</span></ion-title>
     </ion-toolbar>
 </ion-header>
-<ion-content color="bg" class="ion-padding">
-    <ion-card>
-        <!--
-        <ion-card-header>
-            <ion-card-title>
-                <?php
-                /* 
-                    switch ($code){
-                        case 1:
-                            echo '<ion-icon name="happy" size="large" color="success"></ion-icon>';
-                            break;
-                        case 0:
-                            echo '<ion-icon name="alert-circle" size="large" color="danger"></ion-icon>';
-                            break;
-                        default:
-                    }
-                */      
-                ?><br/>
-            </ion-card-title>
-        </ion-card-header>
-        -->
-        <ion-card-content>
-            <?php 
+<ion-content class="wzy-status-page">
+    <div class="wzy-status">
+        <div class="wzy-status-icon<?=($code == 0) ? ' is-warning' : ''?>">
+            <?php
                 switch ($code){
                     case 1:
-                        echo '<ion-img src="/static/mp.ionic/img/success.png" style="height:80px;"></ion-img>';
+                        echo '<img src="/static/mp.ionic/img/success.png" alt="跳转中">';
                         break;
                     case 0:
-                        echo '<ion-img src="/static/mp.ionic/img/warning.png" style="height:80px;"></ion-img>';
+                        echo '<img src="/static/mp.ionic/img/warning.png" alt="提示">';
                         break;
                     default:
-                }      
+                }
             ?>
-            <h2 class="text-center"><?php echo(strip_tags($msg));?></h2>
-        </ion-card-content>
-        <ion-card-content id="dispatch-content">
-            <p class="text-center">
-            页面自动跳转，等待时间： <b id="wait"><?php echo($wait);?></b>
-            </p>
-            <p class="text-center ion-padding">
-                <ion-button id="href" href="<?php echo($url);?>" color="action" fill="solid" size="small">直接跳转</ion-button>
-            </p>
-        </ion-card-content>
-        
-    </ion-card>
+        </div>
+        <h2 class="wzy-status-title"><?php echo(strip_tags($msg));?></h2>
+        <div id="dispatch-content" class="wzy-status-content">
+            <p class="wzy-status-wait">页面自动跳转，等待时间：<b id="wait"><?php echo($wait);?></b></p>
+            <div class="wzy-status-actions">
+                <ion-button id="href" href="<?php echo($url);?>">直接跳转</ion-button>
+            </div>
+        </div>
+    </div>
 </ion-content>
 </ion-app>
 <?php

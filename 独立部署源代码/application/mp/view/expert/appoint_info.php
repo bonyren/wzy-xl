@@ -2,81 +2,78 @@
 include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 ?>
 <ion-app>
-<ion-header>
+<ion-header class="wzy-topbar ion-no-border">
     <ion-toolbar>
         <ion-buttons slot="start" id="nav-top-buttons">
             <ion-button size="small" href="javascript:window.history.back();"><ion-icon slot="start" name="chevron-back-outline"></ion-icon>后退</ion-button>
         </ion-buttons>
-        <ion-title color="medium">选择预约时间</ion-title>
+        <ion-title><span class="wzy-topbar-title">填写预约资料</span></ion-title>
         <ion-buttons slot="end">
             <ion-button size="small" href="<?=$_home_url?>"><ion-icon slot="start" name="home-outline"></ion-icon>首页</ion-button>
         </ion-buttons>
     </ion-toolbar>
-    <ion-toolbar color="bg" class="book-steps">
-        <ion-backdrop visible="true"></ion-backdrop>
-        <ion-segment value="info" disabled="false" class="center-block">
-            <ion-segment-button value="time">
-                <ion-label>时间</ion-label>
-            </ion-segment-button>
-            <ion-segment-button value="info">
-                <ion-label>资料</ion-label>
-            </ion-segment-button>
-            <ion-segment-button value="pay">
-                <ion-label>确认</ion-label>
-            </ion-segment-button>
-            <ion-segment-button value="success">
-                <ion-label>结果</ion-label>
-            </ion-segment-button>
-        </ion-segment>
-    </ion-toolbar>
 </ion-header>
-<ion-content color="bg">
+<ion-content id="page-appoint-info">
+    <!-- 步骤指示器 -->
+    <div class="wzy-steps">
+        <div class="wzy-step">时间</div>
+        <div class="wzy-step is-active">资料</div>
+        <div class="wzy-step">确认</div>
+        <div class="wzy-step">结果</div>
+    </div>
+
     <form id="bookForm" method="POST">
         <input type="hidden" name="expertId" id="expertId" value="<?=$infos['expertId']?>"/>
         <input type="hidden" name="appointDate" id="appointDate" value="<?=$infos['appointDate']?>"/>
         <input type="hidden" name="appointDuration" id="appointDuration" value="<?=$infos['appointDuration']?>"/>
         <input type="hidden" name="appointTime" id="appointTime" value="<?=$infos['appointTime']?>"/>
         <input type="hidden" name="appointMode" id="appointMode" value="<?=$infos['appointMode']?>"/>
-        <ion-list>
-            <ion-item color="section" lines="none">
-                <ion-text>请填写预约信息</ion-text>
-                <ion-button id="bookTips" slot="end" color="light" fill="solid" size="small">预约说明</ion-button>
-            </ion-item>
-            <ion-item>
-                <ion-label color="primary"><?=$infos['appointTimeFull']?></ion-label>
-            </ion-item>
-            <ion-item>
-                <ion-input id="name_input" name="realName" label="姓名" label-placement="stacked" type="text" 
-                    placeholder="请输入真实姓名" maxlength="16" required value="<?=$infos['realName']?>">
-                </ion-input>
-            </ion-item>
-            <ion-item>
-                <ion-input id="cellphone_input" name="cellphone" label="手机" label-placement="stacked" type="text" 
-                    placeholder="请输入手机号码" maxlength="11" required value="<?=$infos['cellphone']?>">
-                </ion-input>
-                <ion-button id="getVerify" color="action" slot="end">发送验证码</ion-button>
-            </ion-item>
-            <ion-item>
-                <ion-input id="sms_input" name="sms" label="验证码" label-placement="stacked" type="text" 
-                    placeholder="请输入短信验证码" maxlength="6" required>
-                </ion-input>
-            </ion-item>
-            <ion-item>
-                <ion-textarea id="remark_textarea" name="remark" label="备注" label-placement="stacked" placeholder="请输入" 
-                    helper-text="请备注一些特别的预约要求。" maxlength="100" counter="true" auto-grow="true"></ion-textarea>
-            </ion-item>
-        </ion-list>
+
+        <!-- 预约时间信息卡 -->
+        <div class="wzy-appoint-section">
+            <div class="wzy-appoint-section-head">
+                <h2 class="wzy-appoint-section-title">预约信息</h2>
+                <button type="button" id="bookTips" class="wzy-appoint-tips-btn">预约说明</button>
+            </div>
+            <div class="wzy-appoint-time-info"><?=$infos['appointTimeFull']?></div>
+        </div>
+
+        <!-- 资料填写卡片 -->
+        <div class="wzy-appoint-section">
+            <div class="wzy-appoint-section-head">
+                <h2 class="wzy-appoint-section-title">填写资料</h2>
+            </div>
+            <div class="wzy-spd-field">
+                <label class="wzy-spd-field-label" for="name_input">姓名</label>
+                <ion-input id="name_input" name="realName" type="text" placeholder="请输入真实姓名" maxlength="16" required value="<?=$infos['realName']?>"></ion-input>
+            </div>
+            <div class="wzy-spd-field">
+                <label class="wzy-spd-field-label" for="cellphone_input">手机</label>
+                <div class="wzy-appoint-phone-row">
+                    <ion-input id="cellphone_input" name="cellphone" type="text" placeholder="请输入手机号码" maxlength="11" required value="<?=$infos['cellphone']?>"></ion-input>
+                    <button type="button" id="getVerify" class="wzy-appoint-verify-btn">发送验证码</button>
+                </div>
+            </div>
+            <div class="wzy-spd-field">
+                <label class="wzy-spd-field-label" for="sms_input">验证码</label>
+                <ion-input id="sms_input" name="sms" type="text" placeholder="请输入短信验证码" maxlength="6" required></ion-input>
+            </div>
+            <div class="wzy-spd-field">
+                <label class="wzy-spd-field-label" for="remark_textarea">备注</label>
+                <ion-textarea id="remark_textarea" name="remark" placeholder="请输入备注信息" maxlength="100" auto-grow="true"></ion-textarea>
+            </div>
+        </div>
     </form>
 </ion-content>
-<ion-footer>
-  <ion-toolbar>
-    <ion-buttons slot="start">
-        <ion-button id="prevBtn" color="medium" fill="solid">上一步</ion-button>
-    </ion-buttons>
-    <ion-buttons slot="end">
-        <ion-button id="submitBtn" color="action" fill="solid">提交预约</ion-button>
-    </ion-buttons>
-  </ion-toolbar>
+<ion-footer class="wzy-action-footer">
+    <ion-toolbar>
+        <div class="wzy-action-bar">
+            <ion-button id="prevBtn" class="wzy-btn-ghost" fill="outline">上一步</ion-button>
+            <div class="wzy-action-main">
+                <ion-button id="submitBtn" class="wzy-btn-primary" fill="solid">提交预约</ion-button>
+            </div>
+        </div>
+    </ion-toolbar>
 </ion-footer>
 </ion-app>
 <?php
@@ -146,7 +143,7 @@ $(document).on('click', '#getVerify', function () {
     let _realname = $('input[name=realName]').val();
     let _cellphone = $('input[name=cellphone]').val();
     let _sms = $('input[name=sms]').val();
-    let _remark = document.getElementById('remark_textarea').value;        
+    let _remark = document.getElementById('remark_textarea').value;
     var regtel = /^0{0,1}(13|15|18|14|17|16|19)[0-9]{9}$/, regsms = /^\d{6}$/;
     if (!_realname) {
         TOAST.warning('请输入真实姓名');

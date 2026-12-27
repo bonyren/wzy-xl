@@ -1,2 +1,46 @@
 <?php
- namespace app\index\service; use think\Log; use think\Debug; use think\Db; use app\index\logic\Messages as MessagesLogic; use app\index\logic\Admins as AdminsLogic; class Messages extends Base { public function __construct() { } public function sendAdminMessage($title = '', $content = '') { goto G_Fve; X8Dpe: return true; goto TPJx8; PeWba: $adminsLogic = AdminsLogic::newObj(); goto cYxyg; XDApT: WFPKy: goto X8Dpe; G_Fve: $messagesLogic = MessagesLogic::newObj(); goto PeWba; cYxyg: $adminIds = $adminsLogic->getAdminIds(); goto mblVm; mblVm: foreach ($adminIds as $adminId) { goto qO5r0; LWlVk: g64XM: goto rXl3e; ii2pR: Log::error("\x66\141\x69\154\x65\x64\x20\164\157\40\141\144\144\40\155\x65\x73\163\x61\x67\x65\40\164\x6f\40{$adminId}"); goto QAHXy; qO5r0: $messageId = $messagesLogic->add(MessagesLogic::MESSAGE_ADMIN_SYSTEM_CATEGORY, empty($title) ? MessagesLogic::$messageCategoryDefs[MessagesLogic::MESSAGE_ADMIN_SYSTEM_CATEGORY] : mb_substr($title, 0, 200), empty($content) ? MessagesLogic::$messageCategoryDefs[MessagesLogic::MESSAGE_ADMIN_SYSTEM_CATEGORY] : $content, $adminId); goto Ipiz3; QAHXy: gvCS7: goto LWlVk; Ipiz3: if ($messageId) { goto gvCS7; } goto ii2pR; rXl3e: } goto XDApT; TPJx8: } }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+
+namespace app\index\service;
+use think\Log;
+use think\Debug;
+use think\Db;
+use app\index\logic\Messages as MessagesLogic;
+use app\index\logic\Admins as AdminsLogic;
+
+class Messages extends Base
+{
+    public function __construct(){}       
+    /**
+     * 系统通知(所有管理员)
+     *
+     * @param  mixed $title
+     * @param  mixed $content
+     * @return void
+     */
+    public function sendAdminMessage($title='', $content=''){
+        $messagesLogic = MessagesLogic::newObj();
+        $adminsLogic = AdminsLogic::newObj();
+
+        $adminIds = $adminsLogic->getAdminIds();
+        foreach($adminIds as $adminId) {
+            $messageId = $messagesLogic->add(
+                MessagesLogic::MESSAGE_ADMIN_SYSTEM_CATEGORY,
+                empty($title) ? MessagesLogic::$messageCategoryDefs[MessagesLogic::MESSAGE_ADMIN_SYSTEM_CATEGORY] : mb_substr($title, 0, 200),
+                empty($content) ? MessagesLogic::$messageCategoryDefs[MessagesLogic::MESSAGE_ADMIN_SYSTEM_CATEGORY] : $content,
+                $adminId);
+            if (!$messageId) {
+                Log::error("failed to add message to $adminId");
+            }
+        }
+        return true;
+    }
+}

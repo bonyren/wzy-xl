@@ -2,47 +2,44 @@
 include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 ?>
 <ion-app>
-<ion-header>
+<ion-header class="wzy-topbar ion-no-border">
     <ion-toolbar>
         <ion-buttons slot="start" id="nav-top-buttons">
             <ion-button size="small" href="javascript:window.history.back();"><ion-icon slot="start" name="chevron-back-outline"></ion-icon>后退</ion-button>
         </ion-buttons>
-        <ion-title color="medium">测评量表介绍</ion-title>
+        <ion-title><span class="wzy-topbar-title">测评量表介绍</span></ion-title>
     </ion-toolbar>
 </ion-header>
-<ion-content color="bg">
-    <ion-card mode='md'>
-        <img alt="<?=$subject['name']?>" src="<?=generateThumbnailUrl($subject['image_url'], 500, '/static/mp.ionic/img/banner-default.jpg')?>" 
-            style="width: 100%;"></img>
-        <ion-card-header>
-            <ion-card-title>
-                <h5><?php echo $subject['name']; ?></h5>
-            </ion-card-title>
-            <ion-card-subtitle>
-                <?php if($subject['items']>0){ ?>
-                    <ion-chip style="font-size: 0.6rem;">
-                        <ion-icon name="list-circle-outline"></ion-icon>
-                        <ion-text color="success"><?=$subject['items']?></ion-text>道题目
-                    </ion-chip>
-                <?php } ?>
-                <ion-chip style="font-size: 0.6rem;">
-                    <ion-icon name="people-outline"></ion-icon>
-                    <ion-text color="secondary"><?=formatTimes($subject['participants_show'])?></ion-text>人已测</span>
-                </ion-chip>
-            </ion-card-subtitle>
-        </ion-card-header>
-        <ion-card-content class="subject-detail-content">
+<ion-content id="page-subject-detail">
+    <!-- 量表封面 -->
+    <div class="wzy-detail-hero">
+        <img alt="<?=htmlspecialchars($subject['name'])?>" src="<?=generateThumbnailUrl($subject['image_url'], 500, '/static/mp.ionic/img/banner-default.jpg')?>">
+    </div>
+    <!-- 量表信息 -->
+    <section class="wzy-detail-card">
+        <h1 class="wzy-detail-title"><?=$subject['name']?></h1>
+        <div class="wzy-detail-meta">
+
+            <?php if($subject['items']>0){ ?>
+            <span class="wzy-detail-stat"><b><?=$subject['items']?></b> 道题目</span>
+            <?php } ?>
+            <span class="wzy-detail-stat"><b><?=formatTimes($subject['participants_show'])?></b> 人已测</span>
+        </div>
+        <h2 class="wzy-detail-section">测评介绍</h2>
+        <div class="subject-detail-content">
             <?=htmlspecialchars_decode($subject['subject_desc'])?>
-        </ion-card-content>
-    </ion-card>
+        </div>
+    </section>
 </ion-content>
-<ion-footer>
-    <ion-toolbar color="bg">
-        <ion-buttons slot="end">
-            <ion-button id="testBtn" color="action" fill="solid">
-                <ion-icon name="caret-forward-outline" slot="start"></ion-icon><span id="testBtnText">开始测评</span>
-            </ion-button>
-        </ion-buttons>
+<ion-footer class="wzy-action-footer">
+    <ion-toolbar>
+        <div class="wzy-action-bar">
+            <div class="wzy-action-main">
+                <ion-button id="testBtn" class="wzy-btn-primary" fill="solid">
+                    <ion-icon slot="start" name="caret-forward-outline"></ion-icon><span id="testBtnText">开始测评</span>
+                </ion-button>
+            </div>
+        </div>
     </ion-toolbar>
 </ion-footer>
 </ion-app>

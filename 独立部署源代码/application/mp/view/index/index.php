@@ -1,13 +1,22 @@
 <?php
 include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 use app\index\logic\Defs as IndexDefs;
+
+$storeName = trim($_studio['store_name'] ?? '');
+$storeDesc = trim($_studio['store_desc'] ?? '');
+$heroDesc = ($storeDesc !== '' && $storeDesc !== $storeName) ? $storeDesc : '专业心理量表，帮你看清情绪与状态背后的原因。';
+$showPrice = systemSetting('subject_show_price') == 'yes';
+$showBanner = in_array(IndexDefs::STORE_INDEX_SECTION_BANNER, $_studio['store_index_sections']) && !empty($banners);
+$showPopular = in_array(IndexDefs::STORE_INDEX_SECTION_POPULAR, $_studio['store_index_sections']) && !empty($populars);
+$showFeatured = in_array(IndexDefs::STORE_INDEX_SECTION_FEATURED, $_studio['store_index_sections']) && !empty($featureds);
+$showAssessEntry = in_array(IndexDefs::STORE_BOTTOM_TAB_PSYCHOLOGY, $_studio['store_bottom_tabs']);
 ?>
 <ion-app>
 <ion-tabs>
 <ion-tab>
-    <ion-header>
+    <ion-header class="wzy-topbar ion-no-border">
         <ion-toolbar>
-            <ion-title color="medium">首页</ion-title>
+            <ion-title><span class="wzy-topbar-title"><?=htmlspecialchars($storeName !== '' ? $storeName : '心理健康测评')?></span></ion-title>
         </ion-toolbar>
         <!--
         <ion-toolbar>
@@ -15,27 +24,25 @@ use app\index\logic\Defs as IndexDefs;
         </ion-toolbar>
         -->
     </ion-header>
-    <ion-content color="bg">
+    <ion-content id="page-index">
+        <!-- 品牌区 -->
+        <section class="wzy-hero">
+            <div class="wzy-hero-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h1 class="wzy-hero-title">读懂自己<br>从一次测评开始</h1>
+            <p class="wzy-hero-desc"><?=htmlspecialchars($heroDesc)?></p>
+            <?php if($showAssessEntry){ ?>
+            <a class="wzy-hero-cta" href="<?=url('mp/Subject/category')?>">开始测评</a>
+            <?php } ?>
+        </section>
         <!-- 头部轮播 -->
-        <?php
-        if(in_array(IndexDefs::STORE_INDEX_SECTION_BANNER, $_studio['store_index_sections'])){ 
-        ?>
+        <?php if($showBanner){ ?>
         <div id="swiper-top-banner" class="swiper">
             <ul class="swiper-wrapper">
-                <?php
-                foreach ($banners as $index=>$banner){
-                ?>
+                <?php foreach ($banners as $banner){ ?>
                 <li class="swiper-slide">
-                    <p>
-                        <a href="<?=url('mp/Subject/detail',['id'=>$banner['id']])?>">
-                            <img src="<?=generateThumbnailUrl($banner['banner_img'], 500)?>" alt="<?=$banner['name']?>">
-                        </a>
-                    </p>
-                    <!--
-                    <p class="subject-name" style="text-shadow:0px 0px #FFF, 1px 1px #000;">
-                        <?=$banner['name']?>
-                    </p>
-                    -->
+                    <a href="<?=url('mp/Subject/detail',['id'=>$banner['id']])?>">
+                        <img src="<?=generateThumbnailUrl($banner['banner_img'], 500)?>" alt="<?=htmlspecialchars($banner['name'])?>">
+                    </a>
                 </li>
                 <?php } ?>
             </ul>
@@ -43,112 +50,88 @@ use app\index\logic\Defs as IndexDefs;
         </div>
         <?php } ?>
         <!--热门测评-->
-        <?php
-        if(in_array(IndexDefs::STORE_INDEX_SECTION_POPULAR, $_studio['store_index_sections'])){ 
-        ?>
-        <?php
-            $slideCount = count($populars);
-        ?>
-        <div id="popular-subjects">
-            <div class="index-section-title"><span>热门测评</span></div>
+        <?php if($showPopular){ ?>
+        <section id="popular-subjects" class="wzy-section">
+            <div class="wzy-section-head">
+                <h2 class="wzy-section-title">热门测评</h2>
+                <span class="wzy-section-count">共 <?=count($populars)?> 项</span>
+            </div>
             <div id="swiper-popular-subjects" class="swiper">
                 <div class="swiper-wrapper">
-                    <?php $i=0;
-                    while($i<$slideCount){
-                        $popular = $populars[$i];
-                        if($i%2 == 0){
-                            echo '<div class="swiper-slide">';
-                        }
-                    ?>
-                        <ion-card class="subject-card" data-subject-id="<?=$popular['id']?>">
-                            <img src="<?=$popular['image_url']?>">
-                            <div class="subject-card-name">
-                                <ion-text color="medium"><?=$popular['name']?></ion-text>
-                            </div>
-                            <!--
-                            <div class="subject-card-subtitle">
-                                <?=$popular['subtitle']?>
-                            </div>
-                            -->
-                            <div class="subject-card-text">
-                                <p>
-                                    <?php if(systemSetting('subject_show_price') == 'yes'){ ?>
-                                       <span class="subject-card-price">￥<?=$popular['current_price']?></span> | 
-                                    <?php } ?>
-                                    <ion-text color="success"><?=$popular['items']?></ion-text>道题目
-                                </p>
-                                <p>
-                                    <ion-text color="secondary"><?=formatTimes($popular['participants'])?></ion-text>人已测
-                                </p>
-                            </div>
-                            <div class="subject-card-opt">
-                                <ion-button href="<?=url('mp/Subject/detail',['id'=>$popular['id']])?>" color="action" size="small" shape="round" fill="solid">
-                                    测评<!--<ion-icon name="arrow-forward-outline"></ion-icon>-->
-                                </ion-button>
-                            </div>
-                        </ion-card>
-                    <?php 
-                        $i++;
-                        if($i%2 == 0){
-                            echo '</div>';
-                        }else if($i==$slideCount){
-                            echo '</div>';
-                        }
-                    }
-                    ?>    
-                </div>
-                <!-- 分页器 -->
-                <div class="swiper-pagination"></div>    
-            </div>
-        </div>
-        <?php } ?>
-        <!--精选量表-->
-        <?php
-        if(in_array(IndexDefs::STORE_INDEX_SECTION_FEATURED, $_studio['store_index_sections'])){ 
-        ?>
-        <div id="featured-subjects">
-            <div class="index-section-title"><span>精选测评</span></div>
-            <ul class="wzy-subject-list">
-                <?php foreach ($featureds as $featured): ?>
-                <ion-card class="wzy-subject-item ion-margin" data-subject-id="<?=$featured['id']?>">
-                    <div class="wzy-subject-brief">
-                        <div class="wzy-subject-left">
-                            <?php if($featured['current_price'] <= 0){ ?>
-                            <ion-badge class="wzy-tag-label free">免费</ion-badge>
-                            <?php } ?>
-                            <ion-img class="wzy-subject-img img-thumbnail" src="<?=$featured['image_url']?>"></ion-img>
-                        </div>
-                        <div class="wzy-subject-right">
-                            <div class="wzy-subject-name"><a href="<?=url('mp/Subject/detail',['id'=>$featured['id']])?>"><?=$featured['name']?></a></div>
-                            <div class="wzy-subject-subtitle"><?=$featured['subtitle']?></div>
-                            <div class="wzy-subject-label">
-                                <?php foreach($featured['category_names'] as $categoryName){ ?>
-                                    <span><?=$categoryName?></span>
+                    <?php foreach($populars as $popular){ ?>
+                    <div class="swiper-slide">
+                        <article class="subject-card" data-subject-id="<?=$popular['id']?>">
+                            <div class="subject-card-cover">
+                                <img src="<?=$popular['image_url']?>" alt="<?=htmlspecialchars($popular['name'])?>">
+                                <?php if($popular['current_price'] <= 0){ ?>
+                                <span class="wzy-free-tag">免费</span>
                                 <?php } ?>
                             </div>
-                            <div class="wzy-subject-text">
-                                <p>
-                                    <?php if(systemSetting('subject_show_price') == 'yes'){ ?>
-                                       <span class="wzy-subject-price">￥<?=$featured['current_price']?></span> | 
+                            <div class="subject-card-body">
+                                <div class="subject-card-name"><?=$popular['name']?></div>
+                                <div class="subject-card-meta">
+                                    <?php if($showPrice && $popular['current_price'] > 0){ ?>
+                                    <span class="subject-card-price"><em>￥</em><?=$popular['current_price']?></span>
                                     <?php } ?>
-                                    <ion-text color="success"><?=$featured['items']?></ion-text>道题目
-                                </p>
-                                <p><ion-text color="secondary"><?=formatTimes($featured['participants'])?></ion-text>人已测</p>
+                                    <span><b><?=$popular['items']?></b> 题</span>
+                                    <span><b><?=formatTimes($popular['participants'])?></b> 人已测</span>
+                                </div>
                             </div>
+                        </article>
+                    </div>
+                    <?php } ?>
+                </div>
+                <!-- 分页器 -->
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+        <?php } ?>
+        <!--精选量表-->
+        <?php if($showFeatured){ ?>
+        <section id="featured-subjects" class="wzy-section">
+            <div class="wzy-section-head">
+                <h2 class="wzy-section-title">精选测评</h2>
+                <span class="wzy-section-count">共 <?=count($featureds)?> 项</span>
+            </div>
+            <ul class="wzy-subject-list wzy-subject-panel">
+                <?php foreach ($featureds as $featured){ ?>
+                <li class="wzy-subject-item wzy-subject-row" data-subject-id="<?=$featured['id']?>">
+                    <div class="wzy-subject-row-cover">
+                        <img src="<?=$featured['image_url']?>" alt="<?=htmlspecialchars($featured['name'])?>">
+                    </div>
+                    <div class="wzy-subject-row-body">
+                        <h3 class="wzy-subject-row-name"><a href="<?=url('mp/Subject/detail',['id'=>$featured['id']])?>"><?=$featured['name']?></a></h3>
+                        <?php if(trim($featured['subtitle']) !== ''){ ?>
+                        <p class="wzy-subject-row-sub"><?=$featured['subtitle']?></p>
+                        <?php } ?>
+                        <?php if(!empty($featured['category_names'])){ ?>
+                        <div class="wzy-subject-row-tags">
+                            <?php foreach($featured['category_names'] as $categoryName){ ?>
+                            <span><?=$categoryName?></span>
+                            <?php } ?>
+                        </div>
+                        <?php } ?>
+                        <div class="wzy-subject-row-meta">
+                            <?php if($showPrice){ ?>
+                            <span class="wzy-subject-row-price"><?php
+                                if($featured['current_price'] > 0){
+                                    echo '<em>￥</em>' . $featured['current_price'];
+                                }else{
+                                    echo '免费';
+                                }
+                            ?></span>
+                            <?php } ?>
+                            <span><b><?=$featured['items']?></b> 题</span>
+                            <span><b><?=formatTimes($featured['participants'])?></b> 人已测</span>
                         </div>
                     </div>
-                    <div class="wzy-subject-opt">
-                        <ion-button size="small" href="<?=url('mp/Subject/detail',['id'=>$featured['id']])?>" color="action" size="default" fill="solid">
-                        <ion-icon name="arrow-forward-circle-outline" slot="end"></ion-icon>查看详情
-                        </ion-button>
-                    </div>
-                </ion-card>
-                <?php endforeach; ?>
+                </li>
+                <?php } ?>
             </ul>
-        </div>
+        </section>
         <?php } ?>
         <div class="boundry">
-            <span>我是有底线的</span>
+            <span>已经到底了</span>
         </div>
     </ion-content>
 </ion-tab>
@@ -221,9 +204,7 @@ function startSearch() {
     }, 200);
 }*/
 //轮播
-<?php
-if(in_array(IndexDefs::STORE_INDEX_SECTION_BANNER, $_studio['store_index_sections'])){ 
-?>
+<?php if($showBanner){ ?>
     var bannerSwiper = new Swiper('#swiper-top-banner', {
         direction: 'horizontal',
         loop: true,
@@ -232,24 +213,27 @@ if(in_array(IndexDefs::STORE_INDEX_SECTION_BANNER, $_studio['store_index_section
         },
         // 如果需要分页器
         pagination: {
-            el: '.swiper-pagination',
+            el: '#swiper-top-banner .swiper-pagination',
+            clickable: true
         },
         paginationType: 'bullets'
     });
 <?php } ?>
 //热门
-<?php
-if(in_array(IndexDefs::STORE_INDEX_SECTION_POPULAR, $_studio['store_index_sections'])){ 
-?>
+<?php if($showPopular){ ?>
     var popularSubjectsSwiper = new Swiper('#swiper-popular-subjects', {
         direction: 'horizontal',
+        slidesPerView: 'auto',
+        spaceBetween: 10,
         loop: false,
         autoplay: {
-            delay: 3000
+            delay: 4000,
+            disableOnInteraction: true
         },
         // 如果需要分页器
         pagination: {
-            el: '.swiper-pagination',
+            el: '#swiper-popular-subjects .swiper-pagination',
+            clickable: true
         },
         paginationType: 'bullets'
     });
@@ -262,9 +246,7 @@ if(in_array(IndexDefs::STORE_INDEX_SECTION_POPULAR, $_studio['store_index_sectio
     });
 <?php } ?>
 //精选
-<?php
-if(in_array(IndexDefs::STORE_INDEX_SECTION_FEATURED, $_studio['store_index_sections'])){ 
-?>
+<?php if($showFeatured){ ?>
     $(document).on('click', '.wzy-subject-list .wzy-subject-item', function(e){
         var subjectId = $(this).data('subjectId');
         var subjectDetailUrl = '<?=url('mp/Subject/detail')?>';

@@ -2,43 +2,34 @@
 include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 ?>
 <ion-app>
-<ion-header>
+<ion-header class="wzy-topbar ion-no-border">
     <ion-toolbar>
         <ion-buttons slot="start" id="nav-top-buttons">
             <ion-button size="small" href="javascript:window.history.back();"><ion-icon slot="start" name="chevron-back-outline"></ion-icon>后退</ion-button>
         </ion-buttons>
-        <ion-title color="medium">选择预约时间</ion-title>
+        <ion-title><span class="wzy-topbar-title">选择预约时间</span></ion-title>
         <ion-buttons slot="end">
             <ion-button size="small" href="<?=$_home_url?>"><ion-icon slot="start" name="home-outline"></ion-icon>首页</ion-button>
         </ion-buttons>
     </ion-toolbar>
-    <ion-toolbar color="bg" class="book-steps">
-        <ion-backdrop visible="true"></ion-backdrop>
-        <ion-segment value="time" disabled="false" class="center-block">
-            <ion-segment-button value="time">
-                <ion-label>时间</ion-label>
-            </ion-segment-button>
-            <ion-segment-button value="info">
-                <ion-label>资料</ion-label>
-            </ion-segment-button>
-            <ion-segment-button value="pay">
-                <ion-label>确认</ion-label>
-            </ion-segment-button>
-            <ion-segment-button value="success">
-                <ion-label>结果</ion-label>
-            </ion-segment-button>
-        </ion-segment>
-    </ion-toolbar>
 </ion-header>
-<ion-content color="bg" class="book_wrapper">
+<ion-content id="page-appoint-time">
+    <!-- 步骤指示器 -->
+    <div class="wzy-steps">
+        <div class="wzy-step is-active">时间</div>
+        <div class="wzy-step">资料</div>
+        <div class="wzy-step">确认</div>
+        <div class="wzy-step">结果</div>
+    </div>
+
     <form id="bookForm" action="">
-        <!----------------------------------------------------------------------------------------------------->
-        <ion-list class="select_box" id="selectStepDate">
-            <ion-item color="section" lines="none">
-                <ion-text>选择预约时间</ion-text>
-                <ion-button id="bookTips" slot="end" color="light" fill="solid" size="small">预约说明</ion-button>
-            </ion-item>
-            <div id="selectDateSection" class="date" lines="none">
+        <!-- 日期选择 -->
+        <div class="wzy-appoint-section" id="selectStepDate">
+            <div class="wzy-appoint-section-head">
+                <h2 class="wzy-appoint-section-title">选择预约时间</h2>
+                <button type="button" id="bookTips" class="wzy-appoint-tips-btn">预约说明</button>
+            </div>
+            <div id="selectDateSection" class="wzy-date-grid">
                 <section>
                     <input type="radio" name="date_input" disabled="disabled" id="date1" value="" />
                     <label for="date1" id="data1_label"></label>
@@ -48,13 +39,14 @@ include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
                     <label for="date2" id="data2_label"></label>
                 </section>
             </div>
-        </ion-list>
-        <!----------------------------------------------------------------------------------------------------->
-        <ion-list class="select_box" id="selectStepDuration" style="display: none;">
-            <ion-item color="light" lines="none">
-                <ion-text>选择服务时长</ion-text>
-            </ion-item>
-            <ion-item class="time" lines="inset">
+        </div>
+
+        <!-- 时长选择 -->
+        <div class="wzy-appoint-section" id="selectStepDuration" style="display: none;">
+            <div class="wzy-appoint-section-head">
+                <h2 class="wzy-appoint-section-title">选择服务时长</h2>
+            </div>
+            <div class="wzy-duration-grid">
                 <section>
                     <input type="radio" name="duration_input" id="duration15" value="15" />
                     <label for="duration15">15分钟(复询)</label>
@@ -63,25 +55,27 @@ include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
                     <input type="radio" name="duration_input" id="duration45" value="45" />
                     <label for="duration45">45分钟</label>
                 </section>
-            </ion-item>
-        </ion-list>
-        <!----------------------------------------------------------------------------------------------------->
-        <div class="time_section" id="selectStepTime" style="display: none;">
-            <div class="time_section_box" id="time_section">
             </div>
         </div>
-        <!----------------------------------------------------------------------------------------------------->
+
+        <!-- 时段选择 -->
+        <div class="wzy-appoint-section" id="selectStepTime" style="display: none;">
+            <div class="wzy-appoint-section-head">
+                <h2 class="wzy-appoint-section-title">选择服务时段</h2>
+            </div>
+            <div id="time_section" class="wzy-time-grid"></div>
+        </div>
     </form>
 </ion-content>
-<ion-footer>
-  <ion-toolbar>
-    <ion-buttons slot="start">
-        <ion-button id="prevBtn" color="medium" fill="solid">上一步</ion-button>
-    </ion-buttons>
-    <ion-buttons slot="end">
-        <ion-button id="nextBtn" color="action" fill="solid">下一步</ion-button>
-    </ion-buttons>
-  </ion-toolbar>
+<ion-footer class="wzy-action-footer">
+    <ion-toolbar>
+        <div class="wzy-action-bar">
+            <ion-button id="prevBtn" class="wzy-btn-ghost" fill="outline">上一步</ion-button>
+            <div class="wzy-action-main">
+                <ion-button id="nextBtn" class="wzy-btn-primary" fill="solid">下一步</ion-button>
+            </div>
+        </div>
+    </ion-toolbar>
 </ion-footer>
 </ion-app>
 <?php
@@ -137,7 +131,6 @@ var appointTime = (function($){
                         var $section = $('<section/>');
                         $section.append($input);
                         $section.append($label);
-                        //var sectionIndex = Math.ceil(j/4);
                         $('#time_section').append($section);
                     }
                 }else if(duration == 45){
@@ -160,7 +153,6 @@ var appointTime = (function($){
                         var $section = $('<section/>');
                         $section.append($input);
                         $section.append($label);
-                        //var sectionIndex = Math.ceil(j/4);
                         $('#time_section').append($section);
                     }
                 }
@@ -225,11 +217,6 @@ var appointTime = (function($){
     }
 })(jQuery);
 
-/*
-function scroll_book_form_bottom() {
-    var contentHeight = $("#bookForm").get(0).scrollHeight;
-    $("#bookForm").get(0).scrollTop = contentHeight;
-}*/
 $(function() {
     var date_val, week_day, duration_val, time_val;
     $('input[name=date_input]').removeAttr('checked');
@@ -254,7 +241,6 @@ $(function() {
         appointTime.createAppointTime(duration_val, week_day);
     }).on('change', 'input[name=time_input]', function() {
         time_val = $(this).val();
-        //scroll_book_form_bottom();
     }).on('click', '#nextBtn', function() {
         if (!date_val) {
             TOAST.warning('请选择预约时间');

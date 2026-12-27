@@ -1,2 +1,59 @@
 <?php
- namespace app\index\service; use think\Log; use think\Db; use think\Debug; use app\index\service\RequestContext; class Authorize extends Base { protected function __construct() { } public function check($roleId, $menuId) { goto Li5DJ; RGoDd: $record = Db::table($adminRoleMenuTable)->where(array("\162\x6f\x6c\145\137\x69\x64" => $roleId, "\155\145\x6e\165\137\151\x64" => $menuId))->find(); goto cXK3C; Li5DJ: $adminRoleMenuTable = "\141\x64\155\151\x6e\137\x72\x6f\x6c\145\x5f\155\145\156\x75"; goto RGoDd; cXK3C: return $record ? $record : false; goto uwjtq; uwjtq: } public function checkPriv($roleId, $menuId) { goto EO2Fu; Z56E5: cOpfr: goto HACsF; PyHjA: $privType = Db::table($adminRoleMenuTable)->where(array("\162\x6f\154\x65\x5f\151\144" => $roleId, "\155\145\x6e\x75\x5f\x69\144" => $menuId))->value("\164\x79\160\145"); goto v_K4w; EO2Fu: $adminRoleMenuTable = "\141\144\155\x69\156\137\162\x6f\x6c\x65\x5f\155\x65\x6e\x75"; goto PyHjA; HACsF: return $privType; goto i5aVY; aq5QW: return false; goto Z56E5; v_K4w: if (!empty($privType)) { goto cOpfr; } goto aq5QW; i5aVY: } }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+namespace app\index\service;
+use think\Log;
+use think\Db;
+use think\Debug;
+use app\index\service\RequestContext;
+
+class Authorize extends Base{
+    protected function __construct(){
+    }
+    public function check($roleId, $menuId){
+        $adminRoleMenuTable = 'admin_role_menu';
+        $record = Db::table($adminRoleMenuTable)
+            ->where(array('role_id'=>$roleId, 'menu_id'=>$menuId))
+            ->find();
+        return $record?$record:false;
+    }
+    /*
+    public function checkPriv($roleId, $c, $a, $params=[]){
+        //不支持查询条件数组的键值为表达式
+        //$menuId = Db::table('menu')->where(['LOWER(c)'=>strtolower($c), 'LOWER(a)'=>strtolower($a)])->value('id');
+        $adminMenuTable = 'menu';
+        $adminRoleMenuTable = 'admin_role_menu';
+        $menuId = Db::table($adminMenuTable)
+            ->where("LOWER(c)='" . strtolower($c) . "' and LOWER(a)='" . strtolower($a) . "'")
+            ->value('id');
+        if(empty($menuId)){
+            return false;
+        }
+        $privType = Db::table($adminRoleMenuTable)
+            ->where(array('role_id'=>$roleId, 'menu_id'=>$menuId))
+            ->value('type');
+        if(empty($privType)){
+            return false;
+        }
+        return $privType;
+    }*/
+    public function checkPriv($roleId, $menuId){
+        //不支持查询条件数组的键值为表达式
+        $adminRoleMenuTable = 'admin_role_menu';
+        $privType = Db::table($adminRoleMenuTable)
+            ->where(array('role_id'=>$roleId, 'menu_id'=>$menuId))
+            ->value('type');
+        if(empty($privType)){
+            return false;
+        }
+        return $privType;
+    }
+
+}

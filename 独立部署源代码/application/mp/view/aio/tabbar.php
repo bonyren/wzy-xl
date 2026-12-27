@@ -1,4 +1,4 @@
-<ion-tab-bar slot="bottom">
+<ion-tab-bar slot="bottom" class="wzy-tabbar">
     <ion-tab-button href="<?=$_home_url?>" selected="<?=$_current_tab=='index'?'true':'false'?>">
       <ion-icon name="home" aria-hidden="true"></ion-icon>
       <ion-label>首页</ion-label>
@@ -12,8 +12,3 @@
       <ion-label>我的</ion-label>
     </ion-tab-button>
 </ion-tab-bar>
-<style>
-  ion-tab-button{
-    --color-selected: #54a58c;
-  }
-</style>

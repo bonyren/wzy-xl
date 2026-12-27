@@ -2,47 +2,41 @@
 include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 ?>
 <ion-app>
-<ion-header>
+<ion-header class="wzy-topbar ion-no-border">
     <ion-toolbar>
         <ion-buttons slot="start" id="nav-top-buttons">
             <ion-button size="small" href="javascript:window.history.back();"><ion-icon slot="start" name="chevron-back-outline"></ion-icon>后退</ion-button>
         </ion-buttons>
-        <ion-title color="medium">组合测评介绍</ion-title>
+        <ion-title><span class="wzy-topbar-title">组合测评介绍</span></ion-title>
         <ion-buttons slot="end">
             <ion-button size="small" href="<?=$_home_url?>"><ion-icon slot="start" name="home-outline"></ion-icon>首页</ion-button>
         </ion-buttons>
     </ion-toolbar>
 </ion-header>
-<ion-content color="bg">
-    <ion-card>
-        <ion-img alt="<?=$name?>" src="<?=generateThumbnailUrl($banner, 500, '/static/mp.ionic/img/empty-default.jpg')?>" 
-            style="width: 100%;"></ion-img>
-        <ion-card-header>
-            <ion-card-title>
-                <?=$name?>
-            </ion-card-title>
-            <ion-card-subtitle>
-                <ion-chip>
-                    <ion-icon name="alarm-outline"></ion-icon>
-                    <ion-label><?=$costTime?>分钟</ion-label>
-                </ion-chip>
-                <ion-chip>
-                    <ion-icon name="list-outline"></ion-icon>
-                    <ion-label><?=$subjectCount?>个量表</ion-label>
-                </ion-chip>
-            </ion-card-subtitle>
-        </ion-card-header>
-        <ion-card-content class="subject-detail-content">
-            <?=nl2br($description)?>
-        </ion-card-content>
-    </ion-card>
+<ion-content id="page-combination-welcome">
+    <section class="wzy-spd-hero">
+        <div class="wzy-spd-cover">
+            <img alt="<?=htmlspecialchars($name)?>" src="<?=generateThumbnailUrl($banner, 500, '/static/mp.ionic/img/empty-default.jpg')?>">
+            <div class="wzy-spd-cover-scrim"></div>
+            <div class="wzy-spd-cover-meta">
+                <span class="wzy-spd-chip"><ion-icon name="alarm-outline"></ion-icon><?=$costTime?> 分钟</span>
+                <span class="wzy-spd-chip"><ion-icon name="list-outline"></ion-icon><?=$subjectCount?> 个量表</span>
+            </div>
+        </div>
+        <div class="wzy-spd-card">
+            <h1 class="wzy-spd-title"><?=$name?></h1>
+            <div class="wzy-spd-desc"><?=nl2br($description)?></div>
+        </div>
+    </section>
 </ion-content>
-<ion-footer>
-  <ion-toolbar>
-    <ion-buttons slot="end">
-        <ion-button href="<?=$beginTestUrl?>" color="primary" fill="solid" size="large" strong="true">开始组合测评</ion-button>
-    </ion-buttons>
-  </ion-toolbar>
+<ion-footer class="wzy-action-footer">
+    <ion-toolbar>
+        <div class="wzy-action-bar">
+            <div class="wzy-action-main" style="margin-left: 0;">
+                <ion-button href="<?=$beginTestUrl?>" class="wzy-btn-primary" fill="solid">开始组合测评</ion-button>
+            </div>
+        </div>
+    </ion-toolbar>
 </ion-footer>
 </ion-app>
 <?php

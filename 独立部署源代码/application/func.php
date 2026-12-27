@@ -81,6 +81,116 @@ function wexception($msg, $code = 0){
     throw new WException($msg, $code);
 }
 
+/**
+ * 确保本地路径存在，不存在则创建
+ *
+ * @param string $path      要确保存在的路径（可以是目录路径，也可以是文件路径）
+ * @param int    $mode      目录权限（八进制），默认 0755
+ * @param bool   $isFile    是否将 $path 视为文件路径（true 时会创建其父目录）
+ * @return bool             成功返回 true，失败返回 false
+ * @throws InvalidArgumentException 当路径为空时抛出
+ */
+function ensurePathExists(string $path, int $mode = 0755, bool $isFile = false): bool
+{
+    // 基本校验
+    if (trim($path) === '') {
+        throw new InvalidArgumentException('路径不能为空');
+    }
+
+    // 规范化路径（处理 ~、相对路径中的 . 和 ..）
+    $realPath = normalizePath($path);
+
+    // 如果是文件路径，则目标是其父目录
+    $targetDir = $isFile ? dirname($realPath) : $realPath;
+
+    // 已存在且是目录，直接返回
+    if (is_dir($targetDir)) {
+        return true;
+    }
+
+    // 已存在但是个文件（且我们期望的是目录）
+    if (file_exists($targetDir) && !is_dir($targetDir)) {
+        // 情况1：用户其实想要确保某个文件存在，且路径本身已存在文件
+        if ($isFile && is_file($realPath)) {
+            return true;
+        }
+        // 情况2：路径冲突
+        //trigger_error("路径冲突：{$targetDir} 已存在但不是目录", E_USER_WARNING);
+        return false;
+    }
+
+    // 递归创建目录
+    if (!@mkdir($targetDir, $mode, true) && !is_dir($targetDir)) {
+        // 再次确认（并发情况下可能已被其他进程创建）
+        if (is_dir($targetDir)) {
+            return true;
+        }
+        /*
+        $error = error_get_last();
+        trigger_error(
+            "无法创建目录 {$targetDir}: " . ($error['message'] ?? '未知错误'),
+            E_USER_WARNING
+        );*/
+        return false;
+    }
+
+    return true;
+}
+
+/**
+ * 规范化路径：展开 ~、处理相对路径、去除多余分隔符
+ *
+ * @param string $path
+ * @return string
+ */
+function normalizePath(string $path): string
+{
+    // 展开 ~ 为用户主目录
+    if ($path === '~' || strpos($path, '~/') === 0) {
+        $home = getenv('HOME') ?: (getenv('USERPROFILE') ?: '');
+        if ($home !== '') {
+            $path = $home . substr($path, 1);
+        }
+    }
+
+    // Windows 路径统一分隔符
+    if (DIRECTORY_SEPARATOR === '\\') {
+        $path = str_replace('/', '\\', $path);
+    }
+
+    // 绝对路径直接返回，相对路径转成绝对路径便于处理
+    $isAbsolute = ($path[0] === '/' || preg_match('/^[A-Za-z]:\\\\/', $path));
+
+    if (!$isAbsolute) {
+        $path = getcwd() . DIRECTORY_SEPARATOR . $path;
+    }
+
+    // 处理 . 和 ..
+    $parts = preg_split('#[\\\\/]+#', $path);
+    $stack = [];
+    foreach ($parts as $part) {
+        if ($part === '' || $part === '.') {
+            continue;
+        }
+        if ($part === '..') {
+            array_pop($stack);
+        } else {
+            $stack[] = $part;
+        }
+    }
+
+    // 重新组装
+    if (DIRECTORY_SEPARATOR === '\\') {
+        // Windows：保留盘符
+        if (preg_match('/^[A-Za-z]:/', $path)) {
+            $drive = array_shift($stack);
+            return $drive . '\\' . implode('\\', $stack);
+        }
+        return implode('\\', $stack);
+    }
+
+    return '/' . implode('/', $stack);
+}
 /**获取系统设置
  * @param $field
  * @return mixed|null
@@ -143,7 +253,9 @@ function convertUploadSaveNameThumbnail2DiskFullPath($saveName, $size=100){
     if($pos !== false){
         $basename = substr($basename, 0, $pos) . '_' . $size . substr($basename, $pos);
     }
-    $thumbnailPath = UPLOAD_DIR . DS . 'thumbnails' . DS . $basename;
+    $thumbnailFolder = UPLOAD_DIR . DS . 'thumbnails';
+    ensurePathExists($thumbnailFolder);
+    $thumbnailPath = $thumbnailFolder . DS . $basename;
     return $thumbnailPath;
 }
 /**

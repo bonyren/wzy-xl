@@ -35,10 +35,6 @@ class Base extends Controller
     protected $_studio = [];
     protected function _initialize(){
         parent::_initialize();
-        //redis
-        if (Env::get('redis_enable')) {
-            RedisService::init();
-        }
         $this->_enter_scene = input('get.enter_scene', '');
         $this->_current_url = $this->request->url();
 
@@ -95,6 +91,24 @@ class Base extends Controller
             //exit();
         }
 	}
+    /**
+     * 校验测评/预约订单是否属于当前登录用户
+     * @param array $order 订单记录，需包含 customer_id 字段
+     * @return bool
+     */
+    protected function isOrderOwner($order){
+        return !empty($order) && isset($order['customer_id']) && $order['customer_id'] == $this->_uid;
+    }
+
+    /**
+     * 校验组合/普查订单是否属于当前登录用户
+     * @param array $order 订单记录，需包含 uid 字段
+     * @return bool
+     */
+    protected function isGroupOrderOwner($order){
+        return !empty($order) && isset($order['uid']) && $order['uid'] == $this->_uid;
+    }
+
     protected function autoLogin($uid){
         if($uid == 1){
             //robot, 咨询室预览

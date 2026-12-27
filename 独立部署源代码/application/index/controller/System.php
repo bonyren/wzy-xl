@@ -302,7 +302,11 @@ class System extends Common{
     public function license(){
         if($this->request->isGet()){
             //刷新授权
-            LicenseLogic::I()->refresh();
+            try{
+                LicenseLogic::I()->refresh();
+            }catch(WException $e){
+                return $this->fetch('common/error', ['msg'=>$e->getMessage()]);
+            }
             $this->assign(array_merge([
                     'buy_url'=>LicenseLogic::I()->getBuyUrl()
                 ],LicenseLogic::I()->fetch())

@@ -1,38 +1,31 @@
 <?php
 include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
+$showPrice = systemSetting('subject_show_price') == 'yes';
 ?>
 <ion-app>
 <ion-tabs>
 <ion-tab>
-    <ion-header>
+    <ion-header class="wzy-topbar ion-no-border">
         <ion-toolbar>
-            <ion-title color="medium"><?=$pageTitle?></ion-title>
+            <ion-title><span class="wzy-topbar-title"><?=htmlspecialchars($pageTitle ?? '')?></span></ion-title>
         </ion-toolbar>
-        <ion-toolbar>
-            <ion-searchbar id="subject-searchbar" placeholder="请输入测评关键词" value="<?=$name?>"></ion-searchbar>
+        <ion-toolbar class="wzy-search-toolbar">
+            <ion-searchbar id="subject-searchbar" placeholder="请输入测评关键词" value="<?=htmlspecialchars($name ?? '')?>"></ion-searchbar>
         </ion-toolbar>
     </ion-header>
-    <ion-content color="bg">
-        <div class="category-content">
-            <div class="category-tab">
-                <ion-segment id="category-switch-segment" value="0" disabled="false" scrollable="true" class="center-block" mode="md">
-                    <ion-segment-button value="0">
-                        <ion-label>全部</ion-label>
-                    </ion-segment-button>
-                    <?php foreach ($categories as $id=>$v): ?>
-                        <ion-segment-button value="<?=$id?>">
-                            <ion-label><?=$v['name']?></ion-label>
-                        </ion-segment-button>
-                    <?php endforeach; ?>
-                </ion-segment>
-            </div>
-            <div class="category-subject">
-                <div id="category_item_list" class="wzy-service-list"></div>
-                <ion-infinite-scroll id="category_item_list_scroll">
-                    <ion-infinite-scroll-content></ion-infinite-scroll-content>
-                </ion-infinite-scroll>
+    <ion-content id="page-category">
+        <div class="wzy-chip-bar">
+            <div id="category-chips" class="wzy-chips">
+                <button type="button" class="wzy-chip is-active" data-category-id="0">全部</button>
+                <?php foreach ($categories as $id=>$v): ?>
+                <button type="button" class="wzy-chip" data-category-id="<?=$id?>"><?=$v['name']?></button>
+                <?php endforeach; ?>
             </div>
         </div>
+        <div id="category_item_list" class="wzy-subject-panel"></div>
+        <ion-infinite-scroll id="category_item_list_scroll">
+            <ion-infinite-scroll-content></ion-infinite-scroll-content>
+        </ion-infinite-scroll>
     </ion-content>
 </ion-tab>
 <?php
@@ -72,30 +65,41 @@ if (systemSetting('general_site_environment') == 'WEIXIN') {
         });
     });
 <?php } ?>
+    var subjectDetailUrl = '<?=url('mp/Subject/detail')?>';
+    var subjectShowPrice = <?=$showPrice ? 'true' : 'false'?>;
+
     var subjectCategory = (function($){
         function createItemListBox(itemList) {
-            var _html = ''
+            var _html = '';
             for(var i = 0, len = itemList.length; i < len; i++) {
-                _html += '<ion-card class="wzy-service-item" data-subject-id="' + itemList[i].id +'">' +
-                            '<div class="wzy-service-cover">' +
-                                ((itemList[i].currentPrice <= 0)?'<ion-badge class="wzy-tag-label free">免费</ion-badge>':'') + 
-                                '<ion-img class="wzy-service-img img-thumbnail" src="' + itemList[i].imageUrl + '"></ion-img>' +
+                var item = itemList[i];
+                var _priceHtml = '';
+                if(subjectShowPrice){
+                    _priceHtml = item.currentPrice > 0
+                        ? '<span class="wzy-subject-row-price"><em>￥</em>' + item.currentPrice + '</span>'
+                        : '<span class="wzy-subject-row-price">免费</span>';
+                }
+                var _tagsHtml = '';
+                if(item.category_names && item.category_names.length > 0){
+                    _tagsHtml = '<div class="wzy-subject-row-tags">' +
+                                    item.category_names.map(function(name){ return '<span>' + name + '</span>'; }).join('') +
+                                '</div>';
+                }
+                _html += '<div class="wzy-subject-row" data-subject-id="' + item.id + '">' +
+                            '<div class="wzy-subject-row-cover">' +
+                                '<img src="' + item.imageUrl + '" alt="">' +
                             '</div>' +
-                            '<div class="wzy-service-info">' +
-                                '<div class="wzy-service-name"><a href="<?=url('mp/Subject/detail')?>?id=' + itemList[i].id + '">' + itemList[i].title + '</a></div>' +
-                                '<div class="wzy-service-subtitle">' + itemList[i].subTitle + '</div>' +
-                                '<div class="wzy-service-label">' +
-                                    itemList[i].category_names.map(function(name){return '<span>' + name + '</span>';}).join('') +
+                            '<div class="wzy-subject-row-body">' +
+                                '<h3 class="wzy-subject-row-name"><a href="' + subjectDetailUrl + '?id=' + item.id + '">' + item.title + '</a></h3>' +
+                                (item.subTitle ? '<p class="wzy-subject-row-sub">' + item.subTitle + '</p>' : '') +
+                                _tagsHtml +
+                                '<div class="wzy-subject-row-meta">' +
+                                    _priceHtml +
+                                    '<span><b>' + item.items + '</b> 题</span>' +
+                                    '<span><b>' + item.participants + '</b> 人已测</span>' +
                                 '</div>' +
-                                '<div class="wzy-service-text">' +
-                                    '<p>' <?php if(systemSetting('subject_show_price') == 'yes'){ ?>+ '￥<span class="wzy-service-price">' + itemList[i].currentPrice + '</span> | '<?php } ?> + '<ion-text color="success">' + itemList[i].items + '</ion-text>道题目</p>' +
-                                    '<p><ion-text color="secondary">' + itemList[i].participants + '</ion-text>人已测</p>' +
-                                '</div>' +
                             '</div>' +
-                            '<div class="wzy-service-opt">' +
-                                '<ion-button size="small" href="<?=url('mp/Subject/detail')?>?id=' + itemList[i].id + '" color="action" size="default" fill="solid">查看详情<ion-icon name="arrow-forward-circle-outline" slot="end"></ion-icon></ion-button>' +
-                            '</div>' +
-                        '</ion-card>';
+                        '</div>';
             }
             return _html;
         }
@@ -133,6 +137,9 @@ if (systemSetting('general_site_environment') == 'WEIXIN') {
                         });
                     });
                     var _itemListBox_html = createItemListBox(itemList);
+                    if(!_itemListBox_html && _curPage === 1){
+                        _itemListBox_html = '<div class="wzy-empty">没有找到相关量表，换个关键词试试</div>';
+                    }
                     $('#category_item_list').append(_itemListBox_html);
                     callback && callback(pageEnd);
                 },
@@ -213,31 +220,33 @@ if (systemSetting('general_site_environment') == 'WEIXIN') {
         $(document).on('ionClear', '#subject-searchbar', function(evt) {
             subjectCategory.searchSubject('');
         });
-        $('#category-switch-segment').on('ionChange', function(evt){
-            var id = evt.target.value;
-            subjectCategory.searchCategory(id);
+        $('#category-chips').on('click', '.wzy-chip', function(){
+            var $chip = $(this);
+            if($chip.hasClass('is-active')){
+                return false;
+            }
+            $('#category-chips .wzy-chip').removeClass('is-active');
+            $chip.addClass('is-active');
+            subjectCategory.searchCategory($chip.attr('data-category-id'));
             return false;
         });
         $('#category_item_list_scroll').on('ionInfinite', function(evt){
-            console.log('ionInfinite');
             //滚动加载，第一次进入才有效，切换类别无法后续触发该事件
             subjectCategory.loadMore(function(){
                 evt.target.complete();
             });
         });
         /***************************************************************************************************/
-        $(document).on('click', '.wzy-subject-list .wzy-subject-item', function(e){
+        $(document).on('click', '#category_item_list .wzy-subject-row', function(e){
             var subjectId = $(this).data('subjectId');
             if(!subjectId){
                 return false;
             }
-            var subjectDetailUrl = '<?=url('mp/Subject/detail')?>';
-            subjectDetailUrl = GLOBAL.func.addUrlParam(subjectDetailUrl, 'id', subjectId);
-            window.location.assign(subjectDetailUrl);
+            window.location.assign(GLOBAL.func.addUrlParam(subjectDetailUrl, 'id', subjectId));
             return false;
         });
         //////////////////////////////////////////////////////
-        subjectCategory.searchSubject('<?=$name?>');
+        subjectCategory.searchSubject(<?=json_encode($name ?? '', JSON_UNESCAPED_UNICODE)?>);
     });
 </script>
 <?php

@@ -4,36 +4,27 @@ include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 <ion-app>
 <ion-tabs>
 <ion-tab>
-    <ion-header>
+    <ion-header class="wzy-topbar ion-no-border">
         <ion-toolbar>
-            <ion-title color="medium">专家预约</ion-title>
+            <ion-title><span class="wzy-topbar-title">专家预约</span></ion-title>
         </ion-toolbar>
-        <ion-toolbar color="bg">
+        <ion-toolbar class="wzy-search-toolbar">
             <ion-searchbar id="expert-searchbar" placeholder="请输入专家关键词"></ion-searchbar>
         </ion-toolbar>
     </ion-header>
-    <ion-content color="bg">
-        <div class="category-content">
-            <div class="category-tab">
-                <ion-segment id="category-switch-segment" value="0" disabled="false" scrollable="true" class="center-block" mode="md">
-                    <ion-segment-button value="0">
-                        <ion-label>全部</ion-label>
-                    </ion-segment-button>
-                    <?php foreach ($categories as $id=>$v): ?>
-                        <ion-segment-button value="<?=$id?>">
-                            <ion-label><?=$v['name']?></ion-label>
-                        </ion-segment-button>
-                    <?php endforeach; ?>
-                </ion-segment>
-            </div>
-            <div class="category-subject">
-                <div id="expert_item_list" class="wzy-service-list">
-                </div>
-                <ion-infinite-scroll id="expert_item_list_scroll">
-                    <ion-infinite-scroll-content></ion-infinite-scroll-content>
-                </ion-infinite-scroll>
+    <ion-content id="page-expert">
+        <div class="wzy-chip-bar">
+            <div id="expert-category-chips" class="wzy-chips">
+                <button type="button" class="wzy-chip is-active" data-category-id="0">全部</button>
+                <?php foreach ($categories as $id=>$v): ?>
+                <button type="button" class="wzy-chip" data-category-id="<?=$id?>"><?=$v['name']?></button>
+                <?php endforeach; ?>
             </div>
         </div>
+        <div id="expert_item_list" class="wzy-expert-list"></div>
+        <ion-infinite-scroll id="expert_item_list_scroll">
+            <ion-infinite-scroll-content></ion-infinite-scroll-content>
+        </ion-infinite-scroll>
     </ion-content>
 </ion-tab>
 <?php
@@ -50,7 +41,7 @@ if (systemSetting('general_site_environment') == 'WEIXIN') {
 ?>
     wx.ready(function(){
         //分享好友
-        wx.updateAppMessageShareData({ 
+        wx.updateAppMessageShareData({
             title: "专家预约 - <?=sanitizeStringForJsVariable($_studio['store_name']??'')?>", // 分享标题
             desc: "<?=generateShareDesc($_studio['store_desc']??'')?>", // 分享描述
             link: window.location.href, // 分享链接，该链接域名或路径必须与当前页面对应的公众号JS安全域名一致
@@ -61,7 +52,7 @@ if (systemSetting('general_site_environment') == 'WEIXIN') {
             }
         });
         //分享朋友圈
-        wx.updateTimelineShareData({ 
+        wx.updateTimelineShareData({
             title: "专家预约 - <?=sanitizeStringForJsVariable($_studio['store_name']??'')?>", // 分享标题
             desc: "<?=generateShareDesc($_studio['store_desc']??'')?>", // 分享描述
             link: window.location.href, // 分享链接，该链接域名或路径必须与当前页面对应的公众号JS安全域名一致
@@ -73,34 +64,36 @@ if (systemSetting('general_site_environment') == 'WEIXIN') {
         });
     });
 <?php } ?>
+    var expertDetailUrl = '<?=url('mp/Expert/detail')?>';
+    var expertAppointUrl = '<?=url('mp/Expert/appointTime')?>';
+
     var expertCategory = (function($){
         function createItemListBox(itemList) {
             let _html = ''
             for (let i = 0, l = itemList.length; i < l; i++) {
-                _html += '<ion-card class="wzy-service-item" data-expert-id="' + itemList[i].id + '">' +
-                    '<div class="wzy-service-cover">' +
-                        '<ion-img class="wzy-service-img img-thumbnail" src="' + itemList[i].workimg_url + '"></ion-img>' +
+                var item = itemList[i];
+                _html += '<div class="wzy-expert-card" data-expert-id="' + item.id + '">' +
+                    '<div class="wzy-expert-avatar">' +
+                        '<img src="' + item.workimg_url + '" alt="">' +
                     '</div>' +
-                    '<div class="wzy-service-info">' +
-                        '<div class="wzy-service-name"><a href="<?=url('mp/Expert/detail')?>?expertId=' + itemList[i].id + '">' + itemList[i].real_name + '</a></div>' +
-                        '<div class="wzy-service-subtitle">' + itemList[i].expert_quality + '</div>' +
-                        '<div class="wzy-service-label">' +
-                            itemList[i].target_names.map(function(name){return '<span>' + name + '</span>';}).join('') +
+                    '<div class="wzy-expert-body">' +
+                        '<div class="wzy-expert-head">' +
+                            '<h3 class="wzy-expert-name"><a href="' + expertDetailUrl + '?expertId=' + item.id + '">' + item.real_name + '</a></h3>' +
+                            '<span class="wzy-expert-price"><em>￥</em>' + item.appoint_fee + '</span>' +
                         '</div>' +
-                        '<div class="wzy-service-text">' +
-                            '<p>￥<ion-text color="dark" class="wzy-service-price">' + itemList[i].appoint_fee + '</ion-text> 元\/45分钟</p>' +
-                            '<p><ion-text color="secondary">' + itemList[i].consult_quantity + '</ion-text>小时咨询经验</p>' +
+                        '<p class="wzy-expert-quality">' + item.expert_quality + '</p>' +
+                        '<div class="wzy-expert-tags">' +
+                            item.target_names.map(function(name){return '<span>' + name + '</span>';}).join('') +
                         '</div>' +
-                        '<div class="wzy-service-field">' +
-                            itemList[i].field_names.map(function(name){return '<span>#' + name + '; </span>';}).join('') +
-                        '</div>' +
-                        '<div class="wzy-service-opt">' +
-                            '<ion-button size="small" href="<?=url('mp/Expert/detail')?>?expertId=' + itemList[i].id + '" color="light" size="default" fill="solid">详情<ion-icon name="arrow-forward-circle-outline" slot="end"></ion-icon></ion-button>&nbsp;' +
-                            '<ion-button size="small" href="<?=url('mp/Expert/appointTime')?>?expertId=' + itemList[i].id + '" color="action" size="default" fill="solid">立即预约<ion-icon name="time-outline" slot="end"></ion-icon></ion-button>' +
+                        '<div class="wzy-expert-footer">' +
+                            '<span class="wzy-expert-exp">' + item.consult_quantity + '小时经验</span>' +
+                            '<div class="wzy-expert-actions">' +
+                                '<a class="wzy-expert-btn-ghost" href="' + expertDetailUrl + '?expertId=' + item.id + '">详情</a>' +
+                                '<a class="wzy-expert-btn-primary" href="' + expertAppointUrl + '?expertId=' + item.id + '">立即预约</a>' +
+                            '</div>' +
                         '</div>' +
                     '</div>' +
-                    '</ion-card>';
-
+                '</div>';
             }
             return _html;
         }
@@ -126,6 +119,9 @@ if (systemSetting('general_site_environment') == 'WEIXIN') {
                     var itemList = result.rows;
                     var pageEnd = result.page_end;
                     var _itemListBox_html = createItemListBox(itemList);
+                    if(!_itemListBox_html && _curPage === 1){
+                        _itemListBox_html = '<div class="wzy-empty">没有找到相关专家，换个关键词试试</div>';
+                    }
                     $('#expert_item_list').append(_itemListBox_html);
                     callback && callback(pageEnd);
                 },
@@ -206,9 +202,14 @@ if (systemSetting('general_site_environment') == 'WEIXIN') {
         $(document).on('ionClear', '#expert-searchbar', function(evt) {
             expertCategory.searchExpert('');
         });
-        $('#category-switch-segment').on('ionChange', function(evt){
-            var id = evt.target.value;
-            expertCategory.searchCategory(id);
+        $('#expert-category-chips').on('click', '.wzy-chip', function(){
+            var $chip = $(this);
+            if($chip.hasClass('is-active')){
+                return false;
+            }
+            $('#expert-category-chips .wzy-chip').removeClass('is-active');
+            $chip.addClass('is-active');
+            expertCategory.searchCategory($chip.attr('data-category-id'));
             return false;
         });
         $('#expert_item_list_scroll').on('ionInfinite', function(evt){

@@ -1,2 +1,29 @@
 <?php
- namespace app\index\model; use think\Model; class Admins extends Base { protected $pk = "\x61\x64\x6d\151\156\137\151\x64"; protected $table = "\x61\144\x6d\151\x6e\163"; const eAdminSuperRole = 1; const eAdminCommonRole = 2; public static $eAdminRoleDefs = array(self::eAdminSuperRole => "\xe8\266\x85\347\272\247\347\xae\241\xe7\220\206\345\221\x98", self::eAdminCommonRole => "\xe6\231\256\xe9\x80\232\347\xae\241\xe7\220\206\345\x91\x98"); protected static $audit_fields = array("\x6c\157\x67\151\156\137\x6e\x61\x6d\145" => "\xe7\x94\xa8\346\x88\267\xe5\220\x8d", "\162\145\141\154\156\141\x6d\x65" => "\xe7\224\xa8\346\210\xb7\347\x9c\237\345\256\x9e\xe5\247\223\345\220\x8d"); }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+namespace app\index\model;
+use think\Model;
+
+class Admins extends Base{
+    protected $pk = 'admin_id';
+    protected $table = 'admins';
+    /**************************************************************************/
+    const eAdminSuperRole = 1;
+    const eAdminCommonRole = 2;
+    public static $eAdminRoleDefs = array(
+        self::eAdminSuperRole=>'超级管理员',
+        self::eAdminCommonRole=>'普通管理员'
+    );
+
+    protected static $audit_fields = [
+        'login_name' => '用户名',
+        'realname'=>'用户真实姓名'
+    ];
+}

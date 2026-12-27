@@ -2,64 +2,75 @@
 use app\index\logic\Organization as OrganizationLogic;
 ?>
 <ion-modal id="popupCustomerInfo" is-open="false">
-    <ion-header>
+    <ion-header class="wzy-topbar ion-no-border">
       <ion-toolbar>
         <ion-buttons slot="start">
-          <ion-button size="small" color="medium" fill="solid" onclick="document.getElementById('popupCustomerInfo').dismiss()" strong="true">取消</ion-button>
+          <ion-button size="small" fill="clear" onclick="document.getElementById('popupCustomerInfo').dismiss()">取消</ion-button>
         </ion-buttons>
-        <ion-title color="medium">个人信息</ion-title>
+        <ion-title><span class="wzy-topbar-title">个人信息</span></ion-title>
         <ion-buttons slot="end">
-          <ion-button size="small" color="action" fill="solid" onclick="saveUserInfo()" strong="true">保存</ion-button>
+          <ion-button size="small" fill="clear" class="wzy-uc-save-btn" onclick="saveUserInfo()">保存</ion-button>
         </ion-buttons>
       </ion-toolbar>
     </ion-header>
-    <ion-content color="bg" class="ion-padding">
+    <ion-content class="wzy-uc-modal-content">
+        <p class="wzy-uc-modal-tip">完善信息后，咨询师可更准确地了解您的情况</p>
         <form id="form-user-popup" method="POST" enctype="application/x-www-form-urlencoded">
-            <ion-list>
-                <ion-item>
-                    <ion-input name="real_name" label="姓名" type="text" placeholder="请输入真实姓名" maxlength="16" required value="<?=$user['real_name']?>"></ion-input>
-                </ion-item>
-                <ion-item>
-                    <ion-input name="age" label="年龄" type="number" placeholder="请输入您的年龄" min="1" max="120" required value="<?=$user['age']?>"></ion-input>
-                </ion-item>
+            <div class="wzy-uc-field-list">
+                <div class="wzy-uc-field">
+                    <label class="wzy-uc-field-label" for="uc_real_name">姓名</label>
+                    <ion-input id="uc_real_name" name="real_name" type="text" placeholder="请输入真实姓名" maxlength="16" required value="<?=$user['real_name']?>"></ion-input>
+                </div>
+                <div class="wzy-uc-field">
+                    <label class="wzy-uc-field-label" for="uc_age">年龄</label>
+                    <ion-input id="uc_age" name="age" type="number" placeholder="请输入您的年龄" min="1" max="120" required value="<?=$user['age']?>"></ion-input>
+                </div>
                 <?php
                 if(!OrganizationLogic::I()->isEmpty()){
                 ?>
-                <ion-item>
-                    <ion-select name="organization_id" label="所在组织" placeholder="请选择所在的组织部门" value="<?=$user['organization_id']?>">
+                <div class="wzy-uc-field">
+                    <label class="wzy-uc-field-label" for="uc_organization_id">所在组织</label>
+                    <ion-select id="uc_organization_id" name="organization_id" placeholder="请选择所在的组织部门" cancel-text="取消" ok-text="确定" value="<?=$user['organization_id']?>">
                         <?php foreach($organizationDatas as $key=>$text){ ?>
                             <ion-select-option value="<?=$key?>"><?=$text?></ion-select-option>
                         <?php } ?>
                     </ion-select>
-                </ion-item>
+                </div>
                 <?php
                 }
                 ?>
-                <ion-item>
-                    <ion-input name="profession" label="职业" type="text" placeholder="请输入您的职业" maxlength="32" value="<?=$user['profession']?>"></ion-input>
-                </ion-item>
-                <ion-item>
-                    <ion-input name="company" label="工作单位" type="text" placeholder="请输入您的工作单位" maxlength="32" value="<?=$user['company']?>"></ion-input>
-                </ion-item>
-                <ion-item>
-                    <ion-input name="job" label="工作岗位" type="text" placeholder="请输入您的工作岗位" maxlength="32" value="<?=$user['job']?>"></ion-input>
-                </ion-item>
-                <ion-item>
-                    <ion-input name="work_age" label="工作年限" type="number" placeholder="请输入您的工作年限" min="1" max="100" value="<?=$user['work_age']?>"></ion-input>
-                </ion-item>
-                <ion-item>
-                    <ion-input name="disease" label="疾病史" type="text" placeholder="请输入您的疾病史" maxlength="100" value="<?=$user['disease']?>"></ion-input>
-                </ion-item>
-                <ion-item>
-                    <ion-input name="idcard" label="身份证" type="text" placeholder="请输入您的身份证" maxlength="18" value="<?=$user['idcard']?>"></ion-input>
-                </ion-item>
-                <ion-item>
-                    <ion-select name="sex" label="性别" placeholder="请选择" value="<?=$user['sex']?>">
+                <div class="wzy-uc-field">
+                    <label class="wzy-uc-field-label" for="uc_profession">职业</label>
+                    <ion-input id="uc_profession" name="profession" type="text" placeholder="请输入您的职业" maxlength="32" value="<?=$user['profession']?>"></ion-input>
+                </div>
+                <div class="wzy-uc-field">
+                    <label class="wzy-uc-field-label" for="uc_company">工作单位</label>
+                    <ion-input id="uc_company" name="company" type="text" placeholder="请输入您的工作单位" maxlength="32" value="<?=$user['company']?>"></ion-input>
+                </div>
+                <div class="wzy-uc-field">
+                    <label class="wzy-uc-field-label" for="uc_job">工作岗位</label>
+                    <ion-input id="uc_job" name="job" type="text" placeholder="请输入您的工作岗位" maxlength="32" value="<?=$user['job']?>"></ion-input>
+                </div>
+                <div class="wzy-uc-field">
+                    <label class="wzy-uc-field-label" for="uc_work_age">工作年限</label>
+                    <ion-input id="uc_work_age" name="work_age" type="number" placeholder="请输入您的工作年限" min="1" max="100" value="<?=$user['work_age']?>"></ion-input>
+                </div>
+                <div class="wzy-uc-field">
+                    <label class="wzy-uc-field-label" for="uc_disease">疾病史</label>
+                    <ion-input id="uc_disease" name="disease" type="text" placeholder="请输入您的疾病史" maxlength="100" value="<?=$user['disease']?>"></ion-input>
+                </div>
+                <div class="wzy-uc-field">
+                    <label class="wzy-uc-field-label" for="uc_idcard">身份证</label>
+                    <ion-input id="uc_idcard" name="idcard" type="text" placeholder="请输入您的身份证" maxlength="18" value="<?=$user['idcard']?>"></ion-input>
+                </div>
+                <div class="wzy-uc-field">
+                    <label class="wzy-uc-field-label" for="uc_sex">性别</label>
+                    <ion-select id="uc_sex" name="sex" placeholder="请选择" cancel-text="取消" ok-text="确定" value="<?=$user['sex']?>">
                         <ion-select-option value="1">男</ion-select-option>
                         <ion-select-option value="2">女</ion-select-option>
                     </ion-select>
-                </ion-item>
-            </ion-list>
+                </div>
+            </div>
         </form>
     </ion-content>
 </ion-modal>

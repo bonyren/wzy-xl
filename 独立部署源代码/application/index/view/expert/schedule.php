@@ -21,6 +21,7 @@
             <a href="javascript:;" class="easyui-linkbutton"></a>未分配时间片;
         </div>
     </header>
+    <div class="subject-detail">
     <table class="table table-bordered appoint-time-schedule">
         <?php foreach(\app\index\logic\Defs::$appointDayDefs as $dayKey=>$weekDay){ ?>
             <tr>
@@ -58,6 +59,7 @@
             </tr>
         <?php } ?>
     </table>
+    </div>
 </div>
 <script type="text/javascript">
     var expertScheduleModule = {

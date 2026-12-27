@@ -39,29 +39,24 @@ class Subject extends Base
         if(!$subject){
             $this->error("无法找到该量表");
         }
-        if($subject['delete_flag'] == 1){
-            $this->error("该量表已删除");
-        }
-        if($subject['status'] == IndexDefs::ENTITY_DRAFT_STATUS){
-            $this->error("该量表未发布");
-        }
-        if($subject['status'] == IndexDefs::ENTITY_END_STATUS){
-            $this->error("该量表已中止");
-        }
+        $groupOrderMatched = false;
         if ($cb_order_id) {
             //组合测试, 允许其中的量表被软删除
             $cb_order = Db::table('combination_order')->field('uid')->where(['id'=>$cb_order_id, 'uid'=>$this->_uid])->find();
             if (empty($cb_order)) {
                 //非组合测试
                 $cb_order_id = 0;
+            }else{
+                $groupOrderMatched = true;
             }
         }else if($survey_order_id){
             //普查测试, 允许其中的量表被软删除
             $survey_order = Db::table('survey_order')->field('*')->where(['id'=>$survey_order_id, 'uid'=>$this->_uid])->find();
             if (empty($survey_order)) {
-                //非组合测试
+                //非普查测试
                 $survey_order_id = 0;
             }else{
+                $groupOrderMatched = true;
                 $survey = Db::table('survey')->where('id', $survey_order['survey_id'])->find();
                 if(empty($survey)) {
                     $this->error('普查测试不存在');
@@ -72,6 +67,18 @@ class Subject extends Base
                     //重置价格
                     $subject['current_price'] = 0;
                 }
+            }
+        }
+        if(!$groupOrderMatched){
+            //单个量表测评，校验量表是否已删除/未发布/已中止
+            if($subject['delete_flag'] == 1){
+                $this->error("该量表已删除");
+            }
+            if($subject['status'] == IndexDefs::ENTITY_DRAFT_STATUS){
+                $this->error("该量表未发布");
+            }
+            if($subject['status'] == IndexDefs::ENTITY_END_STATUS){
+                $this->error("该量表已中止");
             }
         }/*else{
             //单个量表测评，检查该量表是否已删除
@@ -121,6 +128,10 @@ class Subject extends Base
      * @return void
      */
     public function regenOrder($order_no){
+        $order = Subjects::I()->getOrderByNo($order_no);
+        if(!$this->isOrderOwner($order)){
+            return ajaxError('订单不存在');
+        }
         try {
             Subjects::I()->regenerateOrder($order_no);
         } catch (\Exception $e) {
@@ -241,6 +252,9 @@ class Subject extends Base
     public function combination_result($cb_order_id){
         $combination_order = Db::table('combination_order')->where(['id'=>$cb_order_id])->find();
         if(empty($combination_order)){
+            return $this->fetch('common/error', ['msg'=>'无法找到组合测评订单']);
+        }
+        if(!$this->isGroupOrderOwner($combination_order)){
             return $this->fetch('common/error', ['msg'=>'无法找到组合测评订单']);
         }
         $combination = Db::table('subject_combination')->where(['id'=>$combination_order['combination_id']])->find();
@@ -386,7 +400,7 @@ class Subject extends Base
         }
         $survey_order_id = Db::table('survey_order')->insertGetId(array_merge($map, ['data'=>json_encode($subjects)]));
         if (empty($survey_order_id)) {
-            $this->error('组合测试订单生成失败');
+            $this->error('普查测试订单生成失败');
         }
         $next_test_id = 0;
         foreach ($subjects as $sid=>$finished) {
@@ -414,6 +428,9 @@ class Subject extends Base
                 //修改
                 $surveyOrder = Db::table('survey_order')->where('id', $survey_order_id)->find();
                 if(empty($surveyOrder)){
+                    return $this->fetch('common/error', ['msg'=>'普查测试订单不存在']);
+                }
+                if(!$this->isGroupOrderOwner($surveyOrder)){
                     return $this->fetch('common/error', ['msg'=>'普查测试订单不存在']);
                 }
                 $subjects = json_decode($surveyOrder['data'], true);
@@ -478,7 +495,7 @@ class Subject extends Base
                 'finished'=>0//未完成
             ], ['data'=>json_encode($subjects)]));
             if (empty($survey_order_id)) {
-                $this->error('组合测试订单生成失败');
+                $this->error('普查测试订单生成失败');
             }
             $surveyOrder = Db::table('survey_order')->where('id', $survey_order_id)->find();
             if(empty($surveyOrder)){
@@ -486,7 +503,7 @@ class Subject extends Base
             }
         }else{
             $surveyOrder = Db::table('survey_order')->where('id', $survey_order_id)->find();
-            if(empty($surveyOrder)){
+            if(empty($surveyOrder) || !$this->isGroupOrderOwner($surveyOrder)){
                 $this->error('普查测试订单不存在');
             }
         }
@@ -516,6 +533,9 @@ class Subject extends Base
         $survey_order = Db::table('survey_order')->where(['id'=>$survey_order_id])->find();
         if(empty($survey_order)){
             //$this->error('无法找到普查测试订单');
+            return $this->fetch('common/error', ['msg'=>'无法找到普查测评订单']);
+        }
+        if(!$this->isGroupOrderOwner($survey_order)){
             return $this->fetch('common/error', ['msg'=>'无法找到普查测评订单']);
         }
         $survey = Db::table('survey')->where(['id'=>$survey_order['survey_id']])->find();
@@ -563,6 +583,9 @@ class Subject extends Base
             if(empty($order)){
                 $this->error('测评订单不存在：'.$order_no);
             }
+            if(!$this->isOrderOwner($order)){
+                $this->error('该测评订单属于其他用户：'.$order_no);
+            }
             $subject = Subjects::I()->getSubjectById($order['subject_id']);
             if(empty($subject)){
                 $this->error('该测评订单关联量表丢失：'.$order_no);
@@ -583,6 +606,10 @@ class Subject extends Base
             $this->assign('subject', $subject);
             $this->assign('order',$order);
             return $this->fetch();
+        }
+        $order = Subjects::I()->getOrderByNo($order_no);
+        if(empty($order) || !$this->isOrderOwner($order)){
+            return ajaxError('测评订单不存在');
         }
         $questionAnswer = input('post.question_answer');
         Db::table('subject_order')->where(['order_no'=>$order_no])
@@ -709,12 +736,12 @@ class Subject extends Base
             if(isset($postData['custom_data'])){
                 //定制化测评
                 $custom_data = $postData['custom_data'];
-                list($order, $nextData) = Subjects::I()->answerCustomItem($order_no, $custom_data);
+                list($order, $nextData) = Subjects::I()->answerCustomItem($order_no, $custom_data, 'H5', $this->_uid);
             }else{
                 $item_id = $postData['item_id'];
                 $item_type = $postData['item_type'];
                 $item_option = $postData['item_option']??'';
-                $order = Subjects::I()->answerItem($order_no, $item_id, $item_type, $item_option);
+                $order = Subjects::I()->answerItem($order_no, $item_id, $item_type, $item_option, 'H5', $this->_uid);
             }
         } catch (\Exception $e) {
             $exceptionCode = $e->getCode();
@@ -780,9 +807,12 @@ class Subject extends Base
     }
     public function buy($order_no){
         if(request()->isGet()) {
-            //“先测评再购买”专用
+            //"先测评再购买"专用
             $order = Subjects::I()->getOrderByNo($order_no);
             if (empty($order)) {
+                return $this->fetch('common/missing');
+            }
+            if (!$this->isOrderOwner($order)) {
                 return $this->fetch('common/missing');
             }
             if ($order['pay_status'] == Defs::PAY_SUCCESS) {
@@ -801,7 +831,7 @@ class Subject extends Base
             return ajaxError("当前环境不支持支付操作");
         }
         $order = Subjects::I()->getOrderByNo($order_no);
-        if (empty($order)) {
+        if (empty($order) || !$this->isOrderOwner($order)) {
             return ajaxError("无法找到该订单");
         }
         if ($order['pay_status'] == Defs::PAY_SUCCESS) {
@@ -903,6 +933,10 @@ class Subject extends Base
             //$this->error('无法找到订单');
             return $this->fetch('common/missing', ['msg'=>'无法找到订单']);
         }
+        if(!$this->isOrderOwner($order)){
+            //order_no 由 前缀+时间戳+uid 构成可被枚举，非订单所有者不可查看报告
+            return $this->fetch('common/missing', ['msg'=>'无法找到订单']);
+        }
         Debug::remark('getOrderByNo');
         Log::notice("report debug: getOrderByNo cost: " . Debug::getRangeTime('begin', 'getOrderByNo'));
         foreach($order['report_list'] as &$reportList){
@@ -986,6 +1020,9 @@ class Subject extends Base
             if($groupOrder === null){
                 return $this->fetch('common/missing', ['msg'=>'无法找到该组合测评订单']);
             }
+            if(!$this->isGroupOrderOwner($groupOrder)){
+                return $this->fetch('common/missing', ['msg'=>'无法找到该组合测评订单']);
+            }
             $orderTime = $groupOrder['ctime'];
         }else if($survey_order_id){
             //普查
@@ -996,6 +1033,9 @@ class Subject extends Base
                 ->field('S.name,S.banner,O.uid,O.ctime,O.personal_data')
                 ->find();
             if($groupOrder === null){
+                return $this->fetch('common/missing', ['msg'=>'无法找到该普查测评订单']);
+            }
+            if(!$this->isGroupOrderOwner($groupOrder)){
                 return $this->fetch('common/missing', ['msg'=>'无法找到该普查测评订单']);
             }
             $orderTime = $groupOrder['ctime'];
@@ -1034,11 +1074,15 @@ class Subject extends Base
         $this->assign('orderNos', $orderNos);
         $this->assign('orderTime', $orderTime);
         $this->assign('personalDataItems', $personalDataItems);
-        return $this->fetch('subject/report/group');
+        return $this->fetch('subject/report/group', ['theme'=>'lavender']);
     }
     public function pdf($order_no){
         $order = Subjects::I()->getOrderByNo($order_no);
         if(empty($order)){
+            exit('无法找到订单');
+        }
+        if(!$this->isOrderOwner($order)){
+            //order_no 由 前缀+时间戳+uid 构成可被枚举，非订单所有者不可导出报告
             exit('无法找到订单');
         }
         if ($order['pay_status'] != Defs::PAY_SUCCESS) {

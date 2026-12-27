@@ -1,2 +1,36 @@
 <?php
- namespace app\index\model; class Attachments extends Base { protected $table = "\141\x74\x74\x61\x63\x68\155\145\156\x74\163"; protected $pk = "\141\164\x74\141\143\x68\155\145\x6e\164\137\x69\x64"; protected static $audit_fields = array("\x6f\x72\151\147\x69\156\x61\x6c\x5f\x6e\141\155\145" => "\345\216\x9f\xe6\226\x87\344\273\266\xe5\220\215", "\144\145\163\143\x72\x69\x70\164\151\x6f\x6e" => "\346\x8f\217\350\277\xb0", "\x61\x74\164\141\x63\150\x6d\145\156\164\137\164\171\160\145" => "\xe6\x96\207\xe4\xbb\266\347\261\273\345\x88\xab"); protected static $audit_field_translates = array("\x61\164\164\141\143\150\155\145\156\164\x5f\x74\x79\x70\x65" => "\x74\x72\x61\x6e\163\154\141\164\x65\x41\x74\x74\141\x63\x68\155\x65\156\x74\124\x79\160\145"); protected static function translateAttachmentType($type) { goto lel7d; APciG: return \app\index\logic\Attachments::$attachTypeDefs[$type]["\x6c\x61\x62\x65\154"]; goto xPCLV; PR44i: Da2JP: goto APciG; lel7d: if (isset(\app\index\logic\Attachments::$attachTypeDefs[$type])) { goto Da2JP; } goto k1UjI; xPCLV: Iaxb0: goto O1eW4; XOnkC: goto Iaxb0; goto PR44i; k1UjI: return ''; goto XOnkC; O1eW4: } protected static $audit_record_id_field = "\145\170\164\x65\x72\x6e\141\x6c\137\x69\x64"; }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+
+namespace app\index\model;
+
+class Attachments extends Base
+{
+    protected $table = 'attachments';
+    protected $pk = 'attachment_id';
+    protected static $audit_fields = [
+        'original_name' => '原文件名',
+        'description' => '描述',
+        'attachment_type' => '文件类别'
+    ];
+    protected static $audit_field_translates = [
+        'attachment_type' => 'translateAttachmentType'
+    ];
+
+    protected static function translateAttachmentType($type)
+    {
+        if (isset(\app\index\logic\Attachments::$attachTypeDefs[$type])) {
+            return \app\index\logic\Attachments::$attachTypeDefs[$type]['label'];
+        }else{
+            return '';
+        }
+    }
+    protected static $audit_record_id_field = 'external_id';
+}

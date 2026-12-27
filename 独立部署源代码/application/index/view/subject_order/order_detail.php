@@ -2,6 +2,7 @@
 use app\Defs;
 ?>
 <div class="pd-20">
+    <div class="subject-detail">
     <table class="table table-bordered">
         <tr>
             <td height="30">昵称：<?=isset($order['user']['nickname'])?$order['user']['nickname']:''?></td>
@@ -9,6 +10,7 @@ use app\Defs;
             <td height="30">评估时间：<span class="font-weight-bold"><?=$order['order_time']?></span></td>
         </tr>
     </table>
+    </div>
     <br>
     <table class="table-form" cellpadding="5">
         <tr class="field-label">
@@ -78,6 +80,7 @@ use app\Defs;
 </div>
 <br>
 <div class="pd-20">
+    <div class="subject-detail">
     <table class="table table-bordered">
         <?php
         $k=0;
@@ -112,4 +115,5 @@ use app\Defs;
             </tr>
         <?php $k++; } ?>
     </table>
+    </div>
 </div>

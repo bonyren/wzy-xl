@@ -107,6 +107,9 @@ class Install extends Controller{
             $value = htmlspecialchars_decode($value);
         }
         try{
+            //1. 创建数据库
+            InstallLogic::I()->createDb($formData);
+            //2. 导入数据库
             InstallLogic::I()->importDb($formData);
             return ajaxSuccess();
         }catch(\Exception $e){

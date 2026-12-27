@@ -67,10 +67,12 @@ GLOBAL.func.escapeALinkStringParam = function(str) {
     if(!str){
         return '';
     }
-	//转换半角单引号
-	str = str.replace(/'/g, "\\'");
-    str = str.replace(/"/g, "");
-    str = str.replace(/\\/g, "\\");
+	//数据库给前端的数据已经经过htmlspecialchars, 以下顺序不能乱
+    //<a href="javascript:;" onclick="module.delete(1, 'tom')"></a>
+    //tom由后端数据库输出，需要escapeALinkStringParam处理
+    str = str.replace(/\\/g, "\\\\");//\->\\
+	str = str.replace(/'/g, "\\'");//'->\'
+    //str = str.replace(/"/g, "");
 	str = str.replace(/\r\n/g, "");
 	return str;
 };

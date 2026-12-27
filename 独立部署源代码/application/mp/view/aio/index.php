@@ -4,9 +4,9 @@ include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 <ion-app>
 <ion-tabs>
 <ion-tab>
-    <ion-header>
+    <ion-header class="wzy-topbar ion-no-border">
         <ion-toolbar>
-            <ion-title color="medium">首页</ion-title>
+            <ion-title><span class="wzy-topbar-title">首页</span></ion-title>
         </ion-toolbar>
         <!--
         <ion-toolbar>
@@ -15,6 +15,13 @@ include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
         -->
     </ion-header>
     <ion-content color="bg">
+        <!-- 品牌区 -->
+        <section class="wzy-hero">
+            <div class="wzy-hero-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h1 class="wzy-hero-title">读懂自己<br>从一次测评开始</h1>
+            <p class="wzy-hero-desc">专业心理量表，帮你看清情绪与状态背后的原因</p>
+            <a class="wzy-hero-cta" href="<?=url('mp/Aio/category')?>">开始测评</a>
+        </section>
         <!-- 头部轮播 -->
         <div id="swiper-top-banner" class="swiper">
             <ul class="swiper-wrapper">
@@ -33,95 +40,69 @@ include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
             <div class="swiper-pagination"></div>
         </div>
         <!--热门测评-->
-        <?php
-            $slideCount = count($populars);
-        ?>
-        <div id="popular-subjects">
-            <div class="index-section-title"><span>热门测评</span></div>
+        <section id="popular-subjects" class="wzy-section">
+            <div class="wzy-section-head">
+                <h2 class="wzy-section-title">热门测评</h2>
+                <span class="wzy-section-count">共 <?=count($populars)?> 项</span>
+            </div>
             <div id="swiper-popular-subjects" class="swiper">
                 <div class="swiper-wrapper">
-                    <?php $i=0;
-                    while($i<$slideCount){
-                        $popular = $populars[$i];
-                        if($i%2 == 0){
-                            echo '<div class="swiper-slide">';
-                        }
-                    ?>
-                        <ion-card class="subject-card" data-subject-id="<?=$popular['id']?>">
-                            <img src="<?=$popular['image_url']?>">
-                            <div class="subject-card-name">
-                                <ion-text color="medium"><?=$popular['name']?></ion-text>
+                    <?php foreach($populars as $popular){ ?>
+                    <div class="swiper-slide">
+                        <article class="subject-card" data-subject-id="<?=$popular['id']?>">
+                            <div class="subject-card-cover">
+                                <img src="<?=$popular['image_url']?>" alt="<?=htmlspecialchars($popular['name'])?>">
                             </div>
-                            <!--
-                            <div class="subject-card-subtitle">
-                                <?=$popular['subtitle']?>
+                            <div class="subject-card-body">
+                                <div class="subject-card-name"><?=$popular['name']?></div>
+                                <div class="subject-card-meta">
+                                    <span><b><?=$popular['items']?></b> 题</span>
+                                    <span><b><?=formatTimes($popular['participants'])?></b> 人已测</span>
+                                </div>
                             </div>
-                            -->
-                            <div class="subject-card-text">
-                                <p>
-                                    <ion-text color="success"><?=$popular['items']?></ion-text>道题目
-                                </p>
-                                <p>
-                                    <ion-text color="secondary"><?=formatTimes($popular['participants'])?></ion-text>人已测
-                                </p>
-                            </div>
-                            <div class="subject-card-opt">
-                                <ion-button href="<?=url('mp/Aio/detail',['id'=>$popular['id']])?>" color="action" size="small" shape="round" fill="solid">
-                                    测评<!--<ion-icon name="arrow-forward-outline"></ion-icon>-->
-                                </ion-button>
-                            </div>
-                        </ion-card>
-                    <?php 
-                        $i++;
-                        if($i%2 == 0){
-                            echo '</div>';
-                        }else if($i==$slideCount){
-                            echo '</div>';
-                        }
-                    }
-                    ?>    
+                        </article>
+                    </div>
+                    <?php } ?>
                 </div>
                 <!-- 分页器 -->
-                <div class="swiper-pagination"></div>    
+                <div class="swiper-pagination"></div>
             </div>
-        </div>
+        </section>
         <!--精选量表-->
-        <div id="featured-subjects">
-            <div class="index-section-title"><span>精选测评</span></div>
-            <ul class="wzy-subject-list">
-                <?php foreach ($featureds as $featured): ?>
-                <ion-card class="wzy-subject-item ion-margin" data-subject-id="<?=$featured['id']?>">
-                    <div class="wzy-subject-brief">
-                        <div class="wzy-subject-left">
-                            <ion-img class="wzy-subject-img img-thumbnail" src="<?=$featured['image_url']?>"></ion-img>
+        <section id="featured-subjects" class="wzy-section">
+            <div class="wzy-section-head">
+                <h2 class="wzy-section-title">精选测评</h2>
+                <span class="wzy-section-count">共 <?=count($featureds)?> 项</span>
+            </div>
+            <ul class="wzy-subject-list wzy-subject-panel">
+                <?php foreach ($featureds as $featured){ ?>
+                <li class="wzy-subject-item wzy-subject-row" data-subject-id="<?=$featured['id']?>">
+                    <div class="wzy-subject-row-cover">
+                        <img src="<?=$featured['image_url']?>" alt="<?=htmlspecialchars($featured['name'])?>">
+                    </div>
+                    <div class="wzy-subject-row-body">
+                        <h3 class="wzy-subject-row-name"><a href="<?=url('mp/Aio/detail',['id'=>$featured['id']])?>"><?=$featured['name']?></a></h3>
+                        <?php if(trim($featured['subtitle']) !== ''){ ?>
+                        <p class="wzy-subject-row-sub"><?=$featured['subtitle']?></p>
+                        <?php } ?>
+                        <?php if(!empty($featured['category_names'])){ ?>
+                        <div class="wzy-subject-row-tags">
+                            <?php foreach($featured['category_names'] as $categoryName){ ?>
+                            <span><?=$categoryName?></span>
+                            <?php } ?>
                         </div>
-                        <div class="wzy-subject-right">
-                            <div class="wzy-subject-name"><a href="<?=url('mp/Aio/detail',['id'=>$featured['id']])?>"><?=$featured['name']?></a></div>
-                            <div class="wzy-subject-subtitle"><?=$featured['subtitle']?></div>
-                            <div class="wzy-subject-label">
-                                <?php foreach($featured['category_names'] as $categoryName){ ?>
-                                    <span><?=$categoryName?></span>
-                                <?php } ?>
-                            </div>
-                            <div class="wzy-subject-text">
-                                <p>
-                                    <ion-text color="success"><?=$featured['items']?></ion-text>道题目
-                                </p>
-                                <p><ion-text color="secondary"><?=formatTimes($featured['participants'])?></ion-text>人已测</p>
-                            </div>
+                        <?php } ?>
+                        <div class="wzy-subject-row-meta">
+                            <span><b><?=$featured['items']?></b> 题</span>
+                            <span><b><?=formatTimes($featured['participants'])?></b> 人已测</span>
                         </div>
                     </div>
-                    <div class="wzy-subject-opt">
-                        <ion-button size="small" href="<?=url('mp/Aio/detail',['id'=>$featured['id']])?>" color="action" size="default" fill="solid">
-                        <ion-icon name="arrow-forward-circle-outline" slot="end"></ion-icon>查看详情
-                        </ion-button>
-                    </div>
-                </ion-card>
-                <?php endforeach; ?>
+                </li>
+                <?php } ?>
             </ul>
-        </div>
+        </section>
         <div class="boundry">
-            <span>我是有底线的</span>
+            <span>已经到底了</span>
         </div>
     </ion-content>
 </ion-tab>

@@ -7,17 +7,15 @@ if(empty($source)){
 }
 ?>
 <div class="report-content-section">
-    <ion-card class="ion-no-margin ion-margin-vertical" mode="md">
-        <ion-card-header color="light">
-            <ion-card-subtitle color="dark"><?=$subject['name']?></ion-card-subtitle>
-        </ion-card-header>
+    <!--量表与得分------------------------------------------------------------------------------>
+    <ion-card mode="md">
+        <header class="wzy-rc-head">
+            <h2 class="wzy-rc-title"><?=$subject['name']?></h2>
+        </header>
     <!--总分-->
     <?php if(in_array(Defs::SUBJECT_REPORT_ELEMENT_TOTAL_WEIGHT_CHART, $subject['report_elements'])){ ?>
-        <ion-card-content>
-            <ion-segment id="total-weight-type-switch-segment-<?=$uuid?>" 
-                color="secondary" 
-                value="original" 
-                disabled="false" class="center-block" style="width: 50%;">
+        <ion-card-content class="wzy-rc-chart">
+            <ion-segment id="total-weight-type-switch-segment-<?=$uuid?>" value="original" class="wzy-rc-switch">
                 <ion-segment-button value="original">
                     <ion-label>原始分</ion-label>
                 </ion-segment-button>
@@ -30,11 +28,8 @@ if(empty($source)){
     <?php } ?>
     <!--平均分-->
     <?php if(in_array(Defs::SUBJECT_REPORT_ELEMENT_AVERAGE_WEIGHT_CHART, $subject['report_elements'])){ ?>
-        <ion-card-content>
-            <ion-segment id="average-weight-type-switch-segment-<?=$uuid?>" 
-                color="secondary" 
-                value="original" 
-                disabled="false" class="center-block" style="width: 50%;">
+        <ion-card-content class="wzy-rc-chart">
+            <ion-segment id="average-weight-type-switch-segment-<?=$uuid?>" value="original" class="wzy-rc-switch">
                 <ion-segment-button value="original">
                     <ion-label>原始分</ion-label>
                 </ion-segment-button>
@@ -47,17 +42,14 @@ if(empty($source)){
     <?php } ?>
     <!--阳性数量-->
     <?php if(in_array(Defs::SUBJECT_REPORT_ELEMENT_POSITIVE_ITEM_COUNT_CHART, $subject['report_elements'])){ ?>
-        <ion-card-content>
+        <ion-card-content class="wzy-rc-chart">
             <div id="positive_item_count_<?=$uuid?>" style="height:250px;"></div>
         </ion-card-content>
     <?php } ?>
     <!--阳性平均分-->
     <?php if(in_array(Defs::SUBJECT_REPORT_ELEMENT_POSITIVE_AVERAGE_WEIGHT_CHART, $subject['report_elements'])){ ?>
-        <ion-card-content>
-            <ion-segment id="positive-average-weight-type-switch-segment-<?=$uuid?>" 
-                color="secondary" 
-                value="original" 
-                disabled="false" class="center-block" style="width: 50%;">
+        <ion-card-content class="wzy-rc-chart">
+            <ion-segment id="positive-average-weight-type-switch-segment-<?=$uuid?>" value="original" class="wzy-rc-switch">
                 <ion-segment-button value="original">
                     <ion-label>原始分</ion-label>
                 </ion-segment-button>
@@ -73,150 +65,127 @@ if(empty($source)){
     <?php if(in_array(Defs::SUBJECT_REPORT_ELEMENT_RESULT_DESC, $subject['report_elements'])){ ?>
         <!--先尝试“综合评估结果”-->
         <?php
-        $standResultExist = false; 
-        foreach ($order['report_list'] as $v){ 
+        $standResultExist = false;
+        foreach ($order['report_list'] as $v){
             if(isset($v['matched']) && !$v['matched']) continue;
             if($v['standard_id']) {
                 $standResultExist = true;
                 continue;
             }
         ?>
-       <ion-card class="ion-no-margin ion-margin-vertical" mode="md">
-            <ion-card-header color="light">
-                <ion-card-subtitle color="dark">综合评估结果</ion-card-subtitle>
-            </ion-card-header>
-            <ion-card-content class="ion-no-padding">
-            <ion-list>
-            <ion-item-group>
+       <ion-card mode="md">
+            <header class="wzy-rc-head">
+                <h2 class="wzy-rc-title">综合评估结果</h2>
+            </header>
+            <div class="wzy-rc-body">
                 <?php
                 if($v['warning_level'] != \app\Defs::MEASURE_WARNING_UNKOWN_LEVEL){
                 ?>
-                <ion-item-divider>
-                    <ion-label slot="end" class="ion-no-margin">
-                        <?=\app\Defs::MEASURE_WARNINGS_MP_HTML[$v['warning_level']]?>
-                    </ion-label>
-                </ion-item-divider>
+                <div class="wzy-rc-flag"><?=\app\Defs::MEASURE_WARNINGS_MP_HTML[$v['warning_level']]?></div>
                 <?php
                 }
                 ?>
                 <?php if(in_array(Defs::SUBJECT_REPORT_ELEMENT_RESULT_WEIGHT, $subject['report_elements'])){ ?>
-                    <ion-item>
-                        <ion-note color="secondary" class="ion-padding-vertical">
-                            原始总分: <strong><?=$v['total_weight']?></strong> [<?=$v['total_weight_min']??''?> - <?=$v['total_weight_max']?>]
-                            &nbsp;&nbsp;
-                            原始平均分: <strong><?=$v['average_weight']?></strong> [<?=$v['average_weight_min']??''?> - <?=$v['average_weight_max']?>]
-                        </ion-note>
-                    </ion-item>
+                    <div class="wzy-rc-stats">
+                        <div class="wzy-rc-stat">
+                            <span>原始总分</span>
+                            <strong><?=$v['total_weight']?></strong>
+                            <em><?=$v['total_weight_min']??''?> - <?=$v['total_weight_max']?></em>
+                        </div>
+                        <div class="wzy-rc-stat">
+                            <span>原始平均分</span>
+                            <strong><?=$v['average_weight']?></strong>
+                            <em><?=$v['average_weight_min']??''?> - <?=$v['average_weight_max']?></em>
+                        </div>
+                    </div>
                     <?php if(isset($v['total_weight_standard'])){ ?>
-                        <ion-item>
-                            <ion-note color="secondary" class="ion-padding-vertical">
-                                标准总分: <strong><?=$v['total_weight_standard']?></strong> [<?=$v['total_weight_min_standard']??''?> - <?=$v['total_weight_max_standard']?>]
-                                &nbsp;&nbsp;
-                                标准平均分: <strong><?=$v['average_weight_standard']?></strong> [<?=$v['average_weight_min_standard']??''?> - <?=$v['average_weight_max_standard']?>]
-                            </ion-note>
-                        </ion-item>
+                        <div class="wzy-rc-stats">
+                            <div class="wzy-rc-stat">
+                                <span>标准总分</span>
+                                <strong><?=$v['total_weight_standard']?></strong>
+                                <em><?=$v['total_weight_min_standard']??''?> - <?=$v['total_weight_max_standard']?></em>
+                            </div>
+                            <div class="wzy-rc-stat">
+                                <span>标准平均分</span>
+                                <strong><?=$v['average_weight_standard']?></strong>
+                                <em><?=$v['average_weight_min_standard']??''?> - <?=$v['average_weight_max_standard']?></em>
+                            </div>
+                        </div>
                     <?php } ?>
                 <?php } ?>
-                <ion-item detail="false" lines="none">
-                    <ion-note color="dark" class="ion-padding-top">
-                        <?php echo nl2br(implode('<br />', $v['matched_descs']));?>
-                    </ion-note>
-                </ion-item>
+                <p class="wzy-rc-text"><?php echo nl2br(implode('<br />', $v['matched_descs']));?></p>
                 <?php if(!empty($v['matched_remarks'])){ ?>
-                    <ion-item detail="false" lines="none">
-                        <ion-note color="primary" slot="start"><strong>应对建议</strong></ion-note>
-                    </ion-item>
-                    <ion-item detail="false" lines="none" class="ion-padding-bottom">
-                        <ion-note color="dark">
-                            <?=nl2br(implode('<br />', $v['matched_remarks']))?>
-                        </ion-note>
-                    </ion-item>
+                    <div class="wzy-rc-advice">
+                        <h3 class="wzy-rc-advice-title">应对建议</h3>
+                        <p class="wzy-rc-text"><?=nl2br(implode('<br />', $v['matched_remarks']))?></p>
+                    </div>
                 <?php } ?>
                 <?php if($v['standard_remark']){ ?>
-                    <ion-item detail="false" lines="none" class="ion-padding-bottom">
-                        <ion-note><?=$v['standard_remark']?></ion-note>
-                    </ion-item>
+                    <p class="wzy-rc-footnote"><?=$v['standard_remark']?></p>
                 <?php } ?>
-            </ion-item-group>
-            </ion-list>
-            </ion-card-content>
+            </div>
         </ion-card>
-        <?php } 
+        <?php }
         if($standResultExist){
         ?>
         <!-------------------------------------------------------------------------------------->
-        <ion-card class="ion-no-margin ion-margin-vertical" mode="md">
-            <ion-card-header color="light">
-                <ion-card-subtitle color="dark">各维度评估结果</ion-card-subtitle>
-            </ion-card-header>
-            <ion-card-content class="ion-no-padding">
-            <ion-list>
-                <?php foreach ($order['report_list'] as $v){ 
-                    if(isset($v['matched']) && !$v['matched']) continue;
-                    if(empty($v['standard_id'])) continue; 
-                ?>
-                <ion-item-group>
-                <ion-item-divider>
-                    <ion-label color="success">
-                        <?=$v['latitude']?>
-                    </ion-label>
-                    <!--
-                    <ion-chip outline="true">
-                        <ion-label color="primary">
-                            题目数: <?=$v['item_count']??''?>
-                        </ion-label>
-                    </ion-chip>
-                    -->
-                    <ion-label slot="end" class="ion-no-margin">
-                    <?php 
+        <ion-card mode="md">
+            <header class="wzy-rc-head">
+                <h2 class="wzy-rc-title">各维度评估结果</h2>
+            </header>
+            <?php foreach ($order['report_list'] as $v){
+                if(isset($v['matched']) && !$v['matched']) continue;
+                if(empty($v['standard_id'])) continue;
+            ?>
+            <section class="wzy-rc-dim">
+                <div class="wzy-rc-dim-head">
+                    <h3 class="wzy-rc-dim-name"><?=$v['latitude']?></h3>
+                    <?php
                     if($v['warning_level'] != \app\Defs::MEASURE_WARNING_UNKOWN_LEVEL){
-                        echo \app\Defs::MEASURE_WARNINGS_MP_HTML[$v['warning_level']]; 
-                    } 
+                        echo \app\Defs::MEASURE_WARNINGS_MP_HTML[$v['warning_level']];
+                    }
                     ?>
-                    </ion-label>
-                </ion-item-divider>
+                </div>
                 <?php if(in_array(Defs::SUBJECT_REPORT_ELEMENT_RESULT_WEIGHT, $subject['report_elements'])){ ?>
-                    <ion-item>
-                        <ion-note color="secondary" class="ion-padding-vertical">
-                            原始总分: <strong><?=$v['total_weight']?></strong> [<?=$v['total_weight_min']??''?> - <?=$v['total_weight_max']?>]
-                            &nbsp;&nbsp;
-                            原始平均分: <strong><?=$v['average_weight']?></strong> [<?=$v['average_weight_min']??''?> - <?=$v['average_weight_max']?>]
-                        </ion-note>
-                    </ion-item>
+                    <div class="wzy-rc-stats">
+                        <div class="wzy-rc-stat">
+                            <span>原始总分</span>
+                            <strong><?=$v['total_weight']?></strong>
+                            <em><?=$v['total_weight_min']??''?> - <?=$v['total_weight_max']?></em>
+                        </div>
+                        <div class="wzy-rc-stat">
+                            <span>原始平均分</span>
+                            <strong><?=$v['average_weight']?></strong>
+                            <em><?=$v['average_weight_min']??''?> - <?=$v['average_weight_max']?></em>
+                        </div>
+                    </div>
                     <?php if(isset($v['total_weight_standard'])){ ?>
-                        <ion-item>
-                            <ion-note color="secondary" class="ion-padding-vertical">
-                                标准总分: <strong><?=$v['total_weight_standard']?></strong> [<?=$v['total_weight_min_standard']??''?> - <?=$v['total_weight_max_standard']?>]
-                                &nbsp;&nbsp;
-                                标准平均分: <strong><?=$v['average_weight_standard']?></strong> [<?=$v['average_weight_min_standard']??''?> - <?=$v['average_weight_max_standard']?>]
-                            </ion-note>
-                        </ion-item>
+                        <div class="wzy-rc-stats">
+                            <div class="wzy-rc-stat">
+                                <span>标准总分</span>
+                                <strong><?=$v['total_weight_standard']?></strong>
+                                <em><?=$v['total_weight_min_standard']??''?> - <?=$v['total_weight_max_standard']?></em>
+                            </div>
+                            <div class="wzy-rc-stat">
+                                <span>标准平均分</span>
+                                <strong><?=$v['average_weight_standard']?></strong>
+                                <em><?=$v['average_weight_min_standard']??''?> - <?=$v['average_weight_max_standard']?></em>
+                            </div>
+                        </div>
                     <?php } ?>
                 <?php } ?>
-                <ion-item detail="false" lines="none">
-                    <ion-note color="dark" class="ion-padding-top">
-                        <?php echo nl2br(implode('<br />', $v['matched_descs']));?>
-                    </ion-note>
-                </ion-item>
+                <p class="wzy-rc-text"><?php echo nl2br(implode('<br />', $v['matched_descs']));?></p>
                 <?php if(!empty($v['matched_remarks'])){ ?>
-                    <ion-item detail="false" lines="none">
-                        <ion-note color="primary" slot="start"><strong>应对建议</strong></ion-note>
-                    </ion-item>
-                    <ion-item detail="false" lines="none" class="ion-padding-bottom">
-                        <ion-note color="dark">
-                            <?=nl2br(implode('<br />', $v['matched_remarks']))?>
-                        </ion-note>
-                    </ion-item>
+                    <div class="wzy-rc-advice">
+                        <h3 class="wzy-rc-advice-title">应对建议</h3>
+                        <p class="wzy-rc-text"><?=nl2br(implode('<br />', $v['matched_remarks']))?></p>
+                    </div>
                 <?php } ?>
                 <?php if($v['standard_remark']){ ?>
-                    <ion-item detail="false" lines="none" class="ion-padding-bottom">
-                        <ion-note><?=$v['standard_remark']?></ion-note>
-                    </ion-item>
+                    <p class="wzy-rc-footnote"><?=$v['standard_remark']?></p>
                 <?php } ?>
-                </ion-item-group>
-                <?php }; ?>
-            </ion-list>
-            </ion-card-content>
+            </section>
+            <?php } ?>
         </ion-card>
         <?php } ?>
     <?php } ?>
@@ -224,58 +193,50 @@ if(empty($source)){
     <?php if(in_array(Defs::SUBJECT_REPORT_ELEMENT_VIDEO_AUDIO, $subject['report_elements'])){ ?>
         <!--视频-->
         <?php if($subject['video_url']){ ?>
-            <ion-card class="ion-no-margin ion-margin-vertical" mode="md">
-                <ion-card-header color="light">
-                    <ion-card-subtitle color="dark">视频解说</ion-card-subtitle>
-                </ion-card-header>
-                <ion-card-content>
-                    <div class="text-center">
-                        <video controls="controls" style="width:100%;" src="<?=$subject['video_url']?>">
-                            your browser does not support the video tag
-                        </video>
-                    </div>
-                </ion-card-content>
+            <ion-card mode="md">
+                <header class="wzy-rc-head">
+                    <h2 class="wzy-rc-title">视频解说</h2>
+                </header>
+                <div class="wzy-rc-media">
+                    <video controls="controls" src="<?=$subject['video_url']?>">
+                        your browser does not support the video tag
+                    </video>
+                </div>
             </ion-card>
         <?php } ?>
         <!--音频-->
         <?php if($subject['audio_url']){ ?>
-            <ion-card class="ion-no-margin ion-margin-vertical" mode="md">
-                <ion-card-header color="light">
-                    <ion-card-subtitle color="dark">音频解说</ion-card-subtitle>
-                </ion-card-header>
-                <ion-card-content>
-                    <div class="text-center">
-                        <audio controls="controls" src="<?=$subject['audio_url']?>">
-                            your browser does not support the audio tag
-                        </audio>
-                    </div>
-                </ion-card-content>
+            <ion-card mode="md">
+                <header class="wzy-rc-head">
+                    <h2 class="wzy-rc-title">音频解说</h2>
+                </header>
+                <div class="wzy-rc-media">
+                    <audio controls="controls" src="<?=$subject['audio_url']?>">
+                        your browser does not support the audio tag
+                    </audio>
+                </div>
             </ion-card>
         <?php } ?>
     <?php } ?>
     <?php if(in_array(Defs::SUBJECT_REPORT_ELEMENT_STORY, $subject['report_elements'])){ ?>
         <!--专家建议-->
         <?php if($subject['report_story1']){ ?>
-            <ion-card class="ion-no-margin ion-margin-vertical" mode="md">
-                <ion-card-header color="light">
-                    <ion-card-subtitle color="dark">专家建议</ion-card-subtitle>
-                </ion-card-header>
-                <ion-card-content class="ion-no-padding">
-                    <ion-list>
+            <ion-card mode="md">
+                <header class="wzy-rc-head">
+                    <h2 class="wzy-rc-title">专家建议</h2>
+                </header>
+                <div class="wzy-rc-body">
                     <?php for ($i=1; $i<=6; $i++){ if($subject['report_story'.$i]){ ?>
-                        <ion-item detail="false" lines="none">
+                        <div class="wzy-rc-story">
                             <?php if (!empty($subject['report_image'.$i])){ ?>
-                                <ion-avatar aria-hidden="true" slot="start">
-                                    <img src="<?=generateThumbnailUrl($subject['report_image'.$i], 100)?>">
-                                </ion-avatar>
+                                <img class="wzy-rc-story-avatar" src="<?=generateThumbnailUrl($subject['report_image'.$i], 100)?>" alt="">
                             <?php } ?>
-                            <ion-note class="ion-padding-bottom">
+                            <div class="wzy-rc-story-body">
                                 <?php echo htmlspecialchars_decode($subject['report_story'.$i]); ?>
-                            </ion-note>
-                        </ion-item>
+                            </div>
+                        </div>
                     <?php }} ?>
-                    </ion-list>
-                </ion-card-content>
+                </div>
             </ion-card>
         <?php } ?>
     <?php } ?>
@@ -296,27 +257,66 @@ if(empty($source)){
                 title: {
                     text: title,
                     textStyle:{
-                        color:'#000',
-                        fontSize: 16
+                        color: '#22383e',
+                        fontSize: 13,
+                        fontWeight: 600
                     }
+                },
+                grid: {
+                    left: 6,
+                    right: 14,
+                    top: 36,
+                    bottom: 34,
+                    containLabel: true
                 },
                 legend: {
                     data: [title, '最大值'],
                     left: 'right',
-                    bottom: 10,
+                    bottom: 4,
+                    itemWidth: 8,
+                    itemHeight: 8,
                     textStyle: {
-                        color: "#000"
+                        color: '#7b9297',
+                        fontSize: 10
                     }
                 },
                 xAxis: {
                     type: 'category',
                     data: xData,
+                    axisTick: {
+                        show: false
+                    },
+                    axisLine: {
+                        lineStyle: {
+                            color: 'rgba(14, 42, 48, 0.12)'
+                        }
+                    },
                     axisLabel: {
-                        rotate: 45
+                        rotate: 45,
+                        color: '#7b9297',
+                        fontSize: 9,
+                        interval: 0,
+                        margin: 8
                     }
                 },
                 yAxis: {
                     type: 'value',
+                    axisLine: {
+                        show: false
+                    },
+                    axisTick: {
+                        show: false
+                    },
+                    axisLabel: {
+                        color: '#7b9297',
+                        fontSize: 9
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            color: 'rgba(14, 42, 48, 0.06)',
+                            type: 'dashed'
+                        }
+                    }
                 },
                 series: [{
                     name: title,
@@ -324,36 +324,37 @@ if(empty($source)){
                     type: 'bar',
                     barCategoryGap: "50%",
                     //barWidth: 45,
+                    labelLayout: {
+                        hideOverlap: true
+                    },
                     label: {
                         show: true,
-                        textBorderColor: '#666',
-                        textBorderWidth: 2
+                        position: 'top',
+                        color: '#22383e',
+                        fontSize: 9,
+                        fontWeight: 600
                     },
                     itemStyle: {
-                        color: color
-                        /*
-                        color:function(params) {
-                            console.log(params);
-                            var colorList = [
-                                '#dee6ce', '#f0d6bd', '#ffe6d7', '#d6b5bc', '#73bd8c', '#d6e6b5', '#f7f7c5',
-                                '#dee6ce', '#f0d6bd', '#ffe6d7', '#d6b5bc', '#73bd8c', '#d6e6b5', '#f7f7c5'
-                            ];
-                            return colorList[params.dataIndex%colorList.length];
-                        }*/
+                        color: color,
+                        borderRadius: [5, 5, 0, 0]
                     }
                 },
                 {
                     name: '最大值',
                     data: seriesDataMax,
                     type: 'line',
+                    symbol: 'circle',
+                    symbolSize: 5,
+                    smooth: true,
                     label: {
-                        show: true,
-                        textBorderColor: '#fff',
-                        textBorderWidth: 2,
-                        fontSize: 12
+                        show: false
+                    },
+                    lineStyle: {
+                        width: 1.5,
+                        color: '#c07a2e'
                     },
                     itemStyle: {
-                        color:'#D2691E'
+                        color: '#c07a2e'
                     }
                 }]
             });
@@ -412,7 +413,7 @@ if(empty($source)){
                             xData, 
                             seriesDataTotalWeight,
                             seriesDataTotalWeightMax,
-                            '#dee6ce'
+                            '#7fd7d4'
                         );
                         $('#total-weight-type-switch-segment-<?=$uuid?>').on('ionChange', function(evt){
                             var value = evt.target.value;
@@ -423,7 +424,7 @@ if(empty($source)){
                                     xData, 
                                     seriesDataTotalWeight,
                                     seriesDataTotalWeightMax,
-                                    '#dee6ce'
+                                    '#7fd7d4'
                                 );
                             }else if(value == 'standard'){
                                 //标准分
@@ -432,7 +433,7 @@ if(empty($source)){
                                     xDataStandard, 
                                     seriesDataTotalWeightStandard,
                                     seriesDataTotalWeightMaxStandard,
-                                    '#dee6ce'
+                                    '#7fd7d4'
                                 );
                             }
                         });
@@ -451,7 +452,7 @@ if(empty($source)){
                             xData, 
                             seriesDataAverageWeight,
                             seriesDataAverageWeightMax, 
-                            '#f7f7c5'
+                            '#7fd7d4'
                         );
                         $('#average-weight-type-switch-segment-<?=$uuid?>').on('ionChange', function(evt){
                             var value = evt.target.value;
@@ -462,7 +463,7 @@ if(empty($source)){
                                     xData, 
                                     seriesDataAverageWeight,
                                     seriesDataAverageWeightMax, 
-                                    '#f7f7c5'
+                                    '#7fd7d4'
                                 );
                             }else if(value == 'standard'){
                                 //标准分
@@ -471,7 +472,7 @@ if(empty($source)){
                                     xDataStandard, 
                                     seriesDataAverageWeightStandard,
                                     seriesDataAverageWeightMaxStandard, 
-                                    '#f7f7c5'
+                                    '#7fd7d4'
                                 );
                             }
                         });
@@ -487,7 +488,7 @@ if(empty($source)){
                             xData, 
                             seriesDataPositiveItemCount,
                             seriesDataItemCount, 
-                            '#d6e6b5');
+                            '#7fd7d4');
                     }else{
                         $('#positive_item_count_<?=$uuid?>').parent().hide();   
                     }
@@ -503,7 +504,7 @@ if(empty($source)){
                             xData, 
                             seriesDataPositiveAverageWeight,
                             seriesDataAverageWeightMax, 
-                            '#d6b5bc'
+                            '#7fd7d4'
                         );
                         $('#positive-average-weight-type-switch-segment-<?=$uuid?>').on('ionChange', function(evt){
                             var value = evt.target.value;
@@ -514,7 +515,7 @@ if(empty($source)){
                                     xData, 
                                     seriesDataPositiveAverageWeight,
                                     seriesDataAverageWeightMax, 
-                                    '#d6b5bc'
+                                    '#7fd7d4'
                                 );
                             }else if(value == 'standard'){
                                 //标准分
@@ -523,7 +524,7 @@ if(empty($source)){
                                     xDataStandard, 
                                     seriesDataPositiveAverageWeightStandard,
                                     seriesDataAverageWeightMaxStandard, 
-                                    '#d6b5bc'
+                                    '#7fd7d4'
                                 );
                             }
                         });

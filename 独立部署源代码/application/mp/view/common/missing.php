@@ -1,23 +1,24 @@
 <?php
 include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 ?>
-<ion-header>
+<ion-app>
+<ion-header class="wzy-topbar ion-no-border">
     <ion-toolbar>
-        <ion-title color="medium">系统提示</ion-title>
+        <ion-title><span class="wzy-topbar-title">系统提示</span></ion-title>
         <ion-buttons slot="end">
             <ion-button size="small" href="<?=$_home_url?>"><ion-icon slot="start" name="home-outline"></ion-icon>首页</ion-button>
         </ion-buttons>
     </ion-toolbar>
 </ion-header>
-<ion-content color="bg" class="ion-padding">
-<ion-card>
-  <ion-img src="/static/mp.ionic/img/warning.png" style="height:80px;">
-  </ion-img>
-  <ion-card-content>
-    <h2 class="ion-text-center"><?=isset($msg)?$msg:'无法找到内容'?></h2>
-  </ion-card-content>
-</ion-card>
+<ion-content class="wzy-status-page">
+    <div class="wzy-status">
+        <div class="wzy-status-icon is-warning">
+            <img src="/static/mp.ionic/img/warning.png" alt="内容不存在">
+        </div>
+        <h2 class="wzy-status-title"><?=isset($msg)?$msg:'无法找到内容'?></h2>
+    </div>
 </ion-content>
+</ion-app>
 <?php
 include APP_PATH . "mp/view/common/script.php";
 ?>

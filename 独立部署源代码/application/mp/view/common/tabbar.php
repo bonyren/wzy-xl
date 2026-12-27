@@ -1,7 +1,7 @@
 <?php
 use app\index\logic\Defs as IndexDefs;
 ?>
-<ion-tab-bar slot="bottom">
+<ion-tab-bar slot="bottom" class="wzy-tabbar">
 <?php
 if(in_array(IndexDefs::STORE_BOTTOM_TAB_INDEX, $_studio['store_bottom_tabs'])){ 
 ?>
@@ -21,7 +21,7 @@ if(in_array(IndexDefs::STORE_BOTTOM_TAB_PSYCHOLOGY, $_studio['store_bottom_tabs'
 <?php
 if(in_array(IndexDefs::STORE_BOTTOM_TAB_HEALTH, $_studio['store_bottom_tabs'])){ 
 ?>
-    <ion-tab-button id="_tab_health" href="<?=url('mp/Health/category')?>" selected="">
+    <ion-tab-button id="_tab_health" href="<?=url('mp/Health/category')?>" selected="<?=$_current_tab=='health'?'true':'false'?>">
       <ion-icon name="<?=$_current_tab=='health'?'accessibility':'accessibility-outline'?>" aria-hidden="true"></ion-icon>
       <ion-label>健康</ion-label>
     </ion-tab-button>
@@ -43,9 +43,3 @@ if(in_array(IndexDefs::STORE_BOTTOM_TAB_MY, $_studio['store_bottom_tabs'])){
     </ion-tab-button>
 <?php } ?>
 </ion-tab-bar>
-<style>
-  ion-tab-button{
-    --color: #5f5f5f;
-    --color-selected: #2f2f2f;
-  }
-</style>

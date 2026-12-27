@@ -1,12 +1,12 @@
 <?php
 // +----------------------------------------------------------------------
-// | ThinkPHP [ WE CAN DO IT JUST THINK ]
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
 // +----------------------------------------------------------------------
-// | Copyright (c) 2006-2016 http://thinkphp.cn All rights reserved.
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
 // +----------------------------------------------------------------------
-// | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
 // +----------------------------------------------------------------------
-// | Author: liu21st <liu21st@gmail.com>
+// | Author: wzycoding <wzycoding@qq.com>
 // +----------------------------------------------------------------------
 
 // [ 应用入口文件 ]
@@ -45,11 +45,8 @@ define('TEMP_DIR', SITE_DIR . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR .
 define('RES_FOLDER', 'res');
 define('RES_DIR', SITE_DIR . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . RES_FOLDER);
 
-define('STATIC_VER', '20251218');
-//define('STATIC_VER', rand());
-define('TEST', true);
-define('VERSION', '2.2.2');
-define('DEVELOPER_EMAIL', '');
+define('STATIC_VER', '20261226');
+define('VERSION', '3.0.0');
 
 define('UNIQID', uniqid());
 define('JVAR','JVAR_'.UNIQID);

@@ -20,6 +20,7 @@
     <p>提供方：<?=$_studio['store_name']?></p>
     <!---------------------------------------------------------------------->
     <h3>测评结果</h3>
+    <div class="subject-detail">
     <table class="table table-bordered" style="table-layout: fixed; font-size:12px;">
         <thead>
             <tr>
@@ -73,6 +74,7 @@
             <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
     <!---------------------------------------------------------------------->
     <?php if($subject['report_story1']){ ?>
     <h3>如何改善</h3>

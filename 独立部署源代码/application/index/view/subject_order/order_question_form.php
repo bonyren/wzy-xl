@@ -1,7 +1,7 @@
 <?php
 use app\Defs;
 ?>
-<link rel="stylesheet" href="/static/mp/css/weui.min.css?<?=STATIC_VER?>">
+<link rel="stylesheet" href="/static/mp.ionic/css/weui.min.css?<?=STATIC_VER?>">
 <style>
     .weui-cells{
         margin-top: 0;

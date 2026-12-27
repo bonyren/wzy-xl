@@ -1,7 +1,7 @@
 <?php
 include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 ?>
-<ion-app>
+<ion-app class="wzy-report">
 <script>
     var initFuncs = [];
 </script>

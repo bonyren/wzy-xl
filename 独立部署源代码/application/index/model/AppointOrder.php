@@ -1,2 +1,24 @@
 <?php
- namespace app\index\model; use think\Model; class AppointOrder extends Base { protected $table = "\x65\x78\x70\145\x72\164\x5f\157\x72\x64\x65\x72"; protected $pk = "\x6f\162\144\x65\x72\137\x6e\x6f"; protected static $audit_fields = array("\x6f\x72\144\145\x72\x5f\x6e\x6f" => "\xe9\242\204\xe7\272\xa6\xe8\256\xa2\345\x8d\x95\xe5\217\xb7"); protected static $audit_field_translates = array(); }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+
+namespace app\index\model;
+use think\Model;
+class AppointOrder extends Base
+{
+    protected $table = 'expert_order';
+    protected $pk = 'order_no';
+    protected static $audit_fields = [
+        'order_no'=>'预约订单号'
+    ];
+    protected static $audit_field_translates = [
+
+    ];
+}

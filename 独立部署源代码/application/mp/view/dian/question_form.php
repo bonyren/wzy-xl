@@ -6,30 +6,32 @@ include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 ?>
 <ion-app>
 <link rel="stylesheet" href="/static/mp.ionic/css/weui.min.css?<?=STATIC_VER?>">
-<style>
-    .weui-input,.weui-textarea{
-        background-color: beige;
-    }
-</style>
-<ion-header>
+<ion-header class="wzy-topbar ion-no-border">
     <ion-toolbar>
         <ion-buttons slot="start" id="nav-top-buttons">
             <ion-button size="small" href="<?=$_home_url?>"><ion-icon slot="start" name="chevron-back-outline"></ion-icon>后退</ion-button>
         </ion-buttons>
-        <ion-title color="medium">测前调查</ion-title>
+        <ion-title><span class="wzy-topbar-title">测前调查</span></ion-title>
     </ion-toolbar>
 </ion-header>
-<ion-content color="bg">
-    <form id="subject-question-form" method="POST" enctype="application/x-www-form-urlencoded">
+<ion-content id="page-question-form">
+    <section class="wzy-qf-intro">
+        <div class="wzy-qf-intro-eyebrow">开始前的小准备</div>
+        <h1 class="wzy-qf-intro-title">填写基本信息<br>让测评结果更贴近你</h1>
+        <p class="wzy-qf-intro-desc"><?=htmlspecialchars($subject['name'])?> · 完成后即可开始答题</p>
+    </section>
+    <form id="subject-question-form" class="wzy-qf-card" method="POST" enctype="application/x-www-form-urlencoded">
         <?=$questionForm?>
     </form>
 </ion-content>
-<ion-footer>
-  <ion-toolbar color="bg">
-    <ion-buttons slot="end">
-        <ion-button id="submitBtn" color="action" fill="solid">提交保存</ion-button>
-    </ion-buttons>
-  </ion-toolbar>
+<ion-footer class="wzy-action-footer">
+    <ion-toolbar>
+        <div class="wzy-action-bar">
+            <div class="wzy-action-main" style="margin-left: 0;">
+                <ion-button id="submitBtn" class="wzy-btn-primary" fill="solid">提交保存</ion-button>
+            </div>
+        </div>
+    </ion-toolbar>
 </ion-footer>
 </ion-app>
 <?php

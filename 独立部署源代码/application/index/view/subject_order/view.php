@@ -4,6 +4,7 @@ use app\index\logic\Defs as IndexDefs;
 ?>
 <div class="easyui-tabs" data-options="fit:true,border:false">
     <div data-options="title:'订单信息',cache:false,iconCls:'fa fa-circle',border:false,selected:true">
+        <div class="subject-detail">
         <table class="table table-bordered">
             <tr>
                 <td class="table-active">测评订单号</td>
@@ -28,6 +29,7 @@ use app\index\logic\Defs as IndexDefs;
                 </td>
             </tr>
         </table>
+        </div>
     </div>
     <div data-options="title:'客户信息',cache:false,iconCls:'fa fa-circle',border:false,href:'<?=$urlHrefs['customer']?>'">
     </div>

@@ -1,2 +1,29 @@
 <?php
- namespace app\mp\logic; use think\Debug; use think\Db; use think\Log; use think\Request; use think\Session; use app\index\logic\Defs; class Customer extends Base { public function getInfos($customerId) { goto XnNaL; qlKpg: if ($infos) { goto bccjd; } goto xs7Qs; XnNaL: $infos = Db::table("\x63\x75\x73\x74\157\155\x65\162")->where("\x69\x64", $customerId)->field(true)->find(); goto qlKpg; xs7Qs: return false; goto lx4AM; lx4AM: bccjd: goto hCkGV; hCkGV: return $infos; goto H3IXs; H3IXs: } }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+
+namespace app\mp\logic;
+use think\Debug;
+use think\Db;
+use think\Log;
+use think\Request;
+use think\Session;
+use app\index\logic\Defs;
+
+class Customer extends Base
+{
+    public function getInfos($customerId){
+        $infos = Db::table('customer')->where('id', $customerId)->field(true)->find();
+        if(!$infos){
+            return false;
+        }
+        return $infos;
+    }
+}

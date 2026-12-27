@@ -199,6 +199,10 @@ class Expert extends Base
         if(!$orderInfos){
             return ajaxError('订单不存在');
         }
+        if(!$this->isOrderOwner($orderInfos)){
+            //expert_order 归属字段同为 customer_id，非本人订单不可重新支付/刷新单号
+            return ajaxError('订单不存在');
+        }
         $orderNo = $orderInfos['order_no'];
         if($orderInfos['prepay_id']) {
             $orderNo = AppointOrderLogic::I()->refreshOrderNoById($this->_uid, $id);
@@ -219,13 +223,17 @@ class Expert extends Base
         if(!$orderInfos){
             return ajaxError('订单不存在');
         }
+        if(!$this->isOrderOwner($orderInfos)){
+            //非本人订单不可取消
+            return ajaxError('订单不存在');
+        }
         if($orderInfos['status'] == IndexDefs::ORDER_APPOINTED_STATUS &&
             $orderInfos['order_amount'] > 0 &&
             $orderInfos['pay_status'] == Defs::PAY_SUCCESS){
             //已预约并且成功支付，则不允许自动取消
             return ajaxError('已支付的订单请联系客服或者预约专家取消');
         }
-        AppointOrderLogic::I()->cancelOrder($id);
+        AppointOrderLogic::I()->cancelOrder($this->_uid, $id);
         return ajaxSuccess();
     }
 }

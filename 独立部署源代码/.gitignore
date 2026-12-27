@@ -1,0 +1,10 @@
+/runtime/*
+/conf/*
+/temp/*
+/report/*
+/public/export/*
+/public/import/*
+/public/qrcode/*
+/public/upload/*
+/local/database.php
+/local/config.php

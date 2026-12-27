@@ -4,6 +4,7 @@ use app\index\logic\Defs as IndexDefs;
 <div id="studioPreviewLayout" class="easyui-layout" data-options="fit:true">
     <div data-options="region:'<?=$loginMobile?'north':'west'?>',minWidth:200,title:'/配置/',collapsible:false,border:false" 
     style="<?=$loginMobile?'height:50%;':'width:40%;'?>">
+    <div class="subject-detail">
         <table class="table table-bordered table-sm" cellpadding="5">
             <tr>
                 <td class="table-active" style="width: 15%;">名称</td>
@@ -59,6 +60,7 @@ use app\index\logic\Defs as IndexDefs;
                 </td>
             </tr>
         </table>
+    </div>
     </div>
     <div data-options="region:'center',title:'/首页预览，完整版请手机端微信扫描咨询室二维码体验/',border:false">
         <div class="d-flex flex-wrap justify-content-center align-items-center bg-light" 

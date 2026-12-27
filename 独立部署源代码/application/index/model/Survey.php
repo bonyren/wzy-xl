@@ -1,2 +1,16 @@
 <?php
- namespace app\index\model; class Survey extends Base { protected $table = "\163\165\x72\x76\145\x79"; protected $pk = "\151\x64"; }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+namespace app\index\model;
+
+class Survey extends Base{
+    protected $table = 'survey';
+    protected $pk = 'id';
+}

@@ -2,19 +2,19 @@
 include APP_PATH . "mp" . DS . "view" . DS . "common" . DS . "header.php";
 ?>
 <ion-app>
-<ion-header>
+<ion-header class="wzy-topbar ion-no-border">
     <ion-toolbar>
-        <ion-title color="medium"><?php echo \think\Lang::get('System Error'); ?></ion-title>
+        <ion-title><span class="wzy-topbar-title"><?php echo \think\Lang::get('System Error'); ?></span></ion-title>
     </ion-toolbar>
 </ion-header>
-<ion-content color="bg" class="ion-padding">
-<ion-card>
-  <ion-img src="/static/mp.ionic/img/error.png" style="height:80px;"></ion-img>
-  <ion-card-content>
-    <h2 class="ion-text-center"><?php echo $echo;?></h2>
-    <h3 class="ion-text-center"><?php echo htmlentities($message); ?></h3>
-  </ion-card-content>
-</ion-card>
+<ion-content class="wzy-status-page">
+    <div class="wzy-status">
+        <div class="wzy-status-icon is-error">
+            <img src="/static/mp.ionic/img/error.png" alt="系统错误">
+        </div>
+        <h2 class="wzy-status-title"><?php echo $echo;?></h2>
+        <div class="wzy-status-desc"><?php echo htmlentities($message); ?></div>
+    </div>
 </ion-content>
 </ion-app>
 <?php

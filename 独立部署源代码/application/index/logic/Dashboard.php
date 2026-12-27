@@ -1,2 +1,38 @@
 <?php
- namespace app\index\logic; use think\Debug; use think\Db; use think\Log; use think\Session; use app\index\logic\Defs; class Dashboard extends Base { protected function __construct() { parent::__construct(); } public function loadStatistic() { $statistic = ["\x74\157\x74\x61\154\x55\x73\145\x72\103\157\x75\156\164" => Db::table("\x63\x75\163\164\x6f\155\x65\x72")->count(), "\x74\x6f\164\x61\154\x54\x6f\x64\141\x79\125\x73\x65\x72\x43\157\165\156\164" => Db::table("\143\x75\x73\x74\x6f\x6d\x65\x72")->whereTime("\162\x65\x67\x69\x73\164\x65\x72\x5f\164\x69\x6d\x65", "\144")->count(), "\164\x6f\x74\141\154\124\x6f\x64\x61\x79\x54\145\x73\164\103\157\x75\x6e\x74" => Db::table("\x73\x75\x62\x6a\x65\143\164\137\x6f\162\144\145\x72")->whereTime("\157\162\144\x65\162\137\164\151\x6d\145", "\144")->count(), "\164\x6f\164\x61\154\124\157\144\x61\x79\x54\x65\163\164\x4d\157\156\145\171" => Db::table("\163\x75\142\152\x65\143\164\x5f\157\x72\x64\145\162")->whereTime("\157\x72\x64\145\162\x5f\164\151\155\x65", "\x64")->sum("\157\x72\144\x65\162\137\141\x6d\157\x75\x6e\164"), "\x74\x6f\x74\x61\154\x54\x6f\144\x61\171\x41\x70\x70\157\x69\x6e\164\x45\x78\160\x65\x72\164\x43\157\x75\x6e\x74" => Db::table("\x65\x78\160\145\x72\x74\137\x6f\x72\x64\145\x72")->whereTime("\x6f\x72\144\x65\162\x5f\x74\x69\x6d\145", "\x64")->count(), "\164\x6f\164\x61\x6c\124\x6f\144\141\x79\101\x70\160\157\151\156\164\x45\x78\x70\145\162\x74\115\157\156\x65\171" => Db::table("\x65\170\160\145\x72\164\x5f\157\x72\144\x65\162")->whereTime("\x6f\162\x64\x65\x72\x5f\164\x69\155\x65", "\144")->sum("\157\162\144\145\162\x5f\x61\x6d\x6f\165\156\x74"), "\x74\157\164\x61\x6c\x45\x76\x65\156\x74\103\157\165\x6e\164" => Db::table("\145\x76\145\156\164\137\x6c\157\147\163")->count()]; return $statistic; } }
+// +----------------------------------------------------------------------
+// | WZYCODING [ SIMPLE SOFTWARE IS THE BEST ]
+// +----------------------------------------------------------------------
+// | Copyright (c) 2018~2025 wzycoding All rights reserved.
+// +----------------------------------------------------------------------
+// | Licensed ( https://spdx.org/licenses/GPL-2.0.html )
+// +----------------------------------------------------------------------
+// | Author: wzycoding <wzycoding@qq.com>
+// +----------------------------------------------------------------------
+namespace app\index\logic;
+use think\Debug;
+use think\Db;
+use think\Log;
+use think\Session;
+use app\index\logic\Defs;
+
+class Dashboard extends Base{
+    protected function __construct(){
+        parent::__construct();
+    }
+    public function loadStatistic(){
+        $statistic = [
+            'totalUserCount'=>Db::table('customer')->count(),
+            //'totalTodayUserCount'=>Db::table('customer')->where("DATE_FORMAT(register_time,'%Y-%m-%d')", date('Y-m-d'))->count(),
+            'totalTodayUserCount'=>Db::table('customer')->whereTime("register_time", 'd')->count(),
+            //今日测评订单
+            'totalTodayTestCount'=>Db::table('subject_order')->whereTime("order_time", 'd')->count(),
+            'totalTodayTestMoney'=>Db::table('subject_order')->whereTime("order_time", 'd')->sum('order_amount'),
+            //今日预约订单
+            'totalTodayAppointExpertCount'=>Db::table('expert_order')->whereTime("order_time", 'd')->count(),
+            'totalTodayAppointExpertMoney'=>Db::table('expert_order')->whereTime("order_time", 'd')->sum('order_amount'),
+            'totalEventCount'=>Db::table('event_logs')->count()
+        ];
+        return $statistic;
+    }
+    
+}
