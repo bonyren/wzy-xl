@@ -161,9 +161,7 @@ class Sms extends Base{
         //send sms
         $Action = 'SendSms';
         $SignName = systemSetting('ALIYUN_SMS_SIGNNAME');
-        //AccessKey ID
         $AccessKeyId = systemSetting('ALIYUN_SMS_ACCESSKEY_ID');
-        //AccessKey Secret
         $AccessKeySecret = systemSetting('ALIYUN_SMS_ACCESSKEY_SECRET');
         $SignatureMethod = 'HMAC-SHA1';
         $SignatureVersion = '1.0';
